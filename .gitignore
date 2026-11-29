@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.runtime/
+*.log
+.env
+.env.*
+!.env.example
+
+# Publication excludes test sources, reports, local art sources and diagnostics.
+tests/
+vitest.config.ts
+tsconfig.tests.json
+docs/validation.md
+docs/code-review.md
+art/source/
+**/__pycache__/
+*.py[cod]
+*.blend1
+scripts/profile-crowd.ts
