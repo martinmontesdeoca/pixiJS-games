@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "id": "neon-vault",
+      "kind": "slot",
+      "themeId": "neon-vault",
+      "title": "home.neon.title",
+      "description": "home.neon.description",
+      "category": "home.slot",
+      "detail": "home.neon.detail",
+      "accent": "#56f7e1",
+      "artwork": "/themes/neon-vault/background.svg",
+      "symbols": [
+        "/themes/neon-vault/gem.svg",
+        "/themes/neon-vault/crown.svg",
+        "/themes/neon-vault/bolt.svg"
+      ]
+    },
+    {
+      "id": "solar-temple",
+      "kind": "slot",
+      "themeId": "solar-temple",
+      "title": "home.solar.title",
+      "description": "home.solar.description",
+      "category": "home.slot",
+      "detail": "home.solar.detail",
+      "accent": "#ffd780",
+      "artwork": "/themes/solar-temple/background.svg",
+      "symbols": [
+        "/themes/solar-temple/orb.svg",
+        "/themes/solar-temple/crown.svg",
+        "/themes/solar-temple/gem.svg"
+      ]
+    },
+    {
+      "id": "penalties",
+      "kind": "penalties",
+      "title": "home.penalties.title",
+      "description": "home.penalties.description",
+      "category": "home.instant",
+      "detail": "home.penalties.detail",
+      "accent": "#b9ef50",
+      "artwork": "/themes/home/football.webp"
+    }
+  ]
+}
