@@ -2,17 +2,23 @@ import { Container, Graphics, Sprite } from 'pixi.js';
 import type { PenaltyAim, PenaltyRound } from '../../../shared/penalties';
 import type { PenaltyFrame } from '../../application/penalties/penaltyTimeline';
 import type { LoadedPenaltyArt } from '../../themes/PenaltyArtLoader';
-import type { KitColors } from '../../themes/penaltyArt';
+import type { ArtClip, KitColors } from '../../themes/penaltyArt';
 import type { PenaltyTheme } from '../../themes/penaltyTheme';
 import type { PenaltyVisual } from './PenaltyVisual';
 import { BakedActor } from './BakedActor';
 import { BakedBall } from './BakedBall';
 import { DEFAULT_BALL_PHYSICS } from '../../application/penalties/ballTrajectory';
-import { keeperAimOffset, sampleKeeperBall, sampleKeeperPose } from '../../application/penalties/keeperPresentation';
+import type { BallTrajectoryInput } from '../../application/penalties/ballTrajectory';
+import { keeperAimOffset, keeperInterception, sampleKeeperBall, sampleKeeperPose, selectKeeperSaveClip } from '../../application/penalties/keeperPresentation';
 import { aimToPoint } from '../../application/penalties/penaltyAim';
 import { GoalAim } from './GoalAim';
 import { GoalNet } from './GoalNet';
 import { StadiumCrowd } from './StadiumCrowd';
+
+interface KeeperPlan {
+  roundId: string; flightDurationMs: number; reducedMotion: boolean;
+  clip: ArtClip; mirror: boolean; offset: { x: number; y: number };
+}
 
 export class BakedPenaltyVisual implements PenaltyVisual {
   readonly root = new Container({ sortableChildren: true });
@@ -25,6 +31,7 @@ export class BakedPenaltyVisual implements PenaltyVisual {
   private readonly crowd: StadiumCrowd | undefined;
   private readonly shadow = new Graphics().ellipse(0, 0, 28, 9).fill({ color: '#000000', alpha: .3 });
   private readonly aim: GoalAim;
+  private keeperPlan: KeeperPlan | undefined;
   constructor(private readonly art: LoadedPenaltyArt, private theme: PenaltyTheme, select: (aim: PenaltyAim) => void) {
     const manifest = art.manifest;
     this.width = manifest.width; this.height = manifest.height;
@@ -63,6 +70,7 @@ export class BakedPenaltyVisual implements PenaltyVisual {
   selectAim(aim: PenaltyAim): void { this.aim.select(aim); }
   setInteractive(enabled: boolean): void { this.aim.interactive(enabled); }
   reset(): void {
+    this.keeperPlan = undefined;
     this.keeper.show(this.art.manifest.clips['keeper-idle'], 0);
     this.keeper.offset(0, 0);
     this.striker.show(this.art.manifest.clips['striker-idle'] ?? this.art.manifest.clips['striker-kick'], 0); this.striker.sprite.alpha = 1;
@@ -77,22 +85,36 @@ export class BakedPenaltyVisual implements PenaltyVisual {
     this.aim.visible(true); this.aim.update(timeSeconds, reduced);
   }
   ambient(timeSeconds: number, reduced: boolean): void { this.crowd?.update(timeSeconds, reduced); }
+  private keeperFor(round: PenaltyRound, trajectory: BallTrajectoryInput): KeeperPlan {
+    const previous = this.keeperPlan;
+    if (previous?.roundId === round.id && previous.flightDurationMs === trajectory.flightDurationMs
+      && previous.reducedMotion === trajectory.reducedMotion) return previous;
+    const direction = round.keeperZone % 3, center = direction === 1, mirror = direction === 2;
+    const clips = this.art.manifest.clips;
+    const high = clips[center ? 'keeper-center-high' : 'keeper-left-high'];
+    const low = clips[center ? 'keeper-center-low' : 'keeper-left-low'];
+    const contact = keeperInterception(trajectory);
+    const clip = round.outcome === 'save' ? selectKeeperSaveClip(high, low, center, contact.y)
+      : round.keeperZone < 3 ? high : low;
+    const offset = round.outcome === 'save' ? keeperAimOffset(clip, this.width, mirror, contact) : { x: 0, y: 0 };
+    this.keeperPlan = { roundId: round.id, flightDurationMs: trajectory.flightDurationMs,
+      reducedMotion: trajectory.reducedMotion, clip, mirror, offset };
+    return this.keeperPlan;
+  }
   animate(round: PenaltyRound, frame: PenaltyFrame, reduced: boolean): void {
     this.aim.visible(false);
     const manifest = this.art.manifest, origin = manifest.ballOrigin, target = this.target(round.zone, round.aim);
     this.striker.show(manifest.clips['striker-kick'], reduced ? this.contactMs : frame.elapsedMs);
     this.striker.sprite.alpha = reduced ? 0 : Math.max(0, 1 - Math.max(0, frame.elapsedMs - this.contactMs - 500) / 250);
-    const direction = round.keeperZone % 3;
-    const clip = manifest.clips[direction === 1 ? round.keeperZone < 3 ? 'keeper-center-high' : 'keeper-center-low'
-      : round.keeperZone < 3 ? 'keeper-left-high' : 'keeper-left-low'];
-    const offset = round.aim && round.outcome === 'save' ? keeperAimOffset(clip, this.width, direction === 2, target) : { x: 0, y: 0 };
-    const pose = sampleKeeperPose(clip, frame.flight, frame.afterImpactMs, this.width, direction === 2, reduced, offset);
-    this.keeper.show(clip, pose.elapsedMs, direction === 2);
-    this.keeper.offset(pose.offset.x, pose.offset.y);
-    const ball = sampleKeeperBall(clip, { origin, target, goalFloorY: manifest.goal.y + manifest.goal.height,
+    const trajectory: BallTrajectoryInput = { origin, target, goalFloorY: manifest.goal.y + manifest.goal.height,
       radiusPx: manifest.ballRadius, progress: frame.flight, flightDurationMs: frame.flightDurationMs,
       afterImpactMs: frame.afterImpactMs, outcome: round.outcome, reducedMotion: reduced,
-      physics: this.theme.penalties?.ballPhysics ?? DEFAULT_BALL_PHYSICS }, this.width, direction === 2, offset);
+      physics: this.theme.penalties?.ballPhysics ?? DEFAULT_BALL_PHYSICS };
+    const { clip, mirror, offset } = this.keeperFor(round, trajectory);
+    const pose = sampleKeeperPose(clip, frame.flight, frame.afterImpactMs, this.width, mirror, reduced, offset);
+    this.keeper.show(clip, pose.elapsedMs, mirror);
+    this.keeper.offset(pose.offset.x, pose.offset.y);
+    const ball = sampleKeeperBall(clip, trajectory, this.width, mirror, offset);
     this.ball.position.set(ball.x, ball.y); this.ballAnimation.show(ball.spinRadians, ball.radiusPx * 2);
     this.ball.zIndex = frame.impact && round.outcome === 'goal' ? 10 : 30;
     this.shadow.position.set(ball.shadowX, ball.shadowY); this.shadow.scale.set(ball.shadowScale); this.shadow.alpha = ball.shadowAlpha;
