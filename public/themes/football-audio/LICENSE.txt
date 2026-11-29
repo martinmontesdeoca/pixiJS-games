@@ -1,0 +1,16 @@
+Crowd ambience and goal celebration
+Source: Free Crowd Cheering Sounds
+Author: Gregor Quendel
+https://opengameart.org/content/free-crowd-cheering-sounds
+https://www.gregorquendel.com/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+crowd-ambient.mp3 derives from "10 - Ambience".
+crowd-goal.mp3 derives from "04 - Strong cheering - II - Short".
+Changes: excerpts, loop crossfade, filtering, fades, limiting, mono conversion,
+resampling and MP3 compression. No endorsement by the original author is implied.
+
+ball-kick.mp3, glove-save.mp3 and net-impact.mp3 are original procedural effects
+generated for this demo; they contain no third-party recordings.
+Reproducible source: art/prepare_stadium_audio.py.

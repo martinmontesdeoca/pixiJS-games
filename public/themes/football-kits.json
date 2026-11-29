@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kits": [
+    { "id": "home", "name": "Local · Blanco", "shirt": "#edf1f5", "shorts": "#14233d", "socks": "#edf1f5" },
+    { "id": "away", "name": "Visitante · Azul", "shirt": "#174daf", "shorts": "#edf1f5", "socks": "#174daf" },
+    { "id": "keeper-green", "name": "Arquero · Verde", "shirt": "#4dbc65", "shorts": "#1c2932", "socks": "#4dbc65" },
+    { "id": "keeper-orange", "name": "Arquero · Naranja", "shirt": "#f48b39", "shorts": "#1c2932", "socks": "#f48b39" }
+  ]
+}
