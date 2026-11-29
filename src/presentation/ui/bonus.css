@@ -1,0 +1,184 @@
+.bonus-dialog {
+  width: min(670px,calc(100% - 24px));
+  padding: 28px 40px 22px;
+  text-align: center;
+  background: radial-gradient(ellipse at top,color-mix(in srgb,var(--secondary) 22%,var(--panel)),var(--panel) 70%);
+}
+
+.bonus-dialog[data-phase='entering']::backdrop { animation: bonus-backdrop-in 620ms ease-out both; }
+.bonus-dialog[data-phase='exiting']::backdrop { animation: bonus-backdrop-out 360ms ease-in both; }
+.bonus-dialog[data-phase='entering'] .bonus-card {
+  animation: bonus-card-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--card-index, 0) * 28ms);
+}
+@keyframes bonus-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bonus-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes bonus-card-in {
+  from { transform: translateY(22px) scale(0.8); filter: brightness(1.8); }
+  to { transform: translateY(0) scale(1); filter: brightness(1); }
+}
+@media(prefers-reduced-motion: reduce) {
+  .bonus-dialog[data-phase]::backdrop, .bonus-dialog[data-phase] .bonus-card { animation: none; }
+}
+
+.bonus-header h2 {
+  font-size: clamp(25px,4vw,36px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin: 10px 0;
+  color: var(--text);
+}
+
+.bonus-header p {
+  color: #b7c4de;
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+
+.bonus-cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  max-width: 450px;
+  margin: auto;
+}
+
+.bonus-card {
+  position: relative;
+  aspect-ratio: 1.15;
+  border: 1px solid #ffffff14;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#ffffff08,#ffffff01);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: transform .2s,border-color .2s,background .2s;
+  opacity: 1!important;
+  overflow: hidden;
+}
+
+.chest-assembly { position: relative; width: 94%; height: 96%; transition: opacity .3s; pointer-events: none; }
+.chest-assembly img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.chest-lid { transform-origin: 18% 48%; transition: transform .45s; }
+.chest-glow { position: absolute; inset: 7%; border-radius: 50%; opacity: 0; filter: blur(9px); background: radial-gradient(ellipse, var(--gold), transparent 70%); }
+.animated-chests .chest-lid { transition: none; }
+.bonus-dialog.animated-chests[data-phase] .bonus-card { animation: none; }
+
+.bonus-card:hover:enabled {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background: color-mix(in srgb,var(--accent) 8%,transparent);
+}
+
+.bonus-card:hover:enabled .chest-assembly { filter: brightness(1.15); }
+
+.card-label {
+  position: absolute;
+  bottom: 7px;
+  font-size: 8px;
+  letter-spacing: 1.6px;
+  color: #a0afcb;
+}
+
+.card-value {
+  position: absolute;
+  font-size: clamp(20px,4vw,30px);
+  font-weight: 800;
+  color: var(--gold);
+  text-shadow: 0 0 25px color-mix(in srgb,var(--gold) 50%,transparent);
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity .3s,transform .3s;
+}
+
+.bonus-card.revealed {
+  background: radial-gradient(circle,color-mix(in srgb,var(--accent) 14%,transparent),transparent);
+  border-color: color-mix(in srgb,var(--accent) 50%,transparent);
+}
+
+.bonus-card.revealed .chest-assembly { opacity: .48; }
+.bonus-card.revealed .chest-lid { transform: translateY(-14px) rotate(-32deg); }
+.bonus-card.revealed .chest-glow { opacity: 1; }
+.card-value { z-index: 1; }
+
+.bonus-card.revealed .card-value {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bonus-card.revealed .card-label {
+  color: var(--accent);
+}
+
+.bonus-total {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 18px 0 15px;
+}
+
+.bonus-total>span:first-child {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.bonus-total strong {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.bonus-total>span:last-child {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #9aabc9;
+}
+
+.bonus-dialog .primary-button {
+  display: block;
+  width: 100%;
+  margin: 12px auto;
+}
+
+.bonus-note {
+  font-size: 11px;
+  color: #8d9cbb;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.bonus-dialog .text-button {
+  font-size: 14px;
+}
+
+.bonus-dialog .error-message {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+@media(max-width:600px) {
+  .bonus-dialog {
+    padding: 22px 18px 18px;
+  }
+  .bonus-cards {
+    gap: 7px;
+  }
+  .bonus-card {
+    border-radius: 12px;
+  }
+  .bonus-header p {
+    font-size: 14px;
+  }
+  .bonus-total {
+    margin: 13px 0;
+  }
+  .bonus-total strong {
+    font-size: 30px;
+  }
+  .bonus-note {
+    font-size: 10px;
+  }
+}

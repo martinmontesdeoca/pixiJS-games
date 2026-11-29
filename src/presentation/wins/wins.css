@@ -1,0 +1,124 @@
+.win-overlay {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  opacity: var(--win-reveal, 0);
+  transform: translate(-50%, calc(-50% + (1 - var(--win-reveal, 0)) * 9px)) scale(calc(0.94 + var(--win-reveal, 0) * 0.06));
+  width: min(68%, 540px);
+  padding: 22px 25px;
+  text-align: center;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--secondary) 45%, #080e22) 0%, #080e22e8 75%);
+  box-shadow: 0 10px 60px #0009, 0 0 45px color-mix(in srgb, var(--accent) 25%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: hidden;
+}
+.win-overlay::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: calc(var(--win-progress, 0) * 100%);
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.win-overlay-title {
+  font-size: clamp(16px, 3.4vw, 36px);
+  color: var(--gold);
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-style: italic;
+}
+.win-overlay-value {
+  font-size: clamp(30px, 5.5vw, 66px);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  color: #fff7d5;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--gold) 65%, transparent);
+}
+.win-overlay-subtitle {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+.win-line {
+  width: min(24%, 210px);
+  padding: 9px 12px;
+  background: #090f24cc;
+}
+.win-line .win-overlay-title {
+  font-size: 10px;
+  font-style: normal;
+  color: var(--accent);
+}
+.win-line .win-overlay-value { font-size: clamp(20px, 3vw, 34px); }
+.win-line .win-overlay-subtitle { display: none; }
+.win-skip {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  z-index: 4;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px 2px 8px 2px;
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.win-skip span { margin-left: 12px; }
+.win-big, .win-mega {
+  border-width: 2px;
+  box-shadow: 0 0 0 7px #ffd78010, 0 0 90px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.win-mega .win-overlay-title { font-size: clamp(25px, 4.8vw, 56px); }
+.win-mega .win-overlay-value { font-size: clamp(40px, 7vw, 82px); }
+.win-bonus {
+  width: min(85%, 710px);
+  padding: 32px 24px;
+  border: 2px solid var(--gold);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--secondary) 65%, #080e22), #080e22f0 78%);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--gold) 10%, transparent), 0 0 100px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.win-bonus .win-overlay-title { font-size: clamp(22px, 4vw, 44px); color: var(--gold); }
+.win-bonus .win-overlay-value { font-size: clamp(25px, 4.5vw, 52px); color: var(--accent); }
+.win-bonus.win-emblem { width: 76%; padding: 9px 15px; border-radius: 14px; gap: 3px; }
+.win-emblem .win-overlay-title { font-size: clamp(15px, 2.5vw, 27px); }
+.win-emblem .win-overlay-value { font-size: clamp(16px, 2.3vw, 25px); }
+.win-emblem .win-overlay-subtitle { display: none; }
+.metric strong { transition: color .18s, text-shadow .18s, transform .18s; }
+.metric strong.counting-credits { color: var(--gold); text-shadow: 0 0 22px color-mix(in srgb, var(--gold) 60%, transparent); transform: scale(1.035); }
+@media(prefers-reduced-motion: reduce) { .metric strong { transition: none; } .metric strong.counting-credits { transform: none; } }
+.spin-stack { display: flex; flex-direction: column; gap: 12px; }
+.auto-button {
+  min-height: 36px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.auto-button[aria-pressed='true'] { color: var(--gold); border-color: var(--gold); }
+.bonus-auto-status { color: var(--gold); font-size: 14px; margin: 7px 0; }
+.demo-tools { text-align: center; color: #8696b5; font-size: 12px; margin: 0 0 14px; }
+.demo-tools summary { cursor: pointer; }
+.demo-tools > div { display: flex; justify-content: center; gap: 24px; padding-top: 8px; }
+@media(max-width: 760px) {
+  .spin-stack { grid-column: 1 / -1; grid-row: 2; gap: 10px; }
+  .win-overlay { padding: 14px 15px; width: 73%; gap: 4px; border-radius: 14px; }
+  .win-line { width: 33%; padding: 6px 7px; border-radius: 9px; }
+  .win-line .win-overlay-title { font-size: 8px; letter-spacing: 0; }
+  .win-overlay-subtitle { font-size: 8px; letter-spacing: 1px; }
+  .auto-button { min-height: 40px; font-size: 14px; }
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "default": "es",
+  "languages": [
+    {
+      "code": "es",
+      "label": "Español",
+      "path": "/locales/es.json"
+    },
+    {
+      "code": "en",
+      "label": "English",
+      "path": "/locales/en.json"
+    }
+  ]
+}

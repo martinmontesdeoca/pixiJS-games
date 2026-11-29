@@ -1,0 +1,232 @@
+/* Circular control deck; all colors follow the active theme. */
+.controls {
+  grid-template-columns: minmax(0, 1fr) 176px minmax(0, 1fr);
+  grid-template-areas: 'summary summary summary' 'bet spin autoplay';
+  gap: 14px 28px;
+  padding: 22px 32px;
+  border-radius: 30px;
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%), linear-gradient(140deg, #ffffff08, #ffffff02);
+}
+.credit-summary { grid-area: summary; display: flex; justify-content: space-between; gap: 16px; }
+.balance, .win { min-width: 0; }
+.bet-control { grid-area: bet; text-align: center; align-self: center; justify-self: center; }
+.bet-control .metric-label { font-size: 10px; letter-spacing: 1.3px; }
+.spin-stack {
+  grid-area: spin;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 176px;
+  height: 192px;
+  gap: 0;
+}
+.spin-button {
+  --dial-size: 176px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  width: var(--dial-size);
+  height: var(--dial-size);
+  min-height: var(--dial-size);
+  padding: 13px;
+  gap: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 50%;
+  background: linear-gradient(155deg, #ffffff13, #0008), var(--panel);
+  box-shadow: 0 9px 0 #0006, 0 15px 34px #0007, inset 0 1px 0 #ffffff45;
+  isolation: isolate;
+  overflow: hidden;
+  color: #092027;
+  text-shadow: none;
+  letter-spacing: 1px;
+  transition: transform 160ms ease;
+}
+.spin-button::before {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: .35;
+  pointer-events: none;
+}
+.spin-button::after { content: none; }
+.spin-orbit { position: absolute; inset: 0; display: block; pointer-events: none; }
+.spin-orbit svg { display: block; width: 100%; height: 100%; fill: none; }
+.orbit-track { stroke: var(--accent); stroke-opacity: .15; stroke-width: 2; }
+.orbit-segments {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 80 36.24;
+}
+.spin-face {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, white);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 18%, #ffffffc0, transparent 46%), linear-gradient(155deg, color-mix(in srgb, var(--accent) 76%, white), var(--accent));
+  box-shadow: inset 0 3px 0 #ffffff80, inset 0 -6px 0 #0003, 0 4px 10px #0008;
+  transition: transform 140ms ease;
+}
+.spin-glyph {
+  display: block;
+  width: 62px;
+  height: 62px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  line-height: 1;
+}
+.spin-glyph svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.reel-stop .spin-glyph { display: grid; place-items: center; }
+.reel-stop .spin-glyph svg { display: none; }
+.reel-stop .spin-glyph::before { content: ''; width: 34%; height: 34%; border-radius: 4px; background: currentColor; }
+#spin-label { font-size: 13px; line-height: 1.4; letter-spacing: 1.8px; font-weight: 900; }
+.spin-shortcut { display: block; position: static; font-size: 7px; line-height: 1.5; letter-spacing: 2px; opacity: .6; }
+.spin-button:hover:enabled { transform: translateY(-3px); box-shadow: 0 12px 0 #0006, 0 19px 34px #0007, 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent); }
+.spin-button:hover:enabled .spin-face { transform: scale(1.035); }
+.spin-button:active:enabled { transform: translateY(4px); box-shadow: 0 4px 0 #0006, 0 8px 20px #0007; }
+.spin-button:active:enabled .spin-face { transform: scale(.93); }
+.spin-button:disabled { opacity: .7; }
+.spin-button.spinning { opacity: 1; animation: dial-nudge 480ms ease-in-out 1; }
+.spinning .spin-orbit, .spinning .spin-glyph, .spinning .spin-face { animation: none; }
+.spin-button.spinning .orbit-segments { stroke: var(--gold); }
+.auto-button, .text-button, .icon-button, .stepper button, .dialog-close, .primary-button {
+  border: 1px solid color-mix(in srgb, var(--accent) 27%, #ffffff14);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--secondary) 16%, var(--panel)), var(--panel));
+  box-shadow: inset 0 1px 0 #ffffff20, 0 3px 0 #0005;
+  color: var(--text);
+  transition: transform 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.auto-button { min-height: 44px; border-radius: 24px; font-size: 11px; letter-spacing: 1px; }
+.auto-orb {
+  position: relative;
+  grid-area: autoplay;
+  justify-self: center;
+  align-self: center;
+  z-index: 2;
+  right: auto;
+  bottom: auto;
+  width: 72px;
+  height: 72px;
+  min-height: 72px;
+  padding: 8px 4px;
+  border: 3px solid var(--background);
+  border-radius: 50%;
+  outline: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--panel);
+  font-size: 9px;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 15px #0008;
+}
+.auto-orbit { width: 23px; height: 23px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.auto-count { position: absolute; right: -3px; top: 1px; min-width: 24px; padding: 4px; border-radius: 20px; background: var(--accent); color: #092027; font-size: 10px; font-weight: 900; border: 2px solid var(--background); }
+.auto-orb[aria-pressed='true'] { border-color: var(--background); outline-color: var(--gold); color: var(--gold); }
+.auto-orb[aria-pressed='true'] .auto-count { background: var(--gold); }
+.auto-orb[aria-pressed='true'] .auto-orbit { stroke: var(--gold); animation: dial-turn 3s linear infinite; }
+.text-button { min-height: 44px; padding: 10px 16px; border-radius: 24px; font-size: 12px; font-weight: 600; letter-spacing: .3px; }
+.text-button.demo-bonus { border-color: color-mix(in srgb, var(--gold) 50%, transparent); color: var(--gold); }
+.utility-row { gap: 12px; padding-block: 20px 14px; }
+.utility-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 15px 4px 4px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.utility-symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 50%;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--panel));
+}
+.utility-symbol svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.demo-bonus .utility-symbol { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
+.icon-button, .dialog-close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; }
+.dialog-close { position: absolute; top: 10px; right: 10px; }
+.stepper { display: inline-flex; gap: 10px; padding: 0; margin-top: 7px; border: 0; border-radius: 0; background: none; }
+.stepper strong { min-width: 45px; font-size: 18px; }
+.stepper button { width: 44px; height: 44px; border-radius: 50%; color: var(--accent); font-size: 24px; box-shadow: inset 0 1px 0 #ffffff20, 0 4px 0 #0005; }
+.primary-button { min-height: 52px; border-radius: 28px; color: var(--accent); border-color: var(--accent); letter-spacing: 1.5px; }
+.auto-button:hover:enabled, .text-button:hover:enabled, .icon-button:hover:enabled,
+.stepper button:hover:enabled, .primary-button:hover:enabled, .dialog-close:hover:enabled {
+  transform: translateY(-2px); border-color: var(--accent); color: var(--accent);
+}
+.auto-button:active:enabled, .text-button:active:enabled, .icon-button:active:enabled,
+.stepper button:active:enabled, .primary-button:active:enabled, .dialog-close:active:enabled { transform: translateY(2px) scale(.94); }
+.utility-button:hover:enabled .utility-symbol { transform: rotate(-12deg); }
+.utility-symbol { transition: transform 180ms ease; }
+.auto-orb:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.demo-tools > div { flex-wrap: wrap; gap: 10px; }
+#bonus-preview { padding-inline: 18px; }
+.page-hidden .spin-button, .page-hidden .spin-button *, .page-hidden .auto-orbit { animation-play-state: paused; }
+@keyframes dial-turn { to { transform: rotate(360deg); } }
+@keyframes dial-nudge {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  40% { transform: rotate(15deg) scale(.97); }
+}
+@media(max-width: 760px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) 124px minmax(0, 1fr);
+    gap: 14px 6px;
+    padding: 18px;
+  }
+  .bet-control { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .spin-stack { width: 124px; height: 138px; justify-self: center; }
+  .spin-button { --dial-size: 124px; grid-column: auto; grid-row: auto; padding: 11px; }
+  .spin-glyph { width: 42px; height: 42px; }
+  #spin-label { font-size: 11px; }
+  .spin-shortcut { display: none; }
+  .auto-orb { width: 62px; height: 62px; min-height: 62px; font-size: 8px; }
+  .auto-orbit { width: 21px; height: 21px; }
+  .toolbar { gap: 5px; }
+  .icon-button { width: 40px; height: 44px; }
+  .theme-control select { max-width: 128px; }
+  .utility-row { gap: 5px 10px; }
+}
+@media(max-width: 420px) {
+  .controls { padding: 15px 12px; column-gap: 4px; }
+  .stepper { display: grid; grid-template-columns: 44px 44px; gap: 7px 2px; margin-top: 0; }
+  .stepper strong { grid-column: 1 / -1; grid-row: 1; min-width: 0; font-size: 18px; }
+  .stepper button { grid-row: 2; }
+  .bet-control .metric-label { font-size: 8px; letter-spacing: .4px; }
+  .theme-control select { max-width: 116px; }
+  .studio { letter-spacing: .5px; font-size: 9px; }
+  .studio-mark { width: 20px; }
+  .metric-label { font-size: 11px; letter-spacing: 1px; }
+  .metric strong { font-size: 24px; }
+}
+@media(max-width: 375px) {
+  .controls { grid-template-columns: minmax(0, 1fr) 108px minmax(0, 1fr); column-gap: 2px; padding-inline: 9px; }
+  .spin-stack { width: 108px; height: 128px; }
+  .spin-button { --dial-size: 108px; padding: 9px; }
+  .spin-glyph { width: 36px; height: 36px; }
+  #spin-label { font-size: 9px; letter-spacing: 1px; }
+  .spin-button:disabled #spin-label { font-size: 8px; letter-spacing: .3px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .spin-button.spinning, .spinning .spin-orbit, .spinning .spin-glyph, .spinning .spin-face, .auto-orb[aria-pressed='true'] .auto-orbit { animation: none; }
+  .spin-button:hover:enabled, button:hover:enabled, button:active:enabled, .spin-button:hover:enabled .spin-face { transform: none; }
+}

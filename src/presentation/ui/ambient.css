@@ -1,0 +1,75 @@
+/* One camera and three fixed depth planes; no per-frame JS, filters or particles. */
+.ambient { overflow: hidden; }
+.ambient-art {
+  position: absolute;
+  inset: -5%;
+  background-image: linear-gradient(180deg, transparent 45%, var(--background)), var(--scene-background);
+  background-position: center top;
+  background-size: cover;
+  transform-origin: 50% 38%;
+  animation: ambient-camera 18s ease-in-out infinite alternate;
+}
+.ambient-layer {
+  position: absolute;
+  pointer-events: none;
+  contain: strict;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.ambient-art[data-layered='false'] .ambient-layer { display: none; }
+.ambient-far {
+  --far-size: min(92vmin, 720px);
+  width: var(--far-size);
+  height: var(--far-size);
+  left: calc(50% - var(--far-size) / 2);
+  top: 2%;
+  background-image: var(--scene-far);
+  transform-origin: center;
+  animation: parallax-far 28s ease-in-out infinite alternate;
+}
+.ambient-mid {
+  width: min(100%, 1280px);
+  height: min(52vh, 430px);
+  inset-inline: 0;
+  margin-inline: auto;
+  top: 32%;
+  background-image: var(--scene-mid);
+  animation: parallax-mid 19s ease-in-out infinite alternate;
+}
+.ambient-near {
+  width: min(100%, 1600px);
+  height: min(28vh, 250px);
+  inset-inline: 0;
+  margin-inline: auto;
+  bottom: -2%;
+  background-image: var(--scene-near);
+  background-size: cover;
+  animation: parallax-near 13s ease-in-out infinite alternate;
+}
+/* Camera overscan keeps the image covering the viewport at every depth. */
+@keyframes ambient-camera {
+  from { transform: translate3d(-1.5%, 1%, 0) scale(1.02); }
+  to { transform: translate3d(2%, -1.5%, 0) scale(1.18); }
+}
+@keyframes parallax-far {
+  from { transform: translate3d(-8px, 5px, 0) rotate(-3deg) scale(.98); }
+  to { transform: translate3d(8px, -5px, 0) rotate(3deg) scale(1.03); }
+}
+@keyframes parallax-mid {
+  from { transform: translate3d(12px, -7px, 0) scale(1.01); }
+  to { transform: translate3d(-12px, 7px, 0) scale(1.04); }
+}
+@keyframes parallax-near {
+  from { transform: translate3d(-18px, 9px, 0) scale(1.06); }
+  to { transform: translate3d(18px, -9px, 0) scale(1.12); }
+}
+.page-hidden .ambient-art, .page-hidden .ambient-layer { animation-play-state: paused; }
+@media(max-width: 760px) {
+  .ambient-far { --far-size: min(105vw, 520px); }
+  .ambient-mid { height: min(40vh, 300px); }
+  .ambient-near { height: min(22vh, 170px); }
+}
+@media(prefers-reduced-motion: reduce) {
+  .ambient-art, .ambient-layer { animation: none; transform: none; }
+}

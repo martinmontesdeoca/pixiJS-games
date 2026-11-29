@@ -1,0 +1,31 @@
+.audio-settings { position: relative; z-index: 30; }
+.audio-settings > summary {
+  display: grid; place-items: center; list-style: none; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 50%; color: var(--text);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.audio-settings > summary::-webkit-details-marker { display: none; }
+.audio-settings > summary svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.audio-settings[open] > summary { color: var(--accent); border-color: var(--accent); }
+.audio-settings[aria-disabled=true] { opacity: .42; }
+.audio-settings > summary:focus-visible, .audio-settings input:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.audio-mixer {
+  position: absolute; top: calc(100% + 12px); right: -45px; width: min(280px, calc(100vw - 32px));
+  padding: 20px; border-radius: 18px; background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: 0 16px 40px #0007; text-align: left;
+}
+.audio-mixer > strong { display: block; color: var(--accent); font-size: 11px; letter-spacing: 2px; margin-bottom: 18px; }
+.audio-mixer label { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 13px; margin-top: 12px; }
+.audio-mixer output { color: var(--gold); font-variant-numeric: tabular-nums; }
+.audio-mixer input { grid-column: 1 / -1; width: 100%; min-height: 36px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.audio-mixer p { margin: 12px 0 0; font-size: 11px; color: var(--text); opacity: .65; line-height: 1.5; }
+.audio-mixer .language-control { grid-template-columns: 1fr; border-top: 1px solid #ffffff15; padding-top: 16px; }
+.language-control select { min-width: 0; width: 100%; min-height: 40px; border-radius: 10px; padding: 6px 10px; background: var(--panel); color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+@media (max-width:760px) {
+  .audio-settings > summary { width: 32px; height: 32px; }
+  .toolbar { min-width: 0; }
+  .theme-control { min-width: 0; }
+  .theme-control select { max-width: 120px; }
+}
