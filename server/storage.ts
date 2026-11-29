@@ -14,8 +14,11 @@ export const sessionSchema = z.object({
 const databaseSchema = z.object({ version: z.literal(1), sessions: z.record(z.string(), sessionSchema) });
 export type Session = z.infer<typeof sessionSchema>;
 export type Database = z.infer<typeof databaseSchema>;
+/** Persistence boundary: callbacks are synchronous and must not retain mutable drafts. */
 export interface GameStore {
+  /** Reads an isolated snapshot; no mutations are published. */
   read<T>(reader: (snapshot: Database) => T, sessionId: string): Promise<T>;
+  /** Commits the complete operation atomically, or publishes none of its changes. */
   transaction<T>(operation: (draft: Database) => T, sessionId: string): Promise<T>;
 }
 

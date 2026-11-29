@@ -1,33 +1,65 @@
 import { realtimeMessageSchema, ticketResponseSchema } from '../../shared/realtime';
 
+const TICKET_TIMEOUT_MS = 5000;
+const WATCHDOG_INTERVAL_MS = 5000;
+const HEARTBEAT_TIMEOUT_MS = 45_000;
+const MAX_MESSAGE_LENGTH = 4096;
+const MAX_RECONNECT_ATTEMPTS = 10;
+
 export type ConnectionState = 'connecting' | 'connected' | 'reconnecting' | 'offline';
+
+/** Read-only notifications trigger REST recovery; they never apply economic deltas. */
 export class RealtimeClient {
   private socket: WebSocket | undefined;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private watchdog: ReturnType<typeof setInterval> | undefined;
   private request: AbortController | undefined;
   private disposed = false;
+  private started = false;
   private attempt = 0;
   private revision = 0;
   private lastMessage = 0;
-  constructor(private readonly onSync: () => void, private readonly onState: (state: ConnectionState) => void) {}
+  constructor(
+    private readonly onSync: () => void,
+    private readonly onState: (state: ConnectionState) => void,
+  ) {}
 
-  start(): void { void this.connect(); }
+  /** Starts one connection lifecycle; repeated calls do not create duplicate sockets. */
+  start(): void {
+    if (this.started || this.disposed) return;
+    this.started = true;
+    void this.connect();
+  }
+
+  /** Stops reconnects, heartbeat monitoring and all callbacks owned by this client. */
   destroy(): void {
     this.disposed = true;
-    clearTimeout(this.timer); clearInterval(this.watchdog);
-    this.request?.abort(); this.socket?.close();
+    clearTimeout(this.timer);
+    clearInterval(this.watchdog);
+    this.request?.abort();
+    this.socket?.close();
   }
+
   private async connect(): Promise<void> {
     if (this.disposed) return;
     this.onState(this.attempt ? 'reconnecting' : 'connecting');
-    const request = new AbortController(); this.request = request;
-    const timeout = setTimeout(() => request.abort(), 5000);
+    const request = new AbortController();
+    this.request = request;
+    const timeout = setTimeout(() => request.abort(), TICKET_TIMEOUT_MS);
     try {
-      const response = await fetch('/api/realtime-ticket', { method: 'POST', credentials: 'same-origin', signal: request.signal,
-        headers: { 'Content-Type': 'application/json', 'X-Game-Client': 'neon-vault-v1' }, body: '{}' });
+      const response = await fetch('/api/realtime-ticket', {
+        method: 'POST',
+        credentials: 'same-origin',
+        signal: request.signal,
+        headers: { 'Content-Type': 'application/json', 'X-Game-Client': 'neon-vault-v1' },
+        body: '{}',
+      });
+      if (this.disposed) return;
       if (!response.ok) {
-        if (response.status === 401 || response.status === 403) { this.onState('offline'); return; }
+        if (response.status === 401 || response.status === 403) {
+          this.onState('offline');
+          return;
+        }
         throw new Error('Ticket unavailable');
       }
       const ticket = ticketResponseSchema.parse(await response.json());
@@ -37,31 +69,62 @@ export class RealtimeClient {
       const socket = new WebSocket(url);
       this.socket = socket;
       this.lastMessage = Date.now();
-      socket.onopen = () => socket.send(JSON.stringify({ version: 1, type: 'authenticate', ticket: ticket.ticket }));
+      socket.onopen = () => {
+        if (!this.disposed && this.socket === socket) {
+          socket.send(JSON.stringify({ version: 1, type: 'authenticate', ticket: ticket.ticket }));
+        }
+      };
       socket.onmessage = (event) => {
+        if (this.disposed || this.socket !== socket) return;
         try {
-          if (typeof event.data !== 'string' || event.data.length > 4096) throw new Error('Invalid event');
+          if (typeof event.data !== 'string' || event.data.length > MAX_MESSAGE_LENGTH) throw new Error('Invalid event');
           const message = realtimeMessageSchema.parse(JSON.parse(event.data));
           this.lastMessage = Date.now();
-          if (message.type === 'ready') { this.attempt = 0; this.revision = 0; this.onState('connected'); this.onSync(); }
+          if (message.type === 'ready') {
+            this.attempt = 0;
+            this.revision = 0;
+            this.onState('connected');
+            this.onSync();
+          }
           if (message.type === 'session.changed' && message.revision > this.revision) {
             this.revision = message.revision;
             // Includes gaps: always recover the authoritative snapshot instead of applying deltas.
             this.onSync();
           }
-        } catch { socket.close(1008, 'Invalid protocol'); }
+        } catch {
+          socket.close(1008, 'Invalid protocol');
+        }
       };
-      socket.onerror = () => socket.close();
-      socket.onclose = (event) => { clearInterval(this.watchdog); if (event.code === 1008) this.onState('offline'); else this.retry(); };
-      this.watchdog = setInterval(() => { if (Date.now() - this.lastMessage > 45_000) socket.close(); }, 5000);
-    } catch { this.retry(); }
-    finally { clearTimeout(timeout); }
+      socket.onerror = () => {
+        if (!this.disposed && this.socket === socket) socket.close();
+      };
+      socket.onclose = (event) => {
+        if (this.disposed || this.socket !== socket) return;
+        this.socket = undefined;
+        clearInterval(this.watchdog);
+        if (event.code === 1008) this.onState('offline');
+        else this.retry();
+      };
+      this.watchdog = setInterval(() => {
+        if (Date.now() - this.lastMessage > HEARTBEAT_TIMEOUT_MS) socket.close();
+      }, WATCHDOG_INTERVAL_MS);
+    } catch {
+      this.retry();
+    } finally {
+      clearTimeout(timeout);
+      if (this.request === request) this.request = undefined;
+    }
   }
+
   private retry(): void {
     if (this.disposed) return;
-    if (this.attempt >= 10) { this.onState('offline'); return; }
+    if (this.attempt >= MAX_RECONNECT_ATTEMPTS) {
+      this.onState('offline');
+      return;
+    }
     this.onState('reconnecting');
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => { void this.connect(); }, Math.min(10_000, 500 * 2 ** Math.min(this.attempt++, 5)) + Math.random() * 300);
+    const delayMs = Math.min(10_000, 500 * 2 ** Math.min(this.attempt++, 5)) + Math.random() * 300;
+    this.timer = setTimeout(() => { void this.connect(); }, delayMs);
   }
 }

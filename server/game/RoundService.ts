@@ -10,6 +10,7 @@ import { PenaltyService } from './PenaltyService.js';
 import type { PenaltyKick } from '../../shared/penalties.js';
 import { rememberCommand, replayCommand, requireSession } from './sessionCommands.js';
 
+/** Authoritative demo wallet: debit, resolution, payout and replay record share a transaction. */
 export class RoundService {
   private readonly penalties: PenaltyService;
   constructor(private readonly store: GameStore, private readonly demoTools: boolean, private readonly random: RandomSource = secureRandom) {
@@ -18,6 +19,7 @@ export class RoundService {
   penaltySnapshot(sessionId: string) { return this.penalties.snapshot(sessionId); }
   kickPenalty(sessionId: string, command: PenaltyKick) { return this.penalties.kick(sessionId, command); }
 
+  /** Creates a bounded demo-credit session; the returned ID is a server-side credential. */
   async createSession(): Promise<string> {
     const id = randomUUID();
     return this.store.transaction((database) => {
@@ -35,6 +37,7 @@ export class RoundService {
     return this.store.read((database) => this.toSnapshot(this.getSession(database.sessions[sessionId])), sessionId);
   }
 
+  /** Replays the original response for a matching request ID; conflicting payloads fail. */
   async spin(sessionId: string, command: SpinCommand, demoMode: DemoMode = false): Promise<Snapshot> {
     if (demoMode && !this.demoTools) throw new GameError('NOT_FOUND', 'Acción no disponible.', 404);
     return this.store.transaction((database) => {
@@ -55,6 +58,7 @@ export class RoundService {
     }, sessionId);
   }
 
+  /** Reveals and credits one server-owned bonus prize, at most once per option. */
   pick(sessionId: string, command: PickCommand): Promise<Snapshot> {
     return this.store.transaction((database) => {
       const session = this.getSession(database.sessions[sessionId]);

@@ -7,6 +7,7 @@ export const symbolSchema = z.enum(SYMBOLS);
 export type SymbolId = z.infer<typeof symbolSchema>;
 export type DemoMode = boolean | 'big' | 'mega';
 export const newSessionSchema = z.object({}).strict();
+/** Integer minor units: 100 units display as 1.00 demo credit; no floating-point settlement. */
 export const moneySchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 export const BETS = [100, 200, 500, 1000] as const;
 export const PAYOUT_SCALE = 100;

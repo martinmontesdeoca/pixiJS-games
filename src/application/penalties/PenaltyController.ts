@@ -3,6 +3,7 @@ import { penaltyKickSchema } from '../../../shared/penalties';
 import type { PenaltyAim } from '../../../shared/penalties';
 import type { PenaltyIntentStore, PenaltyPort, PenaltyPresentation, PenaltyState } from './PenaltyPort';
 
+/** Coordinates one wager and its presentation, retaining uncertain intents for recovery. */
 export class PenaltyController {
   private state: PenaltyState = { phase: 'loading' };
   private disposed = false;
@@ -11,6 +12,7 @@ export class PenaltyController {
   get phase(): PenaltyState['phase'] { return this.state.phase; }
   get canConfigure(): boolean { return this.phase === 'ready'; }
 
+  /** Replays a stored intent with its original key before accepting new wagers. */
   async recover(): Promise<void> {
     if (this.disposed || !['loading', 'ready', 'error'].includes(this.phase)) return;
     this.view.cancel();
@@ -29,6 +31,10 @@ export class PenaltyController {
     } catch (error) { this.fail(error); }
   }
 
+  /**
+   * Persists and submits one wager, then animates only the confirmed server result.
+   * Concurrent calls outside ready are ignored; animation skips have no economic effect.
+   */
   async shoot(betMinor: number, zone: number, aim?: PenaltyAim): Promise<void> {
     if (this.disposed || this.state.phase !== 'ready') return;
     const snapshot = this.state.snapshot;

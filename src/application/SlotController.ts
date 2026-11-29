@@ -31,6 +31,7 @@ export class SlotController {
     return (this.state.phase === 'requesting' || this.state.phase === 'animating') && this.state.stopRequested;
   }
 
+  /** Restores the latest server snapshot without placing another wager or replaying a payout. */
   async recover(): Promise<void> {
     if (this.disposed || !['loading', 'ready', 'bonus', 'error'].includes(this.state.phase)) return;
     const generation = ++this.generation;
@@ -44,6 +45,7 @@ export class SlotController {
     } catch (error) { if (!this.disposed && generation === this.generation) this.fail(error); }
   }
 
+  /** Submits one intent, presents its result and reconciles the wallet before enabling play. */
   async spin(betMinor: number, demoMode: DemoMode = false): Promise<void> {
     if (this.disposed || this.state.phase !== 'ready') return;
     const previous = this.state.snapshot;
@@ -78,6 +80,7 @@ export class SlotController {
     }
   }
 
+  /** Accelerates presentation only; a pending request still waits for server confirmation. */
   stopReels(): void {
     if (this.disposed || (this.state.phase !== 'requesting' && this.state.phase !== 'animating') || this.state.stopRequested) return;
     const state = this.state;
@@ -86,6 +89,7 @@ export class SlotController {
     if (state.phase === 'animating') this.view.hurrySpin();
   }
 
+  /** Requests one unrevealed bonus option and reads the resulting authoritative snapshot. */
   async pick(index: number): Promise<void> {
     if (this.disposed || this.state.phase !== 'bonus' || !this.state.snapshot.round) return;
     const previous = this.state.snapshot;
@@ -110,6 +114,7 @@ export class SlotController {
     return null;
   }
 
+  /** Presents the already credited bonus total; never submits a payment command. */
   async completeBonus(): Promise<void> {
     if (this.disposed || this.state.phase !== 'bonusComplete' || !this.state.snapshot.round) return;
     const snapshot = this.state.snapshot;

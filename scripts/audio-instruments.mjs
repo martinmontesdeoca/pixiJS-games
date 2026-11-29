@@ -1,4 +1,15 @@
 // Original procedural instruments. Used only by offline JSON authoring scripts.
+/**
+ * Authors one oscillator envelope. Timing is in milliseconds; ratio is relative to baseHz.
+ * @param {number} ratio - Starting frequency multiplier.
+ * @param {number} atMs - Offset from the start of the cue.
+ * @param {number} durationMs - Note lifetime.
+ * @param {'sine'|'triangle'|'sawtooth'|'square'} wave - Oscillator waveform.
+ * @param {number} volume - Linear gain before channel/master volume.
+ * @param {number} filterHz - Low-pass cutoff in hertz.
+ * @param {number} [endRatio] - Ending frequency multiplier.
+ * @param {number} [attackMs] - Attack duration.
+ */
 export const note = (ratio, atMs, durationMs, wave, volume, filterHz, endRatio = ratio, attackMs = 5) =>
   ({ atMs, durationMs, ratio, endRatio, volume, wave, attackMs, filterHz });
 export const recipe = (...notes) => ({ notes: notes.flat() });
