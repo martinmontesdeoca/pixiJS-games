@@ -1,0 +1,12 @@
+import { pickCommandSchema, spinCommandSchema } from '../shared/protocol.js';
+import { GameError } from './game/RoundService.js';
+import type { RoundService } from './game/RoundService.js';
+import { penaltyKickSchema } from '../shared/penalties.js';
+
+export function dispatchCommand(service: RoundService, sessionId: string, path: string, body: unknown, production: boolean) {
+  if (path === '/api/penalties/kick') return service.kickPenalty(sessionId, penaltyKickSchema.parse(body));
+  const mode = path === '/api/demo/bonus' ? true : path === '/api/demo/big' ? 'big' : path === '/api/demo/mega' ? 'mega' : false;
+  if (path === '/api/spin' || (mode && !production)) return service.spin(sessionId, spinCommandSchema.parse(body), mode);
+  if (path === '/api/pick') return service.pick(sessionId, pickCommandSchema.parse(body));
+  throw new GameError('NOT_FOUND', 'Ruta no disponible.', 404);
+}
