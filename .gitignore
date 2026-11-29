@@ -6,13 +6,12 @@ dist/
 .env.*
 !.env.example
 
-# Publication excludes test sources, reports, local art sources and diagnostics.
+# Publication excludes test sources, reports, backups and diagnostics.
 tests/
 vitest.config.ts
 tsconfig.tests.json
 docs/validation.md
 docs/code-review.md
-art/source/
 **/__pycache__/
 *.py[cod]
 *.blend1
