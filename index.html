@@ -47,7 +47,7 @@
         <div class="home-collection-heading"><h2 data-i18n="home.collection">EXPLORÁ LOS JUEGOS</h2><span data-i18n="home.available">LISTOS PARA JUGAR</span></div>
         <ul id="game-cards" class="game-cards" aria-label="Juegos disponibles" data-i18n-aria="home.games"></ul>
         <p id="home-error" class="error-message" role="alert" hidden></p>
-        <div class="home-note"><span class="home-note-mark" aria-hidden="true">V</span><p data-i18n="home.note">Elegí un juego. Entrá en su mundo. Todos usan créditos ficticios y conservan tu progreso al volver.</p></div>
+        <div class="home-note"><span class="home-note-mark" aria-hidden="true">V</span><p data-i18n="home.note">Elegí un juego. Entrá en su mundo. Tu progreso se conserva al volver.</p></div>
         <p class="home-credits"><span data-i18n="home.credits">Arte de fútbol: PropShop · Rig y renders modificados</span> · <a href="https://sketchfab.com/3d-models/low-poly-soccer-player-45270d99f19d45fab208a70d1929469f" target="_blank" rel="noopener noreferrer">Low Poly Soccer Player</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> · <a href="https://polyhaven.com/a/orlando_stadium" target="_blank" rel="noopener noreferrer">Poly Haven</a> (CC0)</p>
       </section>
 
@@ -73,12 +73,12 @@
             <span class="edge-light edge-right" aria-hidden="true"></span>
             <div id="loading" class="loading"><span class="loader"></span><p id="loading-message">Preparando la bóveda…</p></div>
           </div>
-          <div class="machine-bottom"><span data-i18n="static.reels">5 RODILLOS / 3 FILAS</span><span class="status" id="status" role="status">Cargando…</span><span>PIXI / WEBGL</span></div>
+          <div class="machine-bottom"><span data-i18n="static.reels">5 RODILLOS / 3 FILAS</span><span class="status" id="status" role="status">Cargando…</span></div>
         </div>
 
         <div class="controls">
           <div class="credit-summary">
-            <div class="metric balance"><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="balance">—</strong><span class="metric-unit" data-i18n="static.balance">SALDO DE DEMOSTRACIÓN</span></div>
+            <div class="metric balance"><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="balance">—</strong></div>
             <div class="metric win"><span class="metric-label" data-i18n="static.payout">PAGO</span><strong id="win">0,00</strong></div>
           </div>
           <div class="bet-control"><span class="metric-label" data-i18n="static.totalBet">APUESTA TOTAL</span><div class="stepper"><button id="bet-minus" aria-label="Reducir apuesta" data-i18n-aria="static.betDown" disabled>−</button><strong id="bet">2,00</strong><button id="bet-plus" aria-label="Aumentar apuesta" data-i18n-aria="static.betUp" disabled>+</button></div></div>
@@ -110,7 +110,7 @@
 
       <section id="penalty-root" class="penalty-game" aria-labelledby="penalty-title" hidden>
         <header class="penalty-heading"><div class="penalty-brand"><span class="penalty-crest" aria-hidden="true"><svg viewBox="0 0 64 76" fill="none"><path d="M5 5h54v40c0 11-13 21-27 27C18 66 5 56 5 45Z" stroke="currentColor" stroke-width="3"/><path d="M16 35V20h32v15M24 20v15m16-15v15m-24-7h32" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="48" r="10" stroke="currentColor" stroke-width="2"/><path d="m32 42 6 4-2 7h-8l-2-7Z" fill="currentColor"/></svg></span><div><span class="eyebrow" data-i18n="penalty.eyebrow">EL PARTIDO SE DEFINE AQUÍ</span><h1 id="penalty-title">PENALTY ARENA</h1></div></div><span class="penalty-badge">2×<small data-i18n="penalty.payout">GOL PAGA 2×</small></span></header>
-        <div class="feature-strip"><span data-i18n="penalty.chance">48% PROBABILIDAD DE GOL</span><span>PIXI / WEBGL</span><span><span data-i18n="static.rtp">RTP TEÓRICO</span> <b>96%</b></span></div>
+        <div class="feature-strip"><span data-i18n="penalty.chance">48% PROBABILIDAD DE GOL</span><span><span data-i18n="static.rtp">RTP TEÓRICO</span> <b>96%</b></span></div>
         <div class="penalty-arena"><div id="penalty-canvas" role="img" data-i18n-aria="penalty.canvas" aria-label="Estadio de penales"></div><div class="penalty-live"><span class="live-dot" aria-hidden="true"></span><span id="penalty-status" role="status" data-i18n="penalty.loading">Preparando el estadio…</span></div><button id="penalty-skip" class="win-skip" hidden data-i18n="penalty.skip">SALTAR ANIMACIÓN</button></div>
         <div class="penalty-console">
           <div class="penalty-targets"><span class="metric-label" data-i18n="penalty.aim">APUNTÁ AL ARCO</span><button id="penalty-aim-control" class="penalty-aim-control" type="button" aria-describedby="penalty-aim-hint" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" disabled><span aria-hidden="true">⌖</span><span data-i18n="penalty.adjustAim">AJUSTAR MIRA</span></button><span id="penalty-target-label" class="metric-unit" role="status"></span><span id="penalty-aim-hint" class="metric-unit" data-i18n="penalty.aimHint">Tocá cualquier punto del arco o usá las flechas del teclado.</span></div>
@@ -143,7 +143,7 @@
         <div class="utility-row"><button id="penalty-history" class="text-button utility-button" data-i18n="static.history">Historial de rondas</button><button id="penalty-recover" hidden disabled class="text-button utility-button" data-i18n="static.recover">Recuperar ronda</button></div>
       </section>
 
-      <footer class="footer"><span id="connection-status" role="status" data-i18n="home.footer">VAULT GAMES / HTML5 COLLECTION</span><span data-i18n="static.disclaimer">Sin dinero real · Sin premios canjeables</span></footer>
+      <footer class="footer"><span id="connection-status" role="status" data-i18n="home.footer">VAULT GAMES</span></footer>
     </main>
 
     <dialog id="bonus-dialog" class="bonus-dialog" aria-labelledby="bonus-title">
@@ -154,7 +154,7 @@
       <button id="bonus-recover" hidden disabled class="text-button" data-i18n="bonus.recover">Recuperar estado del bono</button>
       <p id="bonus-auto-status" class="bonus-auto-status" role="status" hidden></p><button id="bonus-auto-stop" class="text-button" hidden data-i18n="bonus.stopAuto">Detener automático</button>
       <p id="bonus-error" class="error-message" role="alert" hidden></p>
-      <p class="bonus-note" data-i18n="bonus.note">Los premios se confirman en el servidor. Tu progreso se conserva al recargar.</p>
+      <p class="bonus-note" data-i18n="bonus.note">Tu progreso se conserva al recargar.</p>
     </dialog>
 
     <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title"><button id="info-close" class="dialog-close" aria-label="Cerrar información" data-i18n-aria="info.close">×</button><h2 id="info-title" data-i18n="info.title">Cómo jugar</h2><div id="info-content"></div></dialog>
