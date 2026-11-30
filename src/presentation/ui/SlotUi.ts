@@ -170,7 +170,9 @@ export class SlotUi {
     element('demo-big', HTMLButtonElement).disabled = !ready;
     element('demo-mega', HTMLButtonElement).disabled = !ready;
     demoButton.title = this.i18n.t('demo.bet', { amount: this.i18n.credits(this.betMinor) });
-    element('recover', HTMLButtonElement).disabled = !controls.recover;
+    const recovery = element('recover', HTMLButtonElement);
+    recovery.hidden = !controls.recover;
+    recovery.disabled = !controls.recover;
     const spinKey = state.phase === 'bonus' ? 'spin.bonus' : spinning
       ? stopRequested ? 'spin.stopping' : controls.stopReels ? 'spin.stop' : 'spin.spinning'
       : state.phase === 'celebrating' ? 'spin.paying' : busy ? 'spin.loading' : 'spin.ready';

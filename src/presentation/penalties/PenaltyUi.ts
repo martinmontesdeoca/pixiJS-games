@@ -87,7 +87,9 @@ export class PenaltyUi {
     element('penalty-shoot', HTMLButtonElement).disabled = !this.ready || !!this.snapshot?.slotBonusPending;
     this.bet.disabled = !this.ready;
     this.aimControl.disabled = !this.ready || !!this.snapshot?.slotBonusPending;
-    element('penalty-recover', HTMLButtonElement).disabled = !inspecting;
+    const recovery = element('penalty-recover', HTMLButtonElement);
+    recovery.hidden = state.phase !== 'error';
+    recovery.disabled = !inspecting || state.phase !== 'error';
     const skip = element('penalty-skip', HTMLButtonElement); skip.hidden = state.phase !== 'animating'; skip.disabled = state.phase !== 'animating';
     element('penalty-status', HTMLElement).textContent = this.i18n.t(`penalty.${state.phase}`);
     element('penalty-bonus-link', HTMLAnchorElement).hidden = !this.snapshot?.slotBonusPending;

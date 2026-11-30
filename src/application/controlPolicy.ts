@@ -9,7 +9,7 @@ export function controlPolicy(phase: GameState['phase'], autoRunning: boolean, t
     stopReels: manual && !stopRequested && (phase === 'requesting' || phase === 'animating'),
     skipWins: manual && phase === 'celebrating',
     inspect: manual && (phase === 'ready' || phase === 'error'),
-    recover: manual && ['ready', 'bonus', 'error'].includes(phase),
+    recover: manual && phase === 'error',
     newSession: manual && phase === 'error',
     bonusPick: manual && phase === 'bonus',
     bonusContinue: manual && phase === 'bonusComplete',

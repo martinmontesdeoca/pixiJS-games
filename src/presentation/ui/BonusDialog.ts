@@ -96,6 +96,7 @@ export class BonusDialog {
   }
 
   render(state: GameState, controls: ControlPolicy): void {
+    this.recoveryButton.hidden = !controls.recover;
     this.canPick = controls.bonusPick;
     this.canContinue = controls.bonusContinue;
     this.closeButton.disabled = !this.canContinue || !this.reveal.ready;

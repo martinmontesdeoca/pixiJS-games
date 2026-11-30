@@ -43,7 +43,7 @@ npm start
 - El menú junto a ♫ incluye **Idioma: Español / English**. Sonido activado/silenciado, ambos volúmenes e idioma se guardan al cambiarlos y se restauran al recargar. Si el sonido estaba activado, se reanuda al primer toque o pulsación. Más idiomas: agregar un diccionario JSON y una entrada al catálogo, sin modificar TypeScript; ver [idiomas y preferencias](docs/localization.md).
 - La apuesta se descuenta visualmente apenas el servidor confirma el giro, mientras los reels siguen girando. El premio permanece reservado para su animación de win; una solicitud sin confirmar no inventa un descuento ni un reembolso.
 - **Probar bono · demo** es una herramienta de desarrollo: realiza una apuesta normal por el importe seleccionado y fuerza el disparador. No está disponible al ejecutar `npm start`.
-- **Recuperar ronda** consulta el estado del servidor tras una interrupción. Una recarga recupera automáticamente un bono pendiente.
+- **Recuperar ronda** aparece ante un error que requiere sincronizar el estado con el servidor. Se oculta en reposo, durante el juego normal y en un bono disponible para continuar. Al abrir o recargar la página, la recuperación es automática, incluidos los cofres ya seleccionados; no vuelve a acreditar premios confirmados.
 - Historial de las últimas veinte rondas. Neon Vault y Solar Temple se eligen desde sus tarjetas en Home; dentro del slot solo está el enlace de regreso a Todos los juegos.
 - Cada combinación ganadora se presenta por separado, sin dibujar líneas. Sus símbolos se animan y el resto se atenúa; un contador muestra el premio de esa combinación, seguido por el total.
 - Big Win desde 15× y Mega Win desde 50× la apuesta total. Las categorías son presentación y nunca cambian el premio del servidor.

@@ -89,7 +89,7 @@
         </div>
         <div class="utility-row">
           <button id="history" class="text-button utility-button"><span class="utility-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a9 9 0 1 1-1 8M4 2v5h5M12 7v5l3 2"/></svg></span><span data-i18n="static.history">Historial de rondas</span></button>
-          <button id="recover" class="text-button utility-button"><span class="utility-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9a8 8 0 0 1 14-2l2 3m0-6v6h-6M19 15a8 8 0 0 1-14 2l-2-3m0 6v-6h6"/></svg></span><span data-i18n="static.recover">Recuperar ronda</span></button>
+          <button id="recover" hidden disabled class="text-button utility-button"><span class="utility-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9a8 8 0 0 1 14-2l2 3m0-6v6h-6M19 15a8 8 0 0 1-14 2l-2-3m0 6v-6h6"/></svg></span><span data-i18n="static.recover">Recuperar ronda</span></button>
           <button id="demo-bonus" class="text-button utility-button demo-bonus" hidden><span class="utility-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg></span><span data-i18n="static.demoBonus">Probar bono · demo</span></button>
         </div>
         <details id="demo-tools" class="demo-tools" hidden><summary data-i18n="static.scenarios">Escenarios de prueba · solo desarrollo</summary><div><button id="demo-big" class="text-button" data-i18n="static.demoBig">Probar Big Win</button><button id="demo-mega" class="text-button">Probar Mega Win · 50 combinaciones</button></div></details>
@@ -131,7 +131,7 @@
         <p class="penalty-credits"><span data-i18n="penalty.artCredits">Créditos 3D</span>: <a href="https://sketchfab.com/3d-models/low-poly-soccer-player-45270d99f19d45fab208a70d1929469f" target="_blank" rel="noopener noreferrer">Low Poly Soccer Player · PropShop</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · <span data-i18n="penalty.artChanges">Rig, uniformes y renders modificados</span> · <a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> · <a href="https://polyhaven.com/a/orlando_stadium" target="_blank" rel="noopener noreferrer">Orlando Stadium · Poly Haven</a> · <a href="https://ambientcg.com/view?id=Grass004" target="_blank" rel="noopener noreferrer">Grass004 · ambientCG</a> (CC0)</p>
         <p class="penalty-credits"><a href="https://opengameart.org/content/free-crowd-cheering-sounds" target="_blank" rel="noopener noreferrer" data-i18n="penalty.audioCredits">Audio de público: Gregor Quendel · fragmentos, mezcla y compresión modificados</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p>
         <p id="penalty-error" class="error-message" role="alert" hidden></p><a id="penalty-bonus-link" class="text-button" href="/?game=slot" data-i18n="penalty.bonusPending" hidden>Terminá el bono del slot antes de patear.</a>
-        <div class="utility-row"><button id="penalty-history" class="text-button utility-button" data-i18n="static.history">Historial de rondas</button><button id="penalty-recover" class="text-button utility-button" data-i18n="static.recover">Recuperar ronda</button></div>
+        <div class="utility-row"><button id="penalty-history" class="text-button utility-button" data-i18n="static.history">Historial de rondas</button><button id="penalty-recover" hidden disabled class="text-button utility-button" data-i18n="static.recover">Recuperar ronda</button></div>
       </section>
 
       <footer class="footer"><span id="connection-status" role="status" data-i18n="home.footer">VAULT STUDIO / HTML5 COLLECTION</span><span data-i18n="static.disclaimer">Sin dinero real · Sin premios canjeables</span></footer>
@@ -142,7 +142,7 @@
       <div id="bonus-cards" class="bonus-cards"></div>
       <div class="bonus-total"><span id="bonus-remaining">3 selecciones disponibles</span><strong id="bonus-total">0,00</strong><span data-i18n="bonus.collected">CRÉDITOS DESCUBIERTOS</span></div>
       <button id="bonus-close" class="primary-button" hidden data-i18n="bonus.continue">COBRADO · CONTINUAR</button>
-      <button id="bonus-recover" class="text-button" data-i18n="bonus.recover">Recuperar estado del bono</button>
+      <button id="bonus-recover" hidden disabled class="text-button" data-i18n="bonus.recover">Recuperar estado del bono</button>
       <p id="bonus-auto-status" class="bonus-auto-status" role="status" hidden></p><button id="bonus-auto-stop" class="text-button" hidden data-i18n="bonus.stopAuto">Detener automático</button>
       <p id="bonus-error" class="error-message" role="alert" hidden></p>
       <p class="bonus-note" data-i18n="bonus.note">Los premios se confirman en el servidor. Tu progreso se conserva al recargar.</p>
