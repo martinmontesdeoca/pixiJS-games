@@ -8,7 +8,7 @@
   },
   "scripts": {
     "db:migrate": "tsx scripts/migrate.ts",
-    "start:gateway": "tsx server/realtime/gateway.ts",
+    "start:gateway": "tsx server/realtime/startGateway.ts",
     "dev": "tsx scripts/dev.ts",
     "dev:client": "vite --host 127.0.0.1",
     "dev:server": "tsx watch server/index.ts",
@@ -22,6 +22,7 @@
     "start": "tsx server/index.ts --production"
   },
   "dependencies": {
+    "@google-cloud/firestore": "9.4.1",
     "pg": "^8.23.1",
     "pixi.js": "^8.16.0",
     "ws": "^8.23.0",
