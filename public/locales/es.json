@@ -6,7 +6,6 @@
   "direction": "ltr",
   "messages": {
     "startup.title": "Cargando juego",
-    "startup.detail": "Preparando recursos y conectando con el servidor…",
     "startup.error": "No pudimos completar la carga. Podés reintentar sin perder tu ronda confirmada.",
     "startup.retry": "Reintentar",
     "menu.language": "Idioma",
@@ -33,7 +32,7 @@
     "static.reels": "5 RODILLOS / 3 FILAS",
     "static.credits": "CRÉDITOS",
     "static.balance": "SALDO DE DEMOSTRACIÓN",
-    "static.lastWin": "ÚLTIMO PREMIO",
+    "static.payout": "PAGO",
     "static.totalBet": "APUESTA TOTAL",
     "static.betDown": "Reducir apuesta",
     "static.betUp": "Aumentar apuesta",

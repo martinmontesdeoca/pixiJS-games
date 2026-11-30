@@ -5,14 +5,12 @@
   color: #f2f6ff; background: radial-gradient(ellipse at 50% 40%, #182b40 0, #0b1423 45%, #060a12 100%);
 }
 .startup-panel { max-width: 420px; text-align: center; }
-.startup-brand { font-size: 12px; font-weight: 800; letter-spacing: .35em; color: #84e7d5; }
 .startup-orbit { width: 108px; height: 108px; margin: 42px auto 32px; position: relative; display: grid; place-items: center; }
 .startup-orbit::before, .startup-orbit::after {
   content: ''; position: absolute; inset: 0; border: 2px solid #84e7d51a;
   border-top-color: #84e7d5; border-radius: 50%; animation: startup-turn 1.4s linear infinite;
 }
 .startup-orbit::after { inset: 12px; border-top-color: #f0c76b; animation-direction: reverse; animation-duration: 2s; }
-.startup-orbit span { font-size: 28px; font-weight: 900; color: #84e7d5; }
 .startup-panel h1 { font-size: clamp(25px, 6vw, 36px); margin: 0 0 16px; letter-spacing: -.03em; }
 .startup-panel p { font-size: 14px; line-height: 1.7; color: #a7b8cb; }
 .startup-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 28px; align-items: center; }

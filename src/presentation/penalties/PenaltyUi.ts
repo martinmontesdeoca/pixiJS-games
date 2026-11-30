@@ -99,7 +99,6 @@ export class PenaltyUi {
     if (state.phase === 'animating') { this.displayedCount = 0; this.count(0); }
     else if (this.snapshot) {
       element('penalty-balance', HTMLElement).textContent = this.i18n.credits(this.snapshot.balanceMinor);
-      element('penalty-win', HTMLElement).textContent = this.i18n.credits(this.snapshot.round?.payoutMinor ?? 0);
     }
     const result = element('penalty-result', HTMLElement);
     result.textContent = state.phase === 'ready' && this.snapshot?.round ? this.i18n.t('penalty.result', {
@@ -115,7 +114,6 @@ export class PenaltyUi {
     if (next === this.displayedCount && amountMinor !== 0) return;
     this.displayedCount = next;
     element('penalty-balance', HTMLElement).textContent = this.i18n.credits(state.snapshot.balanceMinor - state.round.payoutMinor + this.displayedCount);
-    element('penalty-win', HTMLElement).textContent = this.i18n.credits(this.displayedCount);
   }
   applyTheme(theme: PenaltyTheme): void {
     this.theme = theme;

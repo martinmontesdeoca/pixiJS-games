@@ -22,7 +22,6 @@
 .penalty-ball-icon { font-size:33px; filter:grayscale(1); }
 .penalty-wallet { border-left:1px solid #ffffff16; padding-left:25px; }
 .penalty-wallet strong { font-size:25px; font-variant-numeric:tabular-nums; }
-#penalty-win { color:var(--gold); font-size:20px; }
 .penalty-result { text-align:center; color:var(--accent); font-weight:600; min-height:24px; font-size:14px; }
 .penalty-game .utility-row { justify-content:center; }
 .penalty-wardrobe { margin:18px 0; padding:16px 22px; border:1px solid #ffffff20; border-radius:16px; background:color-mix(in srgb,var(--panel) 92%,transparent); }

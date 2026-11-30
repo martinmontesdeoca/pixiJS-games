@@ -11,10 +11,8 @@
   <body>
     <div id="startup-screen" class="startup-screen" hidden aria-busy="true">
       <div class="startup-panel">
-        <div class="startup-brand">VAULT / STUDIO</div>
-        <div class="startup-orbit" aria-hidden="true"><span>V</span></div>
+        <div class="startup-orbit" aria-hidden="true"></div>
         <h1 data-i18n="startup.title">Cargando juego</h1>
-        <p id="startup-detail" role="status" data-i18n="startup.detail">Preparando recursos y conectando con el servidor…</p>
         <p id="startup-error" role="alert" data-i18n="startup.error" hidden>No pudimos completar la carga. Podés reintentar sin perder tu ronda confirmada.</p>
         <div id="startup-actions" class="startup-actions" hidden><button id="startup-retry" type="button" data-i18n="startup.retry">Reintentar</button><a href="/" data-i18n="nav.home">← Todos los juegos</a></div>
       </div>
@@ -80,7 +78,7 @@
         <div class="controls">
           <div class="credit-summary">
             <div class="metric balance"><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="balance">—</strong><span class="metric-unit" data-i18n="static.balance">SALDO DE DEMOSTRACIÓN</span></div>
-            <div class="metric win"><span class="metric-label" data-i18n="static.lastWin">ÚLTIMO PREMIO</span><strong id="win">0,00</strong><span id="win-description" class="metric-unit">LA SIGUIENTE RELIQUIA TE ESPERA</span></div>
+            <div class="metric win"><span class="metric-label" data-i18n="static.payout">PAGO</span><strong id="win">0,00</strong></div>
           </div>
           <div class="bet-control"><span class="metric-label" data-i18n="static.totalBet">APUESTA TOTAL</span><div class="stepper"><button id="bet-minus" aria-label="Reducir apuesta" data-i18n-aria="static.betDown" disabled>−</button><strong id="bet">2,00</strong><button id="bet-plus" aria-label="Aumentar apuesta" data-i18n-aria="static.betUp" disabled>+</button></div></div>
           <div class="spin-stack">
@@ -117,7 +115,7 @@
           <div class="penalty-targets"><span class="metric-label" data-i18n="penalty.aim">APUNTÁ AL ARCO</span><button id="penalty-aim-control" class="penalty-aim-control" type="button" aria-describedby="penalty-aim-hint" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" disabled><span aria-hidden="true">⌖</span><span data-i18n="penalty.adjustAim">AJUSTAR MIRA</span></button><span id="penalty-target-label" class="metric-unit" role="status"></span><span id="penalty-aim-hint" class="metric-unit" data-i18n="penalty.aimHint">Tocá cualquier punto del arco o usá las flechas del teclado.</span></div>
           <div class="penalty-stake"><label for="penalty-bet" class="metric-label" data-i18n="static.totalBet">APUESTA TOTAL</label><select id="penalty-bet" disabled></select><span class="metric-unit" data-i18n="penalty.hint">Elegí el punto del remate y pateá.</span></div>
           <button id="penalty-shoot" class="penalty-shoot" disabled><span aria-hidden="true" class="penalty-ball-icon">⚽</span><strong data-i18n="penalty.shoot">PATEAR</strong><span class="metric-unit" data-i18n="static.space">ESPACIO</span></button>
-          <div class="penalty-wallet"><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="penalty-balance">—</strong><span class="metric-label" data-i18n="static.lastWin">ÚLTIMO PREMIO</span><strong id="penalty-win">0,00</strong></div>
+          <div class="penalty-wallet"><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="penalty-balance">—</strong></div>
         </div>
         <p id="penalty-result" class="penalty-result" aria-live="polite" data-i18n="penalty.next">El siguiente penal te espera</p>
         <details id="penalty-wardrobe" class="penalty-wardrobe" inert>

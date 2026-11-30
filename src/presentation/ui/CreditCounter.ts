@@ -22,7 +22,11 @@ export class CreditCounter {
     const previousPhase = this.phase;
     this.phase = state.phase;
     if (!('snapshot' in state)) { this.settle(); return; }
-    if (state.phase === 'requesting') return;
+    if (state.phase === 'requesting') {
+      this.count = undefined;
+      this.winMinor = 0;
+      return;
+    }
     const previous = this.snapshot;
     this.snapshot = state.snapshot;
     const round = state.snapshot.round;
@@ -67,6 +71,7 @@ export class CreditCounter {
   }
 
   update(deltaMs: number, reducedMotion: boolean): void {
+    if (this.phase === 'requesting') return;
     if (this.count?.kind === 'spin') return;
     if (reducedMotion) { this.settle(); return; }
     const count = this.count;

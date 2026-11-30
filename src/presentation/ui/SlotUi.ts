@@ -190,7 +190,6 @@ export class SlotUi {
       this.paintCredits();
       const round = this.snapshot.round;
       const amount = round ? round.baseWinMinor + round.bonusWinMinor : 0;
-      element('win-description', HTMLElement).textContent = this.i18n.t(amount > 0 ? 'status.confirmed' : 'status.nextRelic');
       if (state.phase === 'ready' || state.phase === 'bonus') {
         const description = round?.grid.map((column, index) => this.i18n.t('result.reel', { index: index + 1, symbols: column.map((id) => this.i18n.theme(this.theme.id, `symbol.${id}`, this.theme.symbols[id].label)).join(', ') })).join('. ');
         element('result', HTMLElement).textContent = description ? this.i18n.t('result.prize', { description, amount: this.i18n.credits(amount) }) : this.i18n.t('result.ready');

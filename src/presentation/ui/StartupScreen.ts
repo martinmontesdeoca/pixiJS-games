@@ -35,7 +35,6 @@ export class StartupScreen implements StartupObserver {
     this.root.setAttribute('aria-busy', 'false');
     element('startup-error', HTMLElement).hidden = false;
     element('startup-actions', HTMLElement).hidden = false;
-    element('startup-detail', HTMLElement).hidden = true;
     this.retry.focus();
   }
 

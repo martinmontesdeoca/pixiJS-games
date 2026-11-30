@@ -6,7 +6,6 @@
   "direction": "ltr",
   "messages": {
     "startup.title": "Loading game",
-    "startup.detail": "Preparing assets and connecting to the server…",
     "startup.error": "We couldn't finish loading. Retry without losing your confirmed round.",
     "startup.retry": "Retry",
     "menu.language": "Language",
@@ -33,7 +32,7 @@
     "static.reels": "5 REELS / 3 ROWS",
     "static.credits": "CREDITS",
     "static.balance": "DEMO BALANCE",
-    "static.lastWin": "LAST WIN",
+    "static.payout": "PAYOUT",
     "static.totalBet": "TOTAL BET",
     "static.betDown": "Decrease bet",
     "static.betUp": "Increase bet",
