@@ -1,10 +1,10 @@
-# Vault Studio
+# VAULT GAMES
 
 La pantalla de inicio muestra tres tarjetas: **Neon Vault**, **Solar Temple** y **Penales**. Los dos primeros usan el mismo motor de slot con diferentes temas; fútbol tiene su propio arranque, escena y controles. La Home no inicializa un juego ni abre sesiones o WebSocket. [Navegación, catálogo y carga](docs/home.md).
 
 **Penales instantáneos — Penalty Arena** es el segundo motor de juego en PixiJS, con identidad deportiva propia, puntería libre mediante clic/toque dentro del arco, saldo compartido, animaciones de remate/arquero y RTP teórico 96%. Su manifiesto visual y musical es independiente de Neon Vault y Solar Temple. Acceso directo: `http://127.0.0.1:5173/?game=penalties`. [Reglas, arquitectura y recuperación](docs/penalties.md).
 
-Demo publicada: [Vault Studio](https://pixijs-games-demo.netlify.app/). El frontend y backend usan [Netlify y WebSocket](docs/netlify.md), con [persistencia Firestore en Firebase Spark](docs/firebase.md); PostgreSQL queda como adaptador alternativo. El cliente combina comandos REST y eventos WebSocket autenticados, conservando la autoridad del servidor. El proyecto Firebase de portfolio es independiente de AstraPlayers.
+Demo publicada: [VAULT GAMES](https://pixijs-games-demo.netlify.app/). El frontend y backend usan [Netlify y WebSocket](docs/netlify.md), con [persistencia Firestore en Firebase Spark](docs/firebase.md); PostgreSQL queda como adaptador alternativo. El cliente combina comandos REST y eventos WebSocket autenticados, conservando la autoridad del servidor. La demo usa un proyecto Firebase dedicado.
 
 Los tres juegos comparten una pantalla de carga animada: bloquea los controles hasta cargar recursos, recuperar la sesión autoritativa y autenticar WebSocket. Si la preparación falla o supera 30 segundos, permite reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
 
@@ -106,7 +106,7 @@ Ver [matemática y RTP](docs/math.md) para probabilidades, contribución del bon
 
 Las animaciones de entrada del bono, impulso de rodillos y apertura de cofres están implementadas con **PixiJS y TypeScript propios**, sin runtime de pago. Se incluyen en desarrollo y en el build público sin parámetros de activación. Spine se retiró por la condición de publicar esta demo sin comprar licencias; esta versión no demuestra integración Spine. Ver [animaciones y licencias](docs/animation.md).
 
-Pendiente para futuras iteraciones: contenedor iframe acordado con backend, CI de regresión visual y profiling en Android/iOS reales. La comunicación REST/WebSocket está implementada; su despliegue con PostgreSQL y gateway aún requiere configurar los servicios. No se anuncia soporte WebGPU.
+Pendiente para futuras iteraciones: contenedor iframe acordado con backend, CI de regresión visual y profiling en Android/iOS reales. La demo publicada ya usa REST y WebSocket autenticado con Firestore en Netlify; el adaptador PostgreSQL queda como alternativa que requiere su propia configuración. No se anuncia soporte WebGPU.
 
 ## Dirección de arte
 

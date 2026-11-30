@@ -24,7 +24,7 @@ El arte de slots reutiliza sus SVG originales. La tarjeta de fútbol usa un pós
 
 - Elegir una tarjeta de slot carga el tema indicado por un ID validado en el catálogo, por encima de la preferencia anterior. No permite pedir una URL arbitraria. Dentro de cada slot no hay selector ni enlace al otro: se vuelve a **Todos los juegos** y se elige la tarjeta correspondiente. La ruta explícita conserva el juego al recargar o compartir el enlace.
 - Fútbol usa su manifiesto propio `penalty-arena/theme.json` y la clave `penalties.theme`; los slots conservan `slot.theme`. Las antiguas preferencias de fútbol que señalaban a Neon/Solar migran a Penalty Arena. El selector de temas de slot no aparece en fútbol. Idioma, volúmenes y sesión siguen compartidos.
-- La Home tiene selector de idioma propio y conserva los niveles de audio existentes al guardar el idioma. Español e inglés están incluidos; más idiomas siguen el catálogo y contrato de localización del proyecto.
+- La Home tiene un menú Configuración con idioma y créditos de recursos y conserva los niveles de audio existentes al guardar el idioma. Español e inglés están incluidos; más idiomas siguen el catálogo y contrato de localización del proyecto.
 - Las tarjetas usan tres columnas en escritorio y una bajo 700 px, con foco visible y estados hover. No hay animaciones de render continuas en la Home; los efectos de transición respetan movimiento reducido.
 
 ## Validación

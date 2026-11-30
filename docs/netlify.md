@@ -11,7 +11,7 @@ La demo de portfolio usa el adaptador **Firestore en Firebase Spark** descrito e
 
 ## Despliegue activo
 
-[Vault Studio](https://pixijs-games-demo.netlify.app/) sirve los tres juegos, REST mediante Functions y WebSocket mediante Netlify Server. Firestore confirma saldo, rondas e idempotencia en transacciones; sus documentos de revisión alimentan las suscripciones del gateway. La Function diaria `cleanup` elimina registros vencidos con un límite por ejecución. Ver configuración y mantenimiento en [firebase.md](firebase.md).
+[VAULT GAMES](https://pixijs-games-demo.netlify.app/) sirve los tres juegos, REST mediante Functions y WebSocket mediante Netlify Server. Firestore confirma saldo, rondas e idempotencia en transacciones; sus documentos de revisión alimentan las suscripciones del gateway. La Function diaria `cleanup` elimina registros vencidos con un límite por ejecución. Ver configuración y mantenimiento en [firebase.md](firebase.md).
 
 Los secretos de producción están disponibles para el build privado, Functions y runtime de Server con autorización del propietario. No se incluyen en variables `VITE_*` ni en los assets del cliente. Publicar con Node 24 y `netlify deploy --prod --context production`; subir solo `dist/` no despliega el backend.
 

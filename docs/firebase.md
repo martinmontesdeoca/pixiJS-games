@@ -22,7 +22,7 @@ The deployed service account has `roles/datastore.user` only on this portfolio p
 
 The private credential and realtime secret are stored as production secrets in Netlify. The account's environment configuration exposes them to private builds, Functions and Server runtime, as authorized by the project owner. They must never be copied into generated client assets or printed by build scripts. Restrict access to the Netlify project and review changes to build scripts before deployment.
 
-The public deployment is [Vault Studio](https://pixijs-games-demo.netlify.app/), with Firestore-backed REST and authenticated WSS on the same domain. Netlify Server is currently free during Early Access. Functions, web requests, bandwidth and deployments still use the account's included quotas. Automatic top-ups remain disabled; review provider pricing changes.
+The public deployment is [VAULT GAMES](https://pixijs-games-demo.netlify.app/), with Firestore-backed REST and authenticated WSS on the same domain. Netlify Server is currently free during Early Access. Functions, web requests, bandwidth and deployments still use the account's included quotas. Automatic top-ups remain disabled; review provider pricing changes.
 
 ## Transactions and recovery
 
