@@ -1,3 +1,4 @@
+import { Assets } from 'pixi.js';
 import { ThemeLoader } from '../themes/ThemeLoader';
 import type { Theme } from '../themes/schema';
 import { Sound } from '../presentation/audio/Sound';
@@ -45,6 +46,9 @@ export class GameShell<T extends ShellTheme = Theme> {
     return this.initialize(new PenaltyThemeLoader(), { themeStorageKey: 'penalties.theme' });
   }
   private static async initialize<TTheme extends ShellTheme>(loader: ThemeResources<TTheme>, options: ShellOptions): Promise<GameShell<TTheme>> {
+    // Pixi's inline image worker needs blob: script permission. Decode the small
+    // atlas set with createImageBitmap directly to preserve the deployed CSP.
+    Assets.setPreferences({ preferWorkers: false });
     const localeLoader = new LocaleLoader();
     const preferences = new PlayerPreferences({ getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) });
     const settings = preferences.read();
