@@ -11,8 +11,9 @@ import { RealtimeClient } from '../infrastructure/RealtimeClient';
 import { BonusEmblem } from '../presentation/pixi/BonusEmblem';
 import { ReelImpulse } from '../presentation/pixi/ReelImpulse';
 import { ChestAnimator } from '../presentation/ui/ChestAnimator';
+import type { StartupObserver } from '../application/StartupObserver';
 
-export async function bootstrapSlot(shell: GameShell): Promise<() => void> {
+export async function bootstrapSlot(shell: GameShell, startup?: StartupObserver): Promise<() => void> {
   const { i18n, sound } = shell;
   const scene = new SlotScene(shell.theme, () => sound.play('stop'), (deltaMs, progress) => sound.mystery(deltaMs, progress), (cue, stage) => sound.win(cue, stage), i18n);
   await scene.initialize(element('canvas-host', HTMLDivElement));
@@ -36,6 +37,8 @@ export async function bootstrapSlot(shell: GameShell): Promise<() => void> {
   const paintConnection = (): void => { element('connection-status', HTMLElement).textContent = i18n.t(`connection.${connectionState}`); };
   const realtime = new RealtimeClient(() => { needsSync = true; queueMicrotask(synchronize); }, (state) => {
     connectionState = state; paintConnection();
+    startup?.connection(state === 'connected');
+    if (state === 'offline') startup?.failed();
   });
   const ui = new SlotUi(shell.theme, {
     spin: (betMinor, demoBonus) => { if (!shell.busy) void controller.spin(betMinor, demoBonus); },
@@ -68,7 +71,10 @@ export async function bootstrapSlot(shell: GameShell): Promise<() => void> {
     render: (state) => {
       sound.setMode(state.phase === 'requesting' || state.phase === 'animating' ? 'spinning'
         : state.phase === 'bonus' || state.phase === 'picking' || state.phase === 'bonusComplete' ? 'bonus' : 'idle');
-      ui.render(state);
+      if ((state.phase === 'ready' || state.phase === 'bonus') && !needsSync) startup?.sessionReady();
+      if (state.phase === 'error') startup?.failed();
+      // A modal bonus must not cover the startup/error screen before authentication.
+      if (state.phase !== 'bonus' || !startup || startup.complete) ui.render(state);
       if (state.phase === 'error') auto.stop();
       queueMicrotask(synchronize);
     },

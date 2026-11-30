@@ -5,6 +5,10 @@
   "locale": "es",
   "direction": "ltr",
   "messages": {
+    "startup.title": "Cargando juego",
+    "startup.detail": "Preparando recursos y conectando con el servidor…",
+    "startup.error": "No pudimos completar la carga. Podés reintentar sin perder tu ronda confirmada.",
+    "startup.retry": "Reintentar",
     "menu.language": "Idioma",
     "menu.volumes": "Configuración de sonido e idioma",
     "menu.volumeTitle": "Configuración",

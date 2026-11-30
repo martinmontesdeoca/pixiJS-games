@@ -5,6 +5,10 @@
   "locale": "en",
   "direction": "ltr",
   "messages": {
+    "startup.title": "Loading game",
+    "startup.detail": "Preparing assets and connecting to the server…",
+    "startup.error": "We couldn't finish loading. Retry without losing your confirmed round.",
+    "startup.retry": "Retry",
     "menu.language": "Language",
     "menu.volumes": "Sound and language settings",
     "menu.volumeTitle": "Settings",

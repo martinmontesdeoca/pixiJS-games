@@ -16,8 +16,9 @@ import type { PenaltyStyle } from '../themes/penaltyArt';
 import { BakedPenaltyVisual } from '../presentation/penalties/BakedPenaltyVisual';
 import type { PenaltyVisual } from '../presentation/penalties/PenaltyVisual';
 import { penaltyAimZone } from '../../shared/penalties';
+import type { StartupObserver } from '../application/StartupObserver';
 
-export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>): Promise<() => void> {
+export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>, startup?: StartupObserver): Promise<() => void> {
   const { sound, i18n } = shell;
   sound.setMode('penalties');
   const kitResponse = await fetch('/themes/football-kits.json');
@@ -47,7 +48,12 @@ export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>): Promis
   const intents = new PenaltyIntentStore({ getItem: (key) => sessionStorage.getItem(key),
     setItem: (key, value) => sessionStorage.setItem(key, value), removeItem: (key) => sessionStorage.removeItem(key) });
   const controller = new PenaltyController(transport, {
-    render: (state) => { ui.render(state); scene.setInteractive(!changingStyle && state.phase === 'ready' && !state.snapshot.slotBonusPending); queueMicrotask(sync); },
+    render: (state) => {
+      ui.render(state); scene.setInteractive(!changingStyle && state.phase === 'ready' && !state.snapshot.slotBonusPending);
+      if (state.phase === 'ready' && !needsSync) startup?.sessionReady();
+      if (state.phase === 'error') startup?.failed();
+      queueMicrotask(sync);
+    },
     play: (round) => scene.play(round), restore: (round) => scene.restore(round), cancel: () => scene.cancel(),
   }, intents, () => crypto.randomUUID());
   const ui = new PenaltyUi(shell.theme, i18n, {
@@ -63,7 +69,10 @@ export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>): Promis
       scene.setKits(value.striker, value.keeper); preferences.save(appearance);
     },
   }, appearance, kits);
-  const realtime = new RealtimeClient(() => { needsSync = true; queueMicrotask(sync); }, (state) => { connection = state; paintConnection(); });
+  const realtime = new RealtimeClient(() => { needsSync = true; queueMicrotask(sync); }, (state) => {
+    connection = state; paintConnection(); startup?.connection(state === 'connected');
+    if (state === 'offline') startup?.failed();
+  });
   async function activateStyle(entry: PenaltyStyle): Promise<void> {
     const next = await artLoader.load(entry.manifest);
     if (disposed) { await artLoader.release(next); return; }

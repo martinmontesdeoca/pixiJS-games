@@ -4,11 +4,14 @@ import './presentation/ui/ambient.css';
 import './presentation/ui/audio.css';
 import './presentation/penalties/penalties.css';
 import './presentation/home/home.css';
+import './presentation/ui/startup.css';
 import { gameRoute } from './application/gameNavigation';
 import { element } from './presentation/ui/dom';
 import { Localizer } from './localization/Localizer';
+import { StartupScreen } from './presentation/ui/StartupScreen';
 
 const route = gameRoute(location.search);
+const startup = route.kind === 'home' ? undefined : new StartupScreen(() => location.reload());
 document.body.dataset['view'] = route.kind;
 for (const [id, visible] of [['home-root', route.kind === 'home'], ['slot-root', route.kind === 'slot'],
   ['penalty-root', route.kind === 'penalties'], ['home-toolbar', route.kind === 'home'],
@@ -22,20 +25,21 @@ async function bootstrap(): Promise<() => void> {
   const { GameShell } = await import('./bootstrap/GameShell');
   if (route.kind === 'penalties') {
     const shell = await GameShell.createPenalties();
-    try { return await (await import('./bootstrap/penalties')).bootstrapPenalties(shell); }
+    try { return await (await import('./bootstrap/penalties')).bootstrapPenalties(shell, startup); }
     catch (error) { shell.destroy(); throw error; }
   }
   const shell = await GameShell.create({ ...(route.themeId ? { themeId: route.themeId } : {}), themeStorageKey: 'slot.theme' });
-  try { return await (await import('./bootstrap/slot')).bootstrapSlot(shell); }
+  try { return await (await import('./bootstrap/slot')).bootstrapSlot(shell, startup); }
   catch (error) { shell.destroy(); throw error; }
 }
 
 let cleanup: (() => void) | undefined;
 let disposed = false;
-const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined; };
+const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined; startup?.destroy(); };
 void bootstrap().then((stop) => { if (disposed) stop(); else cleanup = stop; }).catch((error: unknown) => {
   if (disposed) return;
   console.error('Page initialization failed', error);
+  startup?.failed();
   const target = element(route.kind === 'home' ? 'home-error' : route.kind === 'penalties' ? 'penalty-error' : 'error', HTMLElement);
   target.hidden = false; target.textContent = new Localizer().t('error.start');
   element('loading', HTMLElement).hidden = true;
