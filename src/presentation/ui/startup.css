@@ -23,3 +23,5 @@
 @media (prefers-reduced-motion: reduce) {
   .startup-orbit::before, .startup-orbit::after { animation: none; }
 }
+
+.startup-brand { font-size:18px; font-weight:800; letter-spacing:.2em; color:#dcefe9; }

@@ -96,7 +96,7 @@ export class SlotUi {
     element('game-title', HTMLElement).replaceChildren(document.createTextNode(`${words.slice(0, -1).join(' ')} `), textNode('span', words.at(-1) ?? ''));
     element('game-subtitle', HTMLElement).textContent = this.i18n.theme(theme.id, 'subtitle', theme.subtitle);
     element('collection-label', HTMLElement).textContent = this.i18n.theme(theme.id, 'collectionLabel', theme.collectionLabel);
-    document.title = `${theme.name} · Slot Studio`;
+    document.title = `${theme.name} · VAULT GAMES`;
     this.bonus.applyTheme(theme);
   }
 

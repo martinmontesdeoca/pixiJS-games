@@ -127,7 +127,7 @@ export class PenaltyUi {
       document.documentElement.style.setProperty(`--scene-${depth}`, path ? `url("${path}")` : 'none');
     }
     const title = this.i18n.theme(theme.id, 'penaltyTitle', theme.penalties?.title ?? this.i18n.t('penalty.title'));
-    element('penalty-title', HTMLElement).textContent = title; document.title = `${title} · Vault Studio`;
+    element('penalty-title', HTMLElement).textContent = title; document.title = `${title} · VAULT GAMES`;
   }
   languages(entries: readonly LocaleEntry[], selected: string): void { this.audio.catalog(entries, selected); }
   styles(entries: readonly PenaltyStyle[], selected: string): void {

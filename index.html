@@ -4,13 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070b21" />
-    <meta name="description" content="Vault Studio: Neon Vault, Solar Temple y Penales. Tres experiencias HTML5 con créditos ficticios." />
-    <title>Vault Studio · Juegos</title>
+    <meta name="description" content="VAULT GAMES: Neon Vault, Solar Temple y Penales. Tres experiencias HTML5 con créditos ficticios." />
+    <title>VAULT GAMES · Juegos</title>
     <link rel="icon" type="image/svg+xml" href="/themes/neon-vault/scatter.svg" />
   </head>
   <body>
     <div id="startup-screen" class="startup-screen" hidden aria-busy="true">
       <div class="startup-panel">
+        <div class="startup-brand">VAULT GAMES</div>
         <div class="startup-orbit" aria-hidden="true"></div>
         <h1 data-i18n="startup.title">Cargando juego</h1>
         <p id="startup-error" role="alert" data-i18n="startup.error" hidden>No pudimos completar la carga. Podés reintentar sin perder tu ronda confirmada.</p>
@@ -20,7 +21,7 @@
     <div class="ambient" aria-hidden="true"><div id="ambient-art" class="ambient-art" data-layered="false"><div class="ambient-layer ambient-far"></div><div class="ambient-layer ambient-mid"></div><div class="ambient-layer ambient-near"></div></div></div>
     <main id="app-content" class="game-shell">
       <header class="topbar">
-        <a class="studio" href="/" aria-label="Slot Studio, inicio" data-i18n-aria="static.home"><span class="studio-mark">V</span> VAULT<span class="studio-light"> / STUDIO</span></a>
+        <a class="studio" href="/" aria-label="VAULT GAMES, inicio" data-i18n-aria="static.home"><span class="studio-mark">V</span><span class="brand-name">VAULT GAMES</span></a>
         <div id="home-toolbar" class="home-toolbar"><label for="home-language" data-i18n="menu.language">Idioma</label><select id="home-language" aria-label="Idioma" data-i18n-aria="menu.language" disabled><option>Español</option></select></div>
         <div id="game-toolbar" class="toolbar" hidden>
           <button id="sound" class="icon-button" aria-label="Activar sonido" aria-pressed="false" title="Sonido" data-i18n-title="sound.title">♫</button>
@@ -142,7 +143,7 @@
         <div class="utility-row"><button id="penalty-history" class="text-button utility-button" data-i18n="static.history">Historial de rondas</button><button id="penalty-recover" hidden disabled class="text-button utility-button" data-i18n="static.recover">Recuperar ronda</button></div>
       </section>
 
-      <footer class="footer"><span id="connection-status" role="status" data-i18n="home.footer">VAULT STUDIO / HTML5 COLLECTION</span><span data-i18n="static.disclaimer">Sin dinero real · Sin premios canjeables</span></footer>
+      <footer class="footer"><span id="connection-status" role="status" data-i18n="home.footer">VAULT GAMES / HTML5 COLLECTION</span><span data-i18n="static.disclaimer">Sin dinero real · Sin premios canjeables</span></footer>
     </main>
 
     <dialog id="bonus-dialog" class="bonus-dialog" aria-labelledby="bonus-title">
