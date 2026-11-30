@@ -9,7 +9,13 @@ La demo de portfolio usa el adaptador **Firestore en Firebase Spark** descrito e
 - Los eventos se validan en runtime y contienen una revisión, no decisiones de premio. Duplicados se ignoran; cambios, gaps y reconexiones se resuelven consultando REST. La sincronización se difiere durante animaciones y automático para no interrumpir una ronda.
 - El servidor manda heartbeat cada 20 segundos. Tras 45 segundos sin mensajes, el cliente reconecta con backoff y jitter: máximo diez intentos y aproximadamente diez segundos entre intentos. Un error de autenticación HTTP o del protocolo detiene los intentos hasta recargar la sesión.
 
-## Arquitectura desplegable
+## Despliegue activo
+
+[Vault Studio](https://pixijs-games-demo.netlify.app/) sirve los tres juegos, REST mediante Functions y WebSocket mediante Netlify Server. Firestore confirma saldo, rondas e idempotencia en transacciones; sus documentos de revisión alimentan las suscripciones del gateway. La Function diaria `cleanup` elimina registros vencidos con un límite por ejecución. Ver configuración y mantenimiento en [firebase.md](firebase.md).
+
+Los secretos de producción están disponibles para el build privado, Functions y runtime de Server con autorización del propietario. No se incluyen en variables `VITE_*` ni en los assets del cliente. Publicar con Node 24 y `netlify deploy --prod --context production`; subir solo `dist/` no despliega el backend.
+
+## Arquitectura alternativa con PostgreSQL
 
 1. Netlify sirve `dist/` y las rutas `/api/*` mediante `netlify/functions/game.mts`.
 2. PostgreSQL guarda una fila por sesión. `SELECT ... FOR UPDATE`, resolución, idempotencia y saldo se confirman en una transacción por sesión, sin un lock global de todos los jugadores.
@@ -17,7 +23,7 @@ La demo de portfolio usa el adaptador **Firestore en Firebase Spark** descrito e
 
 El gateway se puede alojar como servicio Node persistente, por ejemplo en una plataforma que soporte WSS. Las Functions clásicas no son ese proceso. El entrypoint `netlify/server/index.ts` reutiliza el gateway en **Netlify Server (Early Access)** cuando la cuenta dispone de esta capacidad. Las Functions atienden `/api/*` y el servidor mantiene `/realtime` en el mismo dominio. El gateway independiente sigue disponible con `npm run start:gateway`.
 
-## Preparación del despliegue
+## Preparación alternativa con PostgreSQL
 
 1. Crear PostgreSQL y obtener su conexión TLS. No pegar credenciales en el repositorio ni en el chat.
 2. Configurar `DATABASE_URL` en una terminal segura y ejecutar `npm run db:migrate` con Node 24. La migración crea tablas; no se ejecuta automáticamente durante el build.
@@ -34,13 +40,13 @@ El gateway se puede alojar como servicio Node persistente, por ejemplo en una pl
 5. Desplegar mediante `netlify deploy --prod` (CLI 27 ejecuta el build por defecto) con Functions y Server. Arrastrar únicamente `dist/` al panel no sube el backend. Para el entrypoint integrado, `REALTIME_URL` es `wss://<sitio>.netlify.app/realtime`.
 6. Verificar giro, selecciones, recarga de bono, dos pestañas y reconexión de WebSocket. Confirmar que `/api/demo/*` devuelve 404.
 
-El sitio `pixijs-games-demo` está creado y vinculado mediante CLI. El build de Netlify empaqueta correctamente las Functions y el Server. La base remota, su migración y la publicación siguen pendientes: el empaquetado local no demuestra que la aplicación funcione online.
+El sitio `pixijs-games-demo` está publicado mediante CLI con Firestore. Esta alternativa SQL requiere provisionar su propia base y ejecutar la migración antes de cambiar `GAME_STORAGE`; no forma parte del despliegue activo.
 
 Netlify Database consume créditos de cómputo y transferencia, incluso cuando el almacenamiento no tiene coste. Verificar presupuesto, recargas y suspensión por inactividad antes de provisionar. Netlify Server es gratuito durante Early Access, pero otras métricas del sitio siguen consumiendo créditos. No considerar estos servicios ilimitados ni garantizar que sus precios futuros serán iguales.
 
 Las pruebas del adaptador PostgreSQL usan un driver controlado para comprobar orden transaccional, rollback y liberación de conexión. No reemplazan una prueba real contra PostgreSQL; antes de publicar, ejecutar la migración y comprobar dos comandos concurrentes con la misma clave contra la base del entorno de staging.
 
-## Operación y límites
+## Operación y límites de la alternativa SQL
 
 - El límite de frecuencia de Functions está persistido en SQL por IP y minuto, y restringe creación de sesiones. El gateway limita conexiones y tamaño de frames; delante de un sitio público añadir protección de conexiones por IP en el proveedor.
 - Eliminar periódicamente filas con `expires_at < now()` en `slot_sessions` y buckets anteriores al día en `slot_rate_limits`; programarlo en el proveedor PostgreSQL. No borrar sesiones activas.
