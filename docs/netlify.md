@@ -1,5 +1,7 @@
 # Netlify: frontend, REST y WebSocket
 
+La demo de portfolio usa el adaptador **Firestore en Firebase Spark** descrito en [firebase.md](firebase.md). La ruta PostgreSQL documentada abajo sigue disponible como alternativa, pero no se ha provisionado una base SQL. Seleccionar `GAME_STORAGE=firestore` para el proyecto `pixijs-games-portfolio`; `GAME_STORAGE=postgres` conserva el despliegue SQL existente.
+
 ## Contrato del cliente
 
 - REST: sesión, giros y selecciones con `requestId` idempotente; recuperación e historial mediante snapshot autoritativo.
@@ -13,7 +15,7 @@
 2. PostgreSQL guarda una fila por sesión. `SELECT ... FOR UPDATE`, resolución, idempotencia y saldo se confirman en una transacción por sesión, sin un lock global de todos los jugadores.
 3. Un gateway Node mantiene los WebSockets. PostgreSQL `LISTEN/NOTIFY` informa los commits a todas las instancias del gateway; al perder su conexión DB, el proceso termina para que el host lo reinicie. Cada cliente reconecta y recupera por REST.
 
-El gateway se puede alojar como servicio Node persistente, por ejemplo en una plataforma que soporte WSS. Las Functions clásicas no son ese proceso. Netlify ofrece también **Netlify Server en Early Access con soporte WebSocket**: se puede portar el gateway a ese runtime si la cuenta tiene acceso; esta versión no presupone esa función experimental.
+El gateway se puede alojar como servicio Node persistente, por ejemplo en una plataforma que soporte WSS. Las Functions clásicas no son ese proceso. El entrypoint `netlify/server/index.ts` reutiliza el gateway en **Netlify Server (Early Access)** cuando la cuenta dispone de esta capacidad. Las Functions atienden `/api/*` y el servidor mantiene `/realtime` en el mismo dominio. El gateway independiente sigue disponible con `npm run start:gateway`.
 
 ## Preparación del despliegue
 
@@ -24,15 +26,17 @@ El gateway se puede alojar como servicio Node persistente, por ejemplo en una pl
    - `DATABASE_URL`: conexión **directa o de pooling por sesión** para soportar LISTEN; no usar pooling por transacción en el gateway.
    - `REALTIME_SECRET`: secreto aleatorio de al menos 32 caracteres, compartido con las Functions.
    - `PORT`: lo proporciona el host; valor local por defecto 8080. El proxy del host debe ofrecer TLS/WSS.
-4. Importar este repositorio en Netlify. `netlify.toml` define build, `dist/`, Functions y Node 24. Configurar:
+4. Crear/vincular el sitio con la CLI (`netlify sites:create` o `netlify link`), sin requerir integración GitHub. `netlify.toml` define build, `dist/`, Functions y Node 24. Configurar:
    - `DATABASE_URL` (o `NETLIFY_DB_URL`): solo ámbito Functions, nunca `VITE_*`. Puede ser una conexión con pooling para las Functions.
    - `APP_ORIGIN`: ámbito Functions, origen exacto HTTPS del sitio.
    - `REALTIME_SECRET`: solo ámbito Functions; mismo secreto que el gateway.
    - `REALTIME_URL`: ámbitos **Build y Functions**, URL pública `wss://.../realtime`. Es configuración pública. El build añade solo ese origen WSS a la CSP.
-5. Desplegar mediante Git o CLI con Functions. Arrastrar únicamente `dist/` al panel no sube el backend.
+5. Desplegar mediante `netlify deploy --prod` (CLI 27 ejecuta el build por defecto) con Functions y Server. Arrastrar únicamente `dist/` al panel no sube el backend. Para el entrypoint integrado, `REALTIME_URL` es `wss://<sitio>.netlify.app/realtime`.
 6. Verificar giro, selecciones, recarga de bono, dos pestañas y reconexión de WebSocket. Confirmar que `/api/demo/*` devuelve 404.
 
-No se ha desplegado en una cuenta Netlify ni se ha accedido a una base remota en esta sesión: faltan esos recursos y su configuración. Se comprueban tipos, build y contrato local del adaptador y WebSocket.
+El sitio `pixijs-games-demo` está creado y vinculado mediante CLI. El build de Netlify empaqueta correctamente las Functions y el Server. La base remota, su migración y la publicación siguen pendientes: el empaquetado local no demuestra que la aplicación funcione online.
+
+Netlify Database consume créditos de cómputo y transferencia, incluso cuando el almacenamiento no tiene coste. Verificar presupuesto, recargas y suspensión por inactividad antes de provisionar. Netlify Server es gratuito durante Early Access, pero otras métricas del sitio siguen consumiendo créditos. No considerar estos servicios ilimitados ni garantizar que sus precios futuros serán iguales.
 
 Las pruebas del adaptador PostgreSQL usan un driver controlado para comprobar orden transaccional, rollback y liberación de conexión. No reemplazan una prueba real contra PostgreSQL; antes de publicar, ejecutar la migración y comprobar dos comandos concurrentes con la misma clave contra la base del entorno de staging.
 

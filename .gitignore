@@ -16,3 +16,6 @@ docs/code-review.md
 *.py[cod]
 *.blend1
 scripts/profile-crowd.ts
+
+# Local Netlify folder
+.netlify
