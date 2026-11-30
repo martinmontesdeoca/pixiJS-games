@@ -5,6 +5,8 @@
   "locale": "en",
   "direction": "ltr",
   "messages": {
+    "menu.assetCredits": "Asset credits",
+    "credits.close": "Close credits",
     "penalty.closeWardrobe": "Close uniforms",
     "startup.title": "Loading game",
     "startup.error": "We couldn't finish loading. Retry without losing your confirmed round.",
@@ -12,7 +14,7 @@
     "menu.language": "Language",
     "menu.volumes": "Sound and language settings",
     "menu.volumeTitle": "Settings",
-    "menu.mix": "SOUND MIXER",
+    "menu.mix": "SETTINGS",
     "menu.music": "Music",
     "menu.effects": "Effects",
     "menu.audioHint": "Enable ♫ to listen. If previously enabled, audio resumes on your first interaction after reloading.",

@@ -22,7 +22,7 @@
     <main id="app-content" class="game-shell">
       <header class="topbar">
         <a class="studio" href="/" aria-label="VAULT GAMES, inicio" data-i18n-aria="static.home"><span class="studio-mark">V</span><span class="brand-name">VAULT GAMES</span></a>
-        <div id="home-toolbar" class="home-toolbar"><label for="home-language" data-i18n="menu.language">Idioma</label><select id="home-language" aria-label="Idioma" data-i18n-aria="menu.language" disabled><option>Español</option></select></div>
+        <div id="home-toolbar" class="home-toolbar"><details class="audio-settings"><summary aria-label="Configuración" data-i18n-aria="menu.volumeTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v4m0 6v8M12 3v10m0 6v2M19 3v1m0 6v11"/><circle cx="5" cy="10" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="19" cy="7" r="3"/></svg></summary><div class="audio-mixer"><label for="home-language" data-i18n="menu.language">Idioma</label><select id="home-language" aria-label="Idioma" data-i18n-aria="menu.language" disabled><option>Español</option></select><button type="button" class="text-button asset-credits-button" data-open-credits aria-haspopup="dialog" aria-controls="asset-credits" data-i18n="menu.assetCredits">Créditos de recursos</button></div></details></div>
         <div id="game-toolbar" class="toolbar" hidden>
           <button id="sound" class="icon-button" aria-label="Activar sonido" aria-pressed="false" title="Sonido" data-i18n-title="sound.title">♫</button>
           <details id="audio-settings" class="audio-settings" inert>
@@ -32,6 +32,7 @@
               <label for="music-volume"><span data-i18n="menu.music">Música</span> <output id="music-volume-value" for="music-volume">100%</output><input id="music-volume" type="range" min="0" max="100" step="1" value="100" aria-valuetext="100%" /></label>
               <label for="effects-volume"><span data-i18n="menu.effects">Efectos</span> <output id="effects-volume-value" for="effects-volume">100%</output><input id="effects-volume" type="range" min="0" max="100" step="1" value="100" aria-valuetext="100%" /></label>
               <label class="language-control" for="language-select"><span data-i18n="menu.language">Idioma</span><select id="language-select" disabled></select></label>
+              <button type="button" class="text-button asset-credits-button" data-open-credits aria-haspopup="dialog" aria-controls="asset-credits" data-i18n="menu.assetCredits">Créditos de recursos</button>
               <p data-i18n="menu.audioHint">Activa ♫ para escuchar. Si estaba activado, el audio vuelve al primer toque tras recargar.</p>
             </div>
           </details>
@@ -48,7 +49,6 @@
         <ul id="game-cards" class="game-cards" aria-label="Juegos disponibles" data-i18n-aria="home.games"></ul>
         <p id="home-error" class="error-message" role="alert" hidden></p>
         <div class="home-note"><span class="home-note-mark" aria-hidden="true">V</span><p data-i18n="home.note">Elegí un juego. Entrá en su mundo. Tu progreso se conserva al volver.</p></div>
-        <p class="home-credits"><span data-i18n="home.credits">Arte de fútbol: PropShop · Rig y renders modificados</span> · <a href="https://sketchfab.com/3d-models/low-poly-soccer-player-45270d99f19d45fab208a70d1929469f" target="_blank" rel="noopener noreferrer">Low Poly Soccer Player</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> · <a href="https://polyhaven.com/a/orlando_stadium" target="_blank" rel="noopener noreferrer">Poly Haven</a> (CC0)</p>
       </section>
 
       <section id="slot-root" class="slot" aria-labelledby="game-title" hidden>
@@ -137,8 +137,6 @@
             </fieldset>
           </div><p data-i18n="penalty.kitHint">Los colores se guardan en este navegador. Cambiar el uniforme no modifica el resultado del penal.</p>
         </dialog>
-        <p class="penalty-credits"><span data-i18n="penalty.artCredits">Créditos 3D</span>: <a href="https://sketchfab.com/3d-models/low-poly-soccer-player-45270d99f19d45fab208a70d1929469f" target="_blank" rel="noopener noreferrer">Low Poly Soccer Player · PropShop</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · <span data-i18n="penalty.artChanges">Rig, uniformes y renders modificados</span> · <a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> · <a href="https://polyhaven.com/a/orlando_stadium" target="_blank" rel="noopener noreferrer">Orlando Stadium · Poly Haven</a> · <a href="https://ambientcg.com/view?id=Grass004" target="_blank" rel="noopener noreferrer">Grass004 · ambientCG</a> (CC0)</p>
-        <p class="penalty-credits"><a href="https://opengameart.org/content/free-crowd-cheering-sounds" target="_blank" rel="noopener noreferrer" data-i18n="penalty.audioCredits">Audio de público: Gregor Quendel · fragmentos, mezcla y compresión modificados</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p>
         <p id="penalty-error" class="error-message" role="alert" hidden></p><a id="penalty-bonus-link" class="text-button" href="/?game=slot" data-i18n="penalty.bonusPending" hidden>Terminá el bono del slot antes de patear.</a>
         <div class="utility-row"><button id="penalty-history" class="text-button utility-button" data-i18n="static.history">Historial de rondas</button><button id="penalty-recover" hidden disabled class="text-button utility-button" data-i18n="static.recover">Recuperar ronda</button></div>
       </section>
@@ -157,6 +155,7 @@
       <p class="bonus-note" data-i18n="bonus.note">Tu progreso se conserva al recargar.</p>
     </dialog>
 
+    <dialog id="asset-credits" class="info-dialog asset-credits" aria-labelledby="asset-credits-title"><button id="asset-credits-close" class="dialog-close" aria-label="Cerrar créditos" data-i18n-aria="credits.close">×</button><h2 id="asset-credits-title" data-i18n="menu.assetCredits">Créditos de recursos</h2><p class="penalty-credits"><span data-i18n="penalty.artCredits">Créditos 3D</span>: <a href="https://sketchfab.com/3d-models/low-poly-soccer-player-45270d99f19d45fab208a70d1929469f" target="_blank" rel="noopener noreferrer">Low Poly Soccer Player · PropShop</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · <span data-i18n="penalty.artChanges">Rig, uniformes y renders modificados</span> · <a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> · <a href="https://polyhaven.com/a/orlando_stadium" target="_blank" rel="noopener noreferrer">Orlando Stadium · Poly Haven</a> · <a href="https://ambientcg.com/view?id=Grass004" target="_blank" rel="noopener noreferrer">Grass004 · ambientCG</a> (CC0)</p><p class="penalty-credits"><a href="https://opengameart.org/content/free-crowd-cheering-sounds" target="_blank" rel="noopener noreferrer" data-i18n="penalty.audioCredits">Audio de público: Gregor Quendel · fragmentos, mezcla y compresión modificados</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p></dialog>
     <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title"><button id="info-close" class="dialog-close" aria-label="Cerrar información" data-i18n-aria="info.close">×</button><h2 id="info-title" data-i18n="info.title">Cómo jugar</h2><div id="info-content"></div></dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>

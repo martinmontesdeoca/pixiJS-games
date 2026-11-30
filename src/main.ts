@@ -9,9 +9,11 @@ import { gameRoute } from './application/gameNavigation';
 import { element } from './presentation/ui/dom';
 import { Localizer } from './localization/Localizer';
 import { StartupScreen } from './presentation/ui/StartupScreen';
+import { AssetCredits } from './presentation/ui/AssetCredits';
 
 const route = gameRoute(location.search);
 const startup = route.kind === 'home' ? undefined : new StartupScreen(() => location.reload());
+const credits = new AssetCredits();
 document.body.dataset['view'] = route.kind;
 for (const [id, visible] of [['home-root', route.kind === 'home'], ['slot-root', route.kind === 'slot'],
   ['penalty-root', route.kind === 'penalties'], ['home-toolbar', route.kind === 'home'],
@@ -36,7 +38,7 @@ async function bootstrap(): Promise<() => void> {
 
 let cleanup: (() => void) | undefined;
 let disposed = false;
-const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined; startup?.destroy(); };
+const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined; startup?.destroy(); credits.destroy(); };
 void bootstrap().then((stop) => { if (disposed) stop(); else cleanup = stop; }).catch((error: unknown) => {
   if (disposed) return;
   console.error('Page initialization failed', error);

@@ -5,6 +5,8 @@
   "locale": "es",
   "direction": "ltr",
   "messages": {
+    "menu.assetCredits": "Créditos de recursos",
+    "credits.close": "Cerrar créditos",
     "penalty.closeWardrobe": "Cerrar uniformes",
     "startup.title": "Cargando juego",
     "startup.error": "No pudimos completar la carga. Podés reintentar sin perder tu ronda confirmada.",
@@ -12,7 +14,7 @@
     "menu.language": "Idioma",
     "menu.volumes": "Configuración de sonido e idioma",
     "menu.volumeTitle": "Configuración",
-    "menu.mix": "MEZCLA DE SONIDO",
+    "menu.mix": "CONFIGURACIÓN",
     "menu.music": "Música",
     "menu.effects": "Efectos",
     "menu.audioHint": "Activa ♫ para escuchar. Si estaba activado, el audio vuelve al primer toque tras recargar.",

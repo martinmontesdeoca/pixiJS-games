@@ -62,7 +62,7 @@ export class PenaltyUi {
     }, { signal });
     document.addEventListener('keydown', (event) => {
       const target = event.target;
-      if (event.code !== 'Space' || event.repeat || this.dialog.open || this.wardrobe.isOpen ||
+      if (event.code !== 'Space' || event.repeat || document.querySelector('dialog[open]') ||
         (target instanceof HTMLElement && (target.matches('button,input,select,textarea,a,summary') || target.isContentEditable))) return;
       event.preventDefault(); this.shoot();
     }, { signal });
