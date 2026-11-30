@@ -111,12 +111,7 @@ a {
   font-size: 20px;
 }
 
-.demo-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: #99a5be;
-}
+
 
 .toolbar {
   display: flex;
@@ -649,7 +644,7 @@ th {
     min-height: 72px;
     gap: 10px;
   }
-  .studio-light,.demo-label {
+  .studio-light {
     display: none;
   }
   .studio {

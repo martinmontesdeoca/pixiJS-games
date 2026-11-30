@@ -5,6 +5,7 @@
   "locale": "es",
   "direction": "ltr",
   "messages": {
+    "penalty.closeWardrobe": "Cerrar uniformes",
     "startup.title": "Cargando juego",
     "startup.error": "No pudimos completar la carga. Podés reintentar sin perder tu ronda confirmada.",
     "startup.retry": "Reintentar",
@@ -19,7 +20,6 @@
     "sound.mute": "Silenciar sonido",
     "sound.title": "Sonido",
     "static.home": "Vault Studio, inicio",
-    "static.demo": "DEMO · CRÉDITOS FICTICIOS",
     "static.theme": "Tema gráfico",
     "static.themesLoading": "Cargando temas…",
     "static.rules": "Reglas y tabla de premios",

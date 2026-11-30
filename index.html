@@ -21,7 +21,6 @@
     <main id="app-content" class="game-shell">
       <header class="topbar">
         <a class="studio" href="/" aria-label="Slot Studio, inicio" data-i18n-aria="static.home"><span class="studio-mark">V</span> VAULT<span class="studio-light"> / STUDIO</span></a>
-        <span class="demo-label" data-i18n="static.demo">DEMO · CRÉDITOS FICTICIOS</span>
         <div id="home-toolbar" class="home-toolbar"><label for="home-language" data-i18n="menu.language">Idioma</label><select id="home-language" aria-label="Idioma" data-i18n-aria="menu.language" disabled><option>Español</option></select></div>
         <div id="game-toolbar" class="toolbar" hidden>
           <button id="sound" class="icon-button" aria-label="Activar sonido" aria-pressed="false" title="Sonido" data-i18n-title="sound.title">♫</button>
@@ -35,6 +34,7 @@
               <p data-i18n="menu.audioHint">Activa ♫ para escuchar. Si estaba activado, el audio vuelve al primer toque tras recargar.</p>
             </div>
           </details>
+          <button id="penalty-wardrobe-open" class="icon-button wardrobe-button" type="button" hidden disabled aria-haspopup="dialog" aria-controls="penalty-wardrobe" aria-expanded="false" aria-label="Uniformes de los jugadores" title="Uniformes" data-i18n-aria="penalty.wardrobe" data-i18n-title="penalty.wardrobe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z"/></svg></button>
           <button id="help" class="icon-button" aria-label="Reglas y tabla de premios" data-i18n-aria="static.rules" title="Reglas" data-i18n-title="static.rulesTitle">i</button>
         </div>
       </header>
@@ -117,9 +117,9 @@
           <button id="penalty-shoot" class="penalty-shoot" disabled><span aria-hidden="true" class="penalty-ball-icon">⚽</span><strong data-i18n="penalty.shoot">PATEAR</strong><span class="metric-unit" data-i18n="static.space">ESPACIO</span></button>
           <div class="penalty-wallet"><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="penalty-balance">—</strong></div>
         </div>
-        <p id="penalty-result" class="penalty-result" aria-live="polite" data-i18n="penalty.next">El siguiente penal te espera</p>
-        <details id="penalty-wardrobe" class="penalty-wardrobe" inert>
-          <summary data-i18n="penalty.wardrobe">UNIFORMES DE LOS JUGADORES</summary>
+        <p id="penalty-result" class="penalty-result" aria-live="polite" hidden></p>
+        <dialog id="penalty-wardrobe" class="penalty-wardrobe" aria-labelledby="penalty-wardrobe-title" inert>
+          <header class="wardrobe-header"><h2 id="penalty-wardrobe-title" data-i18n="penalty.wardrobe">UNIFORMES DE LOS JUGADORES</h2><button id="penalty-wardrobe-close" class="icon-button" type="button" aria-label="Cerrar uniformes" data-i18n-aria="penalty.closeWardrobe">×</button></header>
           <label id="penalty-style-control" class="penalty-style" hidden><span data-i18n="penalty.style">Estilo visual</span><select id="penalty-style" disabled></select></label>
           <div class="wardrobe-grid">
             <fieldset><legend data-i18n="penalty.strikerKit">Pateador</legend>
@@ -135,7 +135,7 @@
               <label><span data-i18n="penalty.kitSocks">Medias</span><input id="kit-keeper-socks" type="color" value="#4dbc65" disabled></label>
             </fieldset>
           </div><p data-i18n="penalty.kitHint">Los colores se guardan en este navegador. Cambiar el uniforme no modifica el resultado del penal.</p>
-        </details>
+        </dialog>
         <p class="penalty-credits"><span data-i18n="penalty.artCredits">Créditos 3D</span>: <a href="https://sketchfab.com/3d-models/low-poly-soccer-player-45270d99f19d45fab208a70d1929469f" target="_blank" rel="noopener noreferrer">Low Poly Soccer Player · PropShop</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · <span data-i18n="penalty.artChanges">Rig, uniformes y renders modificados</span> · <a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> · <a href="https://polyhaven.com/a/orlando_stadium" target="_blank" rel="noopener noreferrer">Orlando Stadium · Poly Haven</a> · <a href="https://ambientcg.com/view?id=Grass004" target="_blank" rel="noopener noreferrer">Grass004 · ambientCG</a> (CC0)</p>
         <p class="penalty-credits"><a href="https://opengameart.org/content/free-crowd-cheering-sounds" target="_blank" rel="noopener noreferrer" data-i18n="penalty.audioCredits">Audio de público: Gregor Quendel · fragmentos, mezcla y compresión modificados</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p>
         <p id="penalty-error" class="error-message" role="alert" hidden></p><a id="penalty-bonus-link" class="text-button" href="/?game=slot" data-i18n="penalty.bonusPending" hidden>Terminá el bono del slot antes de patear.</a>

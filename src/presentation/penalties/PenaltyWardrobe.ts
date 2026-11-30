@@ -14,11 +14,18 @@ const garments = ['shirt', 'shorts', 'socks'] as const;
 /** Independent cosmetic uniforms; no access to the wallet, transport or round commands. */
 export class PenaltyWardrobe {
   private readonly events = new AbortController();
-  private readonly panel = element('penalty-wardrobe', HTMLDetailsElement);
+  private readonly panel = element('penalty-wardrobe', HTMLDialogElement);
+  private readonly trigger = element('penalty-wardrobe-open', HTMLButtonElement);
   private locked = true;
+  get isOpen(): boolean { return this.panel.open; }
   constructor(private appearance: PenaltyAppearance, private readonly catalog: KitCatalog,
     private readonly i18n: Localizer, private readonly changed: (value: PenaltyAppearance) => void) {
     const signal = this.events.signal;
+    this.trigger.addEventListener('click', () => {
+      if (!this.locked && !this.panel.open) { this.panel.showModal(); this.trigger.setAttribute('aria-expanded', 'true'); }
+    }, { signal });
+    element('penalty-wardrobe-close', HTMLButtonElement).addEventListener('click', () => this.panel.close(), { signal });
+    this.panel.addEventListener('close', () => this.trigger.setAttribute('aria-expanded', 'false'), { signal });
     for (const role of roles) {
       const preset = element(`kit-${role}-preset`, HTMLSelectElement);
       preset.addEventListener('change', () => {
@@ -43,9 +50,10 @@ export class PenaltyWardrobe {
   }
   setLocked(locked: boolean): void {
     this.locked = locked; this.panel.inert = locked;
+    this.trigger.disabled = locked;
     this.panel.setAttribute('aria-disabled', String(locked));
     this.panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select').forEach((input) => { input.disabled = locked; });
-    if (locked) this.panel.open = false;
+    if (locked && this.panel.open) this.panel.close();
   }
   refreshLocale(): void {
     for (const role of roles) {
@@ -57,7 +65,7 @@ export class PenaltyWardrobe {
     }
     this.paint();
   }
-  destroy(): void { this.events.abort(); }
+  destroy(): void { this.panel.close(); this.events.abort(); }
   private paint(): void {
     for (const role of roles) {
       const selected = this.catalog.kits.find((kit) => garments.every((garment) => kit[garment].toLowerCase() === this.appearance[role][garment].toLowerCase()));

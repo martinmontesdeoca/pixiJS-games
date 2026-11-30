@@ -15,7 +15,8 @@ const startup = route.kind === 'home' ? undefined : new StartupScreen(() => loca
 document.body.dataset['view'] = route.kind;
 for (const [id, visible] of [['home-root', route.kind === 'home'], ['slot-root', route.kind === 'slot'],
   ['penalty-root', route.kind === 'penalties'], ['home-toolbar', route.kind === 'home'],
-  ['game-toolbar', route.kind !== 'home'], ['game-navigation', route.kind !== 'home']] as const) {
+  ['game-toolbar', route.kind !== 'home'], ['game-navigation', route.kind !== 'home'],
+  ['penalty-wardrobe-open', route.kind === 'penalties']] as const) {
   element(id, HTMLElement).hidden = !visible;
 }
 

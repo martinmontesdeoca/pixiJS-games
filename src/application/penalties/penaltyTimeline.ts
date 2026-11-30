@@ -1,6 +1,16 @@
 export interface PenaltyTiming { contactMs: number; flightMs: number; celebrateMs: number }
 export interface PenaltyFrame { contact: boolean; impact: boolean; complete: boolean; windup: number; flight: number; flightDurationMs: number; count: number; afterImpactMs: number; elapsedMs: number }
 const clamp = (value: number): number => Math.min(1, Math.max(0, value));
+export const SAVE_RESULT_DURATION_MS = 2000;
+
+export function penaltyResultTiming(timing: PenaltyTiming, outcome: 'goal' | 'save'): PenaltyTiming {
+  return outcome === 'save' ? { ...timing, celebrateMs: Math.max(SAVE_RESULT_DURATION_MS, timing.celebrateMs) } : timing;
+}
+
+/** A goal clears at the end of credit counting; a save stays for two visible seconds. */
+export function penaltyResultVisible(outcome: 'goal' | 'save', frame: PenaltyFrame): boolean {
+  return frame.impact && (outcome === 'goal' ? frame.count < 1 : frame.afterImpactMs < SAVE_RESULT_DURATION_MS);
+}
 
 /** Pure presentation clock: the result is already settled before any frame is sampled. */
 export function penaltyFrame(elapsedMs: number, timing: PenaltyTiming): PenaltyFrame {

@@ -4,7 +4,7 @@
   "name": "Penalty Arena",
   "title": "PENALTY ARENA",
   "subtitle": "EL PARTIDO SE DEFINE AQUÍ",
-  "background": "/themes/penalty-arena/background.svg",
+  "background": "/themes/football-stadium/background.webp",
   "colors": {
     "background": "#081a25",
     "panel": "#102c3a",

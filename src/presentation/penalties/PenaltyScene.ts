@@ -2,7 +2,7 @@ import { Application, Container, Text } from 'pixi.js';
 import type { Ticker } from 'pixi.js';
 import type { PenaltyAim, PenaltyRound } from '../../../shared/penalties';
 import { DEFAULT_AIM } from '../../application/penalties/penaltyAim';
-import { penaltyFrame } from '../../application/penalties/penaltyTimeline';
+import { penaltyFrame, penaltyResultTiming, penaltyResultVisible } from '../../application/penalties/penaltyTimeline';
 import type { PenaltyTiming } from '../../application/penalties/penaltyTimeline';
 import type { PenaltyTheme } from '../../themes/penaltyTheme';
 import type { Localizer } from '../../localization/Localizer';
@@ -10,7 +10,7 @@ import type { KitColors } from '../../themes/penaltyArt';
 import { Particles } from '../pixi/Particles';
 import type { PenaltyVisual } from './PenaltyVisual';
 
-interface SceneEvents { sound(cue: 'kick' | 'goal' | 'save', celebrationMs?: number): void; count(amountMinor: number): void; tick(deltaMs: number): void }
+interface SceneEvents { sound(cue: 'kick' | 'goal' | 'save', celebrationMs?: number): void; count(amountMinor: number): void; tick(deltaMs: number): void; result(round: PenaltyRound | null): void }
 interface Playback { round: PenaltyRound; elapsedMs: number; impacted: boolean; resolve(): void }
 
 /** Owns the single clock; interchangeable visuals consume the settled round. */
@@ -71,11 +71,11 @@ export class PenaltyScene {
   setInteractive(enabled: boolean): void { this.interactive = enabled; this.visual.setInteractive(enabled); }
   refreshLocale(): void { this.showResult(this.lastRound); }
   play(round: PenaltyRound): Promise<void> {
-    this.cancel(); this.visual.reset(); this.result.text = ''; this.value.text = ''; this.lastRound = round;
+    this.cancel(); this.visual.reset();
     return new Promise((resolve) => { this.playback = { round, elapsedMs: 0, impacted: false, resolve }; });
   }
-  restore(round: PenaltyRound | null): void {
-    this.cancel(); this.visual.reset(); this.lastRound = round; this.showResult(round);
+  restore(_round: PenaltyRound | null): void {
+    this.cancel(); this.visual.reset();
   }
   skip(): void {
     const active = this.playback;
@@ -85,7 +85,7 @@ export class PenaltyScene {
     this.impact(active, true); this.events.count(active.round.payoutMinor); this.finish();
   }
   cancel(): void {
-    const active = this.playback; this.playback = undefined; active?.resolve(); this.particles.clear();
+    const active = this.playback; this.playback = undefined; active?.resolve(); this.particles.clear(); this.showResult(null);
   }
   destroy(): void {
     if (this.destroyed) return;
@@ -102,13 +102,16 @@ export class PenaltyScene {
     this.result.position.set(this.visual.width / 2, 48); this.value.position.set(this.visual.width / 2, 87);
   }
   private timing(): PenaltyTiming {
-    return this.motion.matches ? { contactMs: 100, flightMs: 220, celebrateMs: 650 }
+    const timing = this.motion.matches ? { contactMs: 100, flightMs: 220, celebrateMs: 650 }
       : { contactMs: this.visual.contactMs, flightMs: this.theme.penalties?.flightMs ?? 740,
         celebrateMs: this.theme.penalties?.celebrateMs ?? 1250 };
+    return penaltyResultTiming(timing, this.playback?.round.outcome ?? 'goal');
   }
   private showResult(round: PenaltyRound | null): void {
+    this.lastRound = round;
     this.result.text = round ? this.i18n.t(round.outcome === 'goal' ? 'penalty.goal' : 'penalty.save') : '';
     this.value.text = round?.payoutMinor ? `+${this.i18n.credits(round.payoutMinor)}` : '';
+    this.events.result(round);
   }
   private impact(active: Playback, skipped = false): void {
     if (active.impacted) return;
@@ -121,7 +124,7 @@ export class PenaltyScene {
   }
   private finish(): void {
     const active = this.playback; this.playback = undefined;
-    this.result.scale.set(1); this.visual.reset(); active?.resolve();
+    this.showResult(null); this.result.scale.set(1); this.visual.reset(); active?.resolve();
   }
   private readonly tick = (ticker: Ticker): void => {
     const deltaMs = Math.min(50, Math.max(0, ticker.deltaMS));
@@ -139,7 +142,8 @@ export class PenaltyScene {
       this.impact(active);
       const amountMinor = Math.round(active.round.payoutMinor * (1 - (1 - frame.count) ** 3));
       this.events.count(amountMinor);
-      if (active.round.payoutMinor) this.value.text = `+${this.i18n.credits(amountMinor)}`;
+      if (this.lastRound && !penaltyResultVisible(active.round.outcome, frame)) this.showResult(null);
+      if (this.lastRound && active.round.outcome === 'goal') this.value.text = `+${this.i18n.credits(amountMinor)}`;
       this.result.scale.set(reduced ? 1 : 1 + Math.sin(Math.min(1, frame.afterImpactMs / 400) * Math.PI) * .12);
       if (frame.complete) this.finish();
     }

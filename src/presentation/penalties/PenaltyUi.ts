@@ -1,5 +1,5 @@
 import { BETS } from '../../../shared/protocol';
-import type { PenaltySnapshot } from '../../../shared/penalties';
+import type { PenaltyRound, PenaltySnapshot } from '../../../shared/penalties';
 import { penaltyAimSchema } from '../../../shared/penalties';
 import type { PenaltyAim } from '../../../shared/penalties';
 import { DEFAULT_AIM } from '../../application/penalties/penaltyAim';
@@ -62,7 +62,7 @@ export class PenaltyUi {
     }, { signal });
     document.addEventListener('keydown', (event) => {
       const target = event.target;
-      if (event.code !== 'Space' || event.repeat || this.dialog.open ||
+      if (event.code !== 'Space' || event.repeat || this.dialog.open || this.wardrobe.isOpen ||
         (target instanceof HTMLElement && (target.matches('button,input,select,textarea,a,summary') || target.isContentEditable))) return;
       event.preventDefault(); this.shoot();
     }, { signal });
@@ -100,12 +100,14 @@ export class PenaltyUi {
     else if (this.snapshot) {
       element('penalty-balance', HTMLElement).textContent = this.i18n.credits(this.snapshot.balanceMinor);
     }
-    const result = element('penalty-result', HTMLElement);
-    result.textContent = state.phase === 'ready' && this.snapshot?.round ? this.i18n.t('penalty.result', {
-      outcome: this.i18n.t(this.snapshot.round.outcome === 'goal' ? 'penalty.goal' : 'penalty.save'),
-      amount: this.i18n.credits(this.snapshot.round.payoutMinor),
-    }) : this.i18n.t(state.phase === 'animating' ? 'penalty.animating' : 'penalty.next');
+    this.showResult(null);
     this.paintAim();
+  }
+  showResult(round: PenaltyRound | null): void {
+    const result = element('penalty-result', HTMLElement);
+    result.hidden = !round;
+    result.textContent = !round ? '' : round.outcome === 'save' ? this.i18n.t('penalty.save')
+      : this.i18n.t('penalty.result', { outcome: this.i18n.t('penalty.goal'), amount: this.i18n.credits(round.payoutMinor) });
   }
   count(amountMinor: number): void {
     if (this.state.phase !== 'animating') return;

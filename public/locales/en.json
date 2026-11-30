@@ -5,6 +5,7 @@
   "locale": "en",
   "direction": "ltr",
   "messages": {
+    "penalty.closeWardrobe": "Close uniforms",
     "startup.title": "Loading game",
     "startup.error": "We couldn't finish loading. Retry without losing your confirmed round.",
     "startup.retry": "Retry",
@@ -19,7 +20,6 @@
     "sound.mute": "Mute sound",
     "sound.title": "Sound",
     "static.home": "Vault Studio, home",
-    "static.demo": "DEMO · PLAY CREDITS",
     "static.theme": "Visual theme",
     "static.themesLoading": "Loading themes…",
     "static.rules": "Rules and paytable",

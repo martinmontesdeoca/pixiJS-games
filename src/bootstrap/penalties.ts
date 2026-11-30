@@ -43,6 +43,7 @@ export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>, startup
   const scene = new PenaltyScene(shell.theme, i18n, {
     sound: (cue, durationMs) => sound.penalty(cue, durationMs),
     count: (amount) => ui.count(amount), tick: (deltaMs) => sound.update(deltaMs),
+    result: (round) => ui.showResult(round),
   }, new BakedPenaltyVisual(loadedArt, shell.theme, (aim) => ui.chooseAim(aim)));
   // Read/write closures keep storage failures inside the recover/shoot state machine.
   const intents = new PenaltyIntentStore({ getItem: (key) => sessionStorage.getItem(key),

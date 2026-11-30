@@ -2,6 +2,10 @@
 
 Abrir la tarjeta **Penales** desde la Home o usar `http://127.0.0.1:5173/?game=penalties`. El enlace superior **Todos los juegos** regresa al inicio. Tocar cualquier punto dentro del arco coloca una única mira; no hay celdas ni blancos predefinidos visibles. Ajustar la apuesta y presionar Patear o Espacio. El botón de ajuste permite mover la mira con flechas (1%; con Shift, 5%). Durante una ronda solo queda habilitado Saltar animación. Reglas e historial se consultan desde los controles del juego. La identidad propia **Penalty Arena** se guarda en `penalties.theme`, separada de los slots; idioma, audio y saldo siguen compartidos.
 
+El botón con camiseta de la barra superior abre una ventana de uniformes para ambos jugadores. Se cierra con la X o Escape y queda bloqueado durante el remate. Los colores y presets conservan su persistencia local.
+
+Los resultados aparecen al contacto: una atajada muestra solo «ATAJADA» durante dos segundos; un gol muestra el importe hasta terminar el conteo de créditos. Los resultados ya pagados no reaparecen al recuperar una ronda. Estos tiempos pertenecen a la presentación; el pago sigue confirmado por el servidor antes de animar.
+
 ## Matemática `penalty96-v1`
 
 Cada apuesta tiene un solo disparo. El servidor usa `crypto.randomInt(100)`: valores 0–47 producen gol, 48–99 atajada. Un gol devuelve **2× la apuesta**, incluida la apuesta original; una atajada devuelve 0. RTP = 48/100 × 2 = **96%**, ventaja teórica 4%. Todas las zonas tienen iguales probabilidades; elegir un lugar es presentación, no habilidad que modifique el resultado. No hay jackpot ni bono propio. No garantiza retornos en una sesión ni constituye un juego certificado.
