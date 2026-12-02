@@ -5,7 +5,10 @@ import { penaltyKickSchema } from '../shared/penalties.js';
 
 import { orbitalLaunchSchema, orbitalCashoutSchema } from '../shared/orbital.js';
 
+import { raceBetSchema } from '../shared/racing.js';
+
 export function dispatchCommand(service: RoundService, sessionId: string, path: string, body: unknown, production: boolean) {
+  if (path === '/api/racing/bet') return service.betRace(sessionId, raceBetSchema.parse(body));
   if (path === '/api/orbital/launch') return service.launchOrbital(sessionId, orbitalLaunchSchema.parse(body));
   if (path === '/api/orbital/cashout') return service.cashoutOrbital(sessionId, orbitalCashoutSchema.parse(body));
   if (path === '/api/penalties/kick') return service.kickPenalty(sessionId, penaltyKickSchema.parse(body));

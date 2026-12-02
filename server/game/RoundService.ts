@@ -6,6 +6,8 @@ import type { RandomSource } from './rules.js';
 import { MATH_VERSION } from './mathModel.js';
 import { GameError } from './GameError.js';
 export { GameError } from './GameError.js';
+import { RaceService } from './RaceService.js';
+import type { RaceBet } from '../../shared/racing.js';
 import { OrbitalService } from './OrbitalService.js';
 import type { OrbitalLaunch, OrbitalCashout } from '../../shared/orbital.js';
 import { PenaltyService } from './PenaltyService.js';
@@ -14,12 +16,16 @@ import { rememberCommand, replayCommand, requireSession } from './sessionCommand
 
 /** Authoritative demo wallet: debit, resolution, payout and replay record share a transaction. */
 export class RoundService {
+  private readonly racing: RaceService;
   private readonly orbital: OrbitalService;
   private readonly penalties: PenaltyService;
   constructor(private readonly store: GameStore, private readonly demoTools: boolean, private readonly random: RandomSource = secureRandom) {
+    this.racing = new RaceService(store, random);
     this.orbital = new OrbitalService(store, random);
     this.penalties = new PenaltyService(store, random);
   }
+  raceSnapshot(sessionId: string) { return this.racing.snapshot(sessionId); }
+  betRace(sessionId: string, command: RaceBet) { return this.racing.bet(sessionId, command); }
   orbitalDeadline(sessionId: string) { return this.store.read((db) => {
     const active = requireSession(db.sessions[sessionId]).orbital;
     return active?.public.status === 'flying' ? active.nextEventAtMs : undefined;

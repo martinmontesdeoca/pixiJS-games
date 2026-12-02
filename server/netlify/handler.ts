@@ -21,14 +21,14 @@ export function createFunctionHandler(service: RoundService, origin: string, quo
         throw new GameError('FORBIDDEN', 'Origen no permitido.', 403);
       if (!await quota.accept(`ip:${ip}`, 180)) { headers.set('Retry-After', '60'); throw new GameError('RATE_LIMIT', 'Espera un minuto antes de continuar.', 429); }
       const sessionId = request.headers.get('cookie')?.match(/(?:^|;\s*)vault_session=([a-f0-9-]{36})(?:;|$)/)?.[1];
-      if ((path === '/api/session' || path === '/api/penalties/session' || path === '/api/orbital/session') && request.method === 'GET') {
+      if ((path === '/api/session' || path === '/api/penalties/session' || path === '/api/orbital/session' || path === '/api/racing/session') && request.method === 'GET') {
         let id = sessionId;
         if (!id) {
           if (!await quota.accept(`create:${ip}`, 20)) throw new GameError('RATE_LIMIT', 'Demasiadas sesiones nuevas.', 429);
           id = await service.createSession();
           headers.set('Set-Cookie', `vault_session=${id}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=86400`);
         }
-        return reply(200, await (path === '/api/orbital/session' ? service.orbitalSnapshot(id) : path === '/api/penalties/session' ? service.penaltySnapshot(id) : service.snapshot(id)));
+        return reply(200, await (path === '/api/racing/session' ? service.raceSnapshot(id) : path === '/api/orbital/session' ? service.orbitalSnapshot(id) : path === '/api/penalties/session' ? service.penaltySnapshot(id) : service.snapshot(id)));
       }
       if (!sessionId && path !== '/api/session/new') throw new GameError('SESSION_REQUIRED', 'Carga primero una sesión.', 401);
       if (request.method !== 'POST') throw new GameError('NOT_FOUND', 'Ruta no disponible.', 404);
