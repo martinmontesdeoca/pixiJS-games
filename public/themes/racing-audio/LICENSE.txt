@@ -1,0 +1,19 @@
+Race grandstand recordings
+Author: Gregor Quendel
+Source: Free Crowd Cheering Sounds
+https://opengameart.org/content/free-crowd-cheering-sounds
+https://www.gregorquendel.com/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+grandstand-ambient.mp3: excerpt of "07 - Soft cheering and chatter".
+grandstand-cheer.mp3: excerpt of "03 - Strong cheering - I".
+Changes: excerpts, loop crossfade, filtering, fades, loudness adjustment,
+mono conversion, resampling and MP3 compression. No endorsement implied.
+These recordings differ from the football game's source excerpts.
+Attribution remains available in Settings / Asset credits.
+
+gate-start.mp3 is an original procedural bell, gate release and horn.
+Reproduction: art/prepare_racing_audio.py.
+
+horse-gallop.mp3 is original procedural hoof, body and dirt foley, with six offline phase/pitch variations; no third-party recording is used.
