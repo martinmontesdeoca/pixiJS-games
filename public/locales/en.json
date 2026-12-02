@@ -274,6 +274,12 @@
     "orbital.sector": "SECTOR 07 / LOW ORBIT",
     "error.NOT_STARTED": "Flight has not started yet. Wait for launch.",
     "orbital.bonusPending": "Finish the slot bonus before launching.",
-    "error.ORBITAL_STORAGE": "Could not access the pending intent. Check that your browser allows storage for this site."
+    "error.ORBITAL_STORAGE": "Could not access the pending intent. Check that your browser allows storage for this site.",
+    "orbital.elapsed": "FLIGHT · {seconds} s",
+    "orbital.hangar": "HANGAR",
+    "orbital.chooseShip": "CHOOSE YOUR SHIP",
+    "orbital.shipChoice": "SHIP · {name}",
+    "orbital.closeHangar": "Close hangar",
+    "orbital.shipHint": "Choose your favorite design. All ships have the same prizes."
   }
 }

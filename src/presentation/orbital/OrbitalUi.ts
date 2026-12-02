@@ -3,6 +3,8 @@ import type { OrbitalState } from '../../application/orbital/OrbitalPort';
 import type { Localizer } from '../../localization/Localizer';
 import type { LocaleEntry } from '../../localization/schema';
 import type { OrbitalTheme } from '../../themes/OrbitalThemeLoader';
+import type { OrbitalShip } from '../../themes/OrbitalThemeLoader';
+import { OrbitalHangar } from './OrbitalHangar';
 import type { VolumeChannel } from '../../themes/soundSchema';
 import { AudioControls } from '../ui/AudioControls';
 import { element, textNode } from '../ui/dom';
@@ -10,10 +12,12 @@ import { element, textNode } from '../ui/dom';
 interface Actions {
   launch(betMinor: number, auto: number | null): void; cashout(): void; recover(): void;
   sound(): void; volume(channel: VolumeChannel, value: number): void; language(code: string): void;
+  ship(id: string): void;
 }
 export class OrbitalUi {
   private readonly events = new AbortController();
   private readonly audio: AudioControls;
+  private readonly hangar: OrbitalHangar;
   private readonly bet = element('orbital-bet', HTMLSelectElement);
   private readonly auto = element('orbital-auto', HTMLSelectElement);
   private readonly launch = element('orbital-launch', HTMLButtonElement);
@@ -25,10 +29,15 @@ export class OrbitalUi {
   private soundEnabled = false;
   private countdown = 0;
   private lastDisplay = '';
-  constructor(private readonly i18n: Localizer, actions: Actions) {
+  private lastSecond = -1;
+  private readonly milestones = [100, 150, 200, 300, 500, 1000, 2000]
+    .map((value) => ({ value, node: document.createElement('span') }));
+  constructor(private readonly i18n: Localizer, actions: Actions, ships: readonly OrbitalShip[], selectedShip: string) {
     this.audio = new AudioControls(actions.volume, i18n, actions.language);
+    this.hangar = new OrbitalHangar(ships, selectedShip, i18n, actions.ship);
     this.bet.replaceChildren(...BETS.map((amount) => { const option = textNode('option', i18n.credits(amount)); option.value = String(amount); return option; }));
     this.bet.value = '200';
+    element('orbital-milestones', HTMLElement).replaceChildren(...this.milestones.map((entry) => entry.node));
     const signal = this.events.signal;
     this.launch.addEventListener('click', () => actions.launch(Number(this.bet.value), this.auto.value === 'off' ? null : Number(this.auto.value)), { signal });
     this.cashout.addEventListener('click', actions.cashout, { signal });
@@ -53,6 +62,7 @@ export class OrbitalUi {
     if (round?.status === 'flying') { this.bet.value = String(round.betMinor); this.auto.value = round.autoCashoutHundredths === null ? 'off' : String(round.autoCashoutHundredths); }
     const ready = state.phase === 'ready' && !this.busy;
     const inspecting = (state.phase === 'ready' || state.phase === 'error') && !this.busy;
+    this.hangar.setLocked(!ready);
     this.bet.disabled = !ready; this.auto.disabled = !ready;
     this.launch.hidden = round?.status === 'flying'; this.cashout.hidden = !this.launch.hidden;
     this.launch.disabled = !ready || !!snapshot?.slotBonusPending;
@@ -72,10 +82,19 @@ export class OrbitalUi {
     element('orbital-stage', HTMLElement).dataset['outcome'] = round?.status ?? 'idle';
     if (!inspecting && this.dialog.open) this.dialog.close();
   }
-  frame(multiplierHundredths: number, countdownSeconds: number): void {
+  frame(multiplierHundredths: number, countdownSeconds: number, elapsedSeconds: number): void {
     this.countdown = countdownSeconds;
     const label = countdownSeconds > 0 ? String(countdownSeconds) : `${this.i18n.credits(multiplierHundredths)}×`;
     if (label !== this.lastDisplay) { this.multiplier.textContent = label; this.lastDisplay = label; }
+    const second = Math.floor(elapsedSeconds);
+    if (second !== this.lastSecond) {
+      this.lastSecond = second;
+      element('orbital-elapsed', HTMLElement).textContent = this.i18n.t('orbital.elapsed', { seconds: this.i18n.number(second) });
+    }
+    for (const entry of this.milestones) {
+      const reached = String(multiplierHundredths >= entry.value);
+      if (entry.node.dataset['reached'] !== reached) entry.node.dataset['reached'] = reached;
+    }
     this.cashout.disabled = this.state.phase !== 'flying' || countdownSeconds > 0;
   }
   applyTheme(theme: OrbitalTheme): void {
@@ -92,6 +111,9 @@ export class OrbitalUi {
   }
   setThemeBusy(busy: boolean): void { this.busy = busy; this.render(this.state); }
   refreshLocale(): void {
+    this.hangar.refreshLocale();
+    this.lastSecond = -1;
+    for (const entry of this.milestones) entry.node.textContent = `${this.i18n.number(entry.value / 100)}×`;
     for (const option of this.bet.options) option.textContent = this.i18n.credits(Number(option.value));
     const value = this.auto.value || '200';
     this.auto.replaceChildren(...[null, 150, 200, 300, 500, 1000, 2000].map((amount) => {
@@ -101,7 +123,7 @@ export class OrbitalUi {
     this.auto.value = value; this.lastDisplay = ''; this.setSound(this.soundEnabled); this.render(this.state);
   }
   showError(message: string): void { const error = element('orbital-error', HTMLElement); error.hidden = false; error.textContent = message; }
-  destroy(): void { this.events.abort(); this.audio.destroy(); this.dialog.close(); }
+  destroy(): void { this.events.abort(); this.audio.destroy(); this.hangar.destroy(); this.dialog.close(); }
   private info(kind: 'rules' | 'history'): void {
     const snapshot = 'snapshot' in this.state ? this.state.snapshot : undefined;
     const content = element('info-content', HTMLElement); content.replaceChildren();

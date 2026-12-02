@@ -4,8 +4,9 @@ import { orbitalMultiplier } from '../../../shared/orbital';
 import { Particles } from '../pixi/Particles';
 import type { OrbitalTheme } from '../../themes/OrbitalThemeLoader';
 import { OrbitalVisual } from './OrbitalVisual';
+import { fitOrbitalViewport } from './orbitalViewport';
 
-interface OrbitalFrame { multiplierHundredths: number; countdownSeconds: number }
+interface OrbitalFrame { multiplierHundredths: number; countdownSeconds: number; elapsedSeconds: number }
 /** One ticker owns visual time and sound updates. Snapshot time is aligned at receipt. */
 export class OrbitalScene {
   private readonly app = new Application();
@@ -26,11 +27,17 @@ export class OrbitalScene {
     this.app.canvas.style.width = '100%'; this.app.canvas.style.height = '100%';
     this.app.stage.addChild(this.visual.root, this.particles.root); this.app.ticker.maxFPS = 60;
     const layout = (): void => {
-      const height = Math.max(200, Math.round(host.clientHeight / Math.max(1, host.clientWidth) * 1000));
-      this.app.renderer.resize(1000, height); this.visual.resize(height);
+      const height = fitOrbitalViewport(host.clientWidth, host.clientHeight, this.app.canvas.style,
+        (width, nextHeight) => this.app.renderer.resize(width, nextHeight));
+      if (height !== undefined) this.visual.resize(height);
     };
     this.resize = new ResizeObserver(layout); this.resize.observe(host); layout();
     this.app.ticker.add(this.tick); document.addEventListener('visibilitychange', this.visibility); this.visibility();
+  }
+  selectShip(id: string): void {
+    const selected = this.theme.ships.find((entry) => entry.id === id);
+    if (!selected) throw new Error('Unknown Orbital ship');
+    this.visual.selectShip(selected.src);
   }
   restore(snapshot: OrbitalSnapshot): void {
     const round = snapshot.round;
@@ -51,6 +58,6 @@ export class OrbitalScene {
     const progress = Math.log(multiplierHundredths / 100) / Math.log(20);
     this.visual.update(deltaMs / 1000, progress, !!flying && elapsedMs >= 0, round?.status === 'crashed', this.motion.matches);
     this.particles.update(deltaMs / 1000);
-    this.frame({ multiplierHundredths, countdownSeconds: flying ? Math.max(0, Math.ceil(-elapsedMs / 1000)) : 0 }, deltaMs);
+    this.frame({ multiplierHundredths, elapsedSeconds: round ? Math.max(0, ((flying ? now : round.endedAtMs ?? round.startsAtMs) - round.startsAtMs) / 1000) : 0, countdownSeconds: flying ? Math.max(0, Math.ceil(-elapsedMs / 1000)) : 0 }, deltaMs);
   };
 }

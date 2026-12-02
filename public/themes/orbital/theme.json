@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "id": "orbital",
   "name": "Orbital",
   "title": "ORBITAL",
@@ -5458,5 +5458,22 @@
     "ship": "/themes/orbital/ship.svg",
     "planet": "/themes/orbital/planet.svg",
     "flame": "/themes/orbital/flame.svg"
-  }
+  },
+  "ships": [
+    {
+      "id": "pioneer",
+      "name": "Pioneer",
+      "src": "/themes/orbital/ship.svg"
+    },
+    {
+      "id": "vector",
+      "name": "Vector",
+      "src": "/themes/orbital/vector.svg"
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse",
+      "src": "/themes/orbital/eclipse.svg"
+    }
+  ]
 }

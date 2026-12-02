@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="180" viewBox="0 0 140 90">
+ <defs><linearGradient id="copper" x2="0" y2="1"><stop stop-color="#ffe7be"/><stop offset=".4" stop-color="#d49c69"/><stop offset=".65" stop-color="#83513e"/><stop offset="1" stop-color="#392a32"/></linearGradient><radialGradient id="dome" cx=".7" cy=".2"><stop stop-color="#fff3bf"/><stop offset=".35" stop-color="#d79978"/><stop offset="1" stop-color="#392c4b"/></radialGradient></defs>
+ <path d="m26 33 9-19 25 9 39 4q17 3 36 18-19 15-36 18l-39 4-25 9-9-19Z" fill="url(#copper)" stroke="#e8c2a2"/>
+ <path d="m29 34-15-19 6 26v8l-6 26 15-19 12-11Z" fill="#66505a" stroke="#e8a97c"/>
+ <ellipse cx="79" cy="45" rx="24" ry="16" fill="#352b3a" stroke="#e5b587" stroke-width="2"/>
+ <ellipse cx="81" cy="45" rx="18" ry="12" fill="url(#dome)"/>
+ <path d="m47 27 12 3m-12 33 12-3M109 45h12" stroke="#ffeacb" stroke-width="2"/>
+ <path d="M26 35v20" stroke="#211f2c" stroke-width="5"/><circle cx="43" cy="45" r="3" fill="#ffcc92"/>
+</svg>
