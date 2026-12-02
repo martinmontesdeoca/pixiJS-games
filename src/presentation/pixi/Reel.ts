@@ -16,6 +16,7 @@ export class Reel {
   readonly root = new Container();
   private readonly content = new Container();
   private readonly cells: Sprite[] = [];
+  private readonly holders: Container[] = [];
   private readonly frame = new Graphics();
   private readonly mask = new Graphics();
   private readonly bonusHalo = new Graphics();
@@ -36,10 +37,11 @@ export class Reel {
     this.content.mask = this.mask;
     for (let i = 0; i < 6; i++) {
       const cell = new Sprite();
+      cell.label = 'reel-symbol';
       cell.anchor.set(0.5);
       cell.x = REEL_WIDTH / 2;
       this.cells.push(cell);
-      this.content.addChild(cell);
+      const holder = new Container(); holder.addChild(cell); this.holders.push(holder); this.content.addChild(holder);
     }
     this.applyTheme(theme);
     this.restore(this.target);
@@ -47,6 +49,7 @@ export class Reel {
 
   get stopped(): boolean { return this.motion.kind === 'idle' && this.bounceMs <= 0; }
   get moving(): boolean { return this.motion.kind !== 'idle'; }
+  setVerticalStretch(stretch: number): void { for (const holder of this.holders) holder.scale.y = 1 / stretch; }
 
   applyTheme(theme: Theme): void {
     this.theme = theme;
@@ -138,6 +141,9 @@ export class Reel {
     cell.scale.set(122 * this.theme.symbols[symbol].scale / Math.max(cell.texture.width, cell.texture.height));
   }
   private positionCells(): void {
-    this.cells.forEach((cell, slot) => { cell.x = REEL_WIDTH / 2; cell.y = ((slot * CELL_HEIGHT + this.offset) % PERIOD) - CELL_HEIGHT / 2; });
+    this.holders.forEach((holder, slot) => {
+      holder.x = REEL_WIDTH / 2; holder.y = ((slot * CELL_HEIGHT + this.offset) % PERIOD) - CELL_HEIGHT / 2;
+      const cell = this.cells[slot]; if (cell) cell.position.set(0, 0);
+    });
   }
 }

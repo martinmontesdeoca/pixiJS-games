@@ -70,6 +70,9 @@ export class SlotUi {
     element('recover', HTMLButtonElement).addEventListener('click', actions.recover, { signal });
     element('new-session', HTMLButtonElement).addEventListener('click', actions.newSession, { signal });
     element('sound', HTMLButtonElement).addEventListener('click', actions.sound, { signal });
+    element('slot-debug', HTMLDetailsElement).addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('button')) element('slot-debug', HTMLDetailsElement).open = false;
+    }, { signal });
     element('help', HTMLButtonElement).addEventListener('click', () => this.info.rules(this.theme), { signal });
     element('history', HTMLButtonElement).addEventListener('click', () => this.info.history(this.snapshot), { signal });
     document.addEventListener('keydown', (event) => {
@@ -155,6 +158,9 @@ export class SlotUi {
     const studio = document.querySelector<HTMLElement>('.studio');
     if (studio) { studio.inert = !controls.inspect; studio.setAttribute('aria-disabled', String(!controls.inspect)); }
     element('demo-tools', HTMLElement).inert = !ready;
+    const debug = element('slot-debug', HTMLDetailsElement);
+    debug.hidden = !this.snapshot?.demoTools && element('bonus-preview', HTMLButtonElement).hidden;
+    debug.inert = !controls.play; if (!controls.play) debug.open = false;
     if (!controls.inspect) this.info.close();
     this.spinButton.disabled = !ready && !controls.stopReels;
     const spinning = state.phase === 'requesting' || state.phase === 'animating';

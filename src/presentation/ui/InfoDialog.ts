@@ -3,6 +3,7 @@ import type { Snapshot } from '../../../shared/protocol';
 import type { Theme } from '../../themes/schema';
 import { element, textNode } from './dom';
 import { Localizer } from '../../localization/Localizer';
+import { createPaylineGuide } from './PaylineGuide';
 
 export class InfoDialog {
   private readonly dialog = element('info-dialog', HTMLDialogElement);
@@ -15,6 +16,7 @@ export class InfoDialog {
     this.content.replaceChildren(
       textNode('p', this.i18n.t('rules.base', { count: PAYLINES.length })),
       textNode('p', this.i18n.t('rules.bonus')),
+      createPaylineGuide(this.i18n),
     );
     const table = document.createElement('table');
     const header = document.createElement('tr');
@@ -33,12 +35,6 @@ export class InfoDialog {
       textNode('p', this.i18n.t('rules.auto')),
       textNode('p', this.i18n.t('rules.demo')),
     );
-    const lines = textNode('details', '');
-    lines.append(textNode('summary', this.i18n.t('info.lines', { count: PAYLINES.length })));
-    const list = document.createElement('ol');
-    PAYLINES.forEach((line) => list.append(textNode('li', line.map((row) => row + 1).join(' → '))));
-    lines.append(list);
-    this.content.append(lines);
     this.dialog.showModal();
   }
 

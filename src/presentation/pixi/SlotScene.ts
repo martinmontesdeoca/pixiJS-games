@@ -13,6 +13,7 @@ import { hasLastReelChance } from '../../application/anticipation';
 import { landingHighlights } from '../../application/reelPresentation';
 import type { BonusAnimation } from './BonusAnimation';
 import type { ReelStartAnimation } from './ReelStartAnimation';
+import { SlotViewport } from './SlotViewport';
 
 export class SlotScene {
   private readonly app = new Application();
@@ -33,6 +34,7 @@ export class SlotScene {
   private destroyed = false;
   private anticipation: { symbols: readonly SymbolId[]; elapsedMs: number | null } | undefined;
   private host: HTMLElement | undefined;
+  private viewport: SlotViewport | undefined;
   private hostLabel = '';
   private landingRound: Round | undefined;
   private bonusAnimation: BonusAnimation | undefined;
@@ -83,6 +85,7 @@ export class SlotScene {
     this.effects.initialize(this.app.renderer);
     this.world.addChild(this.effectLayer, this.effects.particles.root);
     this.applyTheme(this.theme);
+    this.viewport = new SlotViewport(host, (width, height) => this.app.renderer.resize(width, height), this.world, this.reels);
     this.reducedMotion = this.motionQuery.matches;
     this.motionQuery.addEventListener('change', this.onMotion);
     document.addEventListener('visibilitychange', this.onVisibility);
@@ -213,6 +216,7 @@ export class SlotScene {
 
   destroy(): void {
     this.destroyed = true;
+    this.viewport?.destroy();
     this.cancelSpin();
     this.motionQuery.removeEventListener('change', this.onMotion);
     document.removeEventListener('visibilitychange', this.onVisibility);
