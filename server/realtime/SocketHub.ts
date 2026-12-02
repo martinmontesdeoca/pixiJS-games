@@ -5,6 +5,9 @@ import { verifyTicket } from './tickets.js';
 import { OrbitalDeadline } from './OrbitalDeadline.js';
 import type { SessionFeed } from './SessionFeed.js';
 
+// Five game views plus bounded room for reloads and portfolio review windows.
+export const MAX_SESSION_CONNECTIONS = 8;
+
 export class SocketHub {
   private readonly server: WebSocketServer;
   private readonly refreshClients = new Set<WebSocket>();
@@ -33,7 +36,11 @@ export class SocketHub {
           if (this.sessions.has(socket)) throw new Error('Read-only channel');
           const auth = authMessageSchema.parse(JSON.parse(raw.toString()));
           const sessionId = verifyTicket(auth.ticket, secret);
-          if ([...this.sessions.values()].filter((id) => id === sessionId).length >= 3) throw new Error('Connection limit');
+          if ([...this.sessions.values()].filter((id) => id === sessionId).length >= MAX_SESSION_CONNECTIONS) {
+            clearTimeout(timer); this.timers.delete(timer);
+            socket.close(1013, 'Session connection capacity reached');
+            return;
+          }
           this.sessions.set(socket, sessionId);
           if (auth.supportsSessionRefresh) this.refreshClients.add(socket);
           clearTimeout(timer); this.timers.delete(timer);
