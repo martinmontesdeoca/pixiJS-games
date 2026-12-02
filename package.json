@@ -19,7 +19,8 @@
     "check:architecture": "tsx scripts/check-architecture.ts",
     "math:verify": "tsx scripts/verify-math.ts",
     "build": "npm run typecheck && vite build && node scripts/netlify-headers.mjs",
-    "start": "tsx server/index.ts --production"
+    "start": "tsx server/index.ts --production",
+    "math:orbital": "tsx scripts/verify-orbital-math.ts"
   },
   "dependencies": {
     "@google-cloud/firestore": "9.4.1",

@@ -3,7 +3,7 @@ import { ORBITAL, orbitalDuration, orbitalMultiplier } from '../../shared/orbita
 import type { OrbitalCashout, OrbitalLaunch, OrbitalSnapshot } from '../../shared/orbital.js';
 import type { GameStore, Session } from '../storage.js';
 import type { RandomSource } from './rules.js';
-import { sampleOrbitalCrash } from './orbitalMath.js';
+import { orbitalPayout, sampleOrbitalCrash } from './orbitalMath.js';
 import { GameError } from './GameError.js';
 import { rememberCommand, replayCommand, requireSession } from './sessionCommands.js';
 
@@ -85,7 +85,7 @@ export class OrbitalService {
   private finish(session: Session, status: 'cashed' | 'crashed', multiplierHundredths: number, endedAtMs: number): void {
     const active = session.orbital;
     if (!active || active.public.status !== 'flying') return;
-    const payoutMinor = status === 'cashed' ? Math.floor(active.public.betMinor * multiplierHundredths / 100) : 0;
+    const payoutMinor = status === 'cashed' ? orbitalPayout(active.public.betMinor, multiplierHundredths) : 0;
     active.public = { ...active.public, status, multiplierHundredths, payoutMinor, endedAtMs };
     session.balanceMinor += payoutMinor;
     session.orbitalHistory = [structuredClone(active.public), ...(session.orbitalHistory ?? [])].slice(0, 20);
