@@ -12,11 +12,12 @@ for (const key of ['sslmode', 'sslcert', 'sslkey', 'sslrootcert']) connection.se
 const client = new Client({ connectionString: connection.toString(), ssl: { rejectUnauthorized: true }, connectionTimeoutMillis: 5000 });
 const server = createServer((_request, response) => { response.writeHead(200); response.end('Realtime gateway'); });
 const hub = new SocketHub(server, origin, secret);
-const changeSchema = z.object({ sessionId: z.string().uuid(), revision: z.number().int().positive() }).strict();
+const changeSchema = z.object({ sessionId: z.string().uuid(), revision: z.number().int().positive(), orbitalEventAtMs: z.number().int().safe().optional() }).strict();
 client.on('notification', (notification) => {
   try {
     const change = changeSchema.parse(JSON.parse(notification.payload ?? ''));
     hub.notify(change.sessionId, change.revision);
+    hub.scheduleOrbital(change.sessionId, change.orbitalEventAtMs);
   } catch { console.error('Invalid database notification'); }
 });
 client.on('error', () => { console.error('Realtime listener lost; restart required'); shutdown(1); });

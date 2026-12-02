@@ -36,7 +36,7 @@ export class PostgresStore implements GameStore {
         [sessionId, JSON.stringify(session), new Date(session.updatedAt + 86_400_000)]);
       const revision = Number(updated.rows[0]?.revision);
       if (!Number.isSafeInteger(revision) || revision < 1) throw new Error('Invalid database revision');
-      await client.query("SELECT pg_notify('slot_changes', $1)", [JSON.stringify({ sessionId, revision })]);
+      await client.query("SELECT pg_notify('slot_changes', $1)", [JSON.stringify({ sessionId, revision, ...(session.orbital?.public.status === 'flying' ? { orbitalEventAtMs: session.orbital.nextEventAtMs } : {}) })]);
       await client.query('COMMIT');
       return response;
     } catch (error) {

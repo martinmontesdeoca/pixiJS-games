@@ -2,13 +2,17 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { z } from 'zod';
 import { moneySchema, roundSchema, snapshotSchema } from '../shared/protocol.js';
+import { orbitalRoundSchema, orbitalSnapshotSchema } from '../shared/orbital.js';
 import { penaltyRoundSchema, penaltySnapshotSchema } from '../shared/penalties.js';
 
 export const sessionSchema = z.object({
   balanceMinor: moneySchema,
   rounds: z.array(z.object({ public: roundSchema, prizes: z.array(moneySchema).length(9) })).max(20),
-  requests: z.record(z.string(), z.object({ fingerprint: z.string(), response: z.union([snapshotSchema, penaltySnapshotSchema]) })),
+  requests: z.record(z.string(), z.object({ fingerprint: z.string(), response: z.union([snapshotSchema, penaltySnapshotSchema, orbitalSnapshotSchema]) })),
   penaltyHistory: z.array(penaltyRoundSchema).max(20).optional(),
+  orbital: z.object({ public: orbitalRoundSchema, crashHundredths: z.number().int().min(100).max(2001),
+    crashAtMs: z.number().int().safe(), nextEventAtMs: z.number().int().safe() }).strict().optional(),
+  orbitalHistory: z.array(orbitalRoundSchema).max(20).optional(),
   updatedAt: z.number(),
 });
 const databaseSchema = z.object({ version: z.literal(1), sessions: z.record(z.string(), sessionSchema) });

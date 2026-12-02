@@ -26,7 +26,8 @@ export class FirestoreStore implements GameStore {
       if (!session) throw new Error('Transaction did not produce a session');
       const next = encodeSession(session, z.number().int().positive().safe().parse(revision + 1));
       transaction.set(ref, next);
-      transaction.set(revisionRef, { revision: next.revision, expiresAtMs: next.expiresAtMs });
+      transaction.set(revisionRef, { revision: next.revision, expiresAtMs: next.expiresAtMs,
+        ...(session.orbital?.public.status === 'flying' ? { orbitalEventAtMs: session.orbital.nextEventAtMs } : {}) });
       return result;
     }, { maxAttempts: 5 });
   }

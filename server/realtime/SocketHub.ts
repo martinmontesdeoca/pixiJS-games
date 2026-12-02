@@ -2,14 +2,17 @@ import { WebSocketServer, WebSocket } from 'ws';
 import type { Server } from 'node:http';
 import { authMessageSchema } from '../../shared/realtime.js';
 import { verifyTicket } from './tickets.js';
+import { OrbitalDeadline } from './OrbitalDeadline.js';
 import type { SessionFeed } from './SessionFeed.js';
 
 export class SocketHub {
   private readonly server: WebSocketServer;
+  private readonly refreshClients = new Set<WebSocket>();
   private readonly sessions = new Map<WebSocket, string>();
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   private readonly heartbeat: ReturnType<typeof setInterval>;
   private revision = 0;
+  private readonly deadlines = new Map<string, OrbitalDeadline>();
   constructor(server: Server, origin: string | readonly string[], secret: string, feed?: SessionFeed) {
     const origins = new Set(typeof origin === 'string' ? [origin] : origin);
     this.server = new WebSocketServer({ noServer: true, maxPayload: 4096 });
@@ -24,7 +27,7 @@ export class SocketHub {
       const timer = setTimeout(() => socket.close(1008, 'Authentication required'), 5000);
       this.timers.add(timer);
       socket.on('error', () => socket.terminate());
-      socket.on('close', () => { unsubscribe?.(); clearTimeout(timer); this.timers.delete(timer); this.sessions.delete(socket); });
+      socket.on('close', () => { unsubscribe?.(); clearTimeout(timer); this.timers.delete(timer); this.sessions.delete(socket); this.refreshClients.delete(socket); });
       socket.on('message', (raw) => {
         try {
           if (this.sessions.has(socket)) throw new Error('Read-only channel');
@@ -32,10 +35,14 @@ export class SocketHub {
           const sessionId = verifyTicket(auth.ticket, secret);
           if ([...this.sessions.values()].filter((id) => id === sessionId).length >= 3) throw new Error('Connection limit');
           this.sessions.set(socket, sessionId);
+          if (auth.supportsSessionRefresh) this.refreshClients.add(socket);
           clearTimeout(timer); this.timers.delete(timer);
           socket.send(JSON.stringify({ version: 1, type: 'ready' }));
           unsubscribe = feed?.subscribe(sessionId, (revision) => this.publish(socket, revision),
-            () => socket.close(1012, 'Resynchronization required'));
+            () => socket.close(1012, 'Resynchronization required'), () => {
+              if (this.refreshClients.has(socket) && socket.readyState === WebSocket.OPEN && socket.bufferedAmount <= 16_384)
+                socket.send(JSON.stringify({ version: 1, type: 'session.refresh' }));
+            });
         } catch { socket.close(1008, 'Invalid authentication or message'); }
       });
     });
@@ -47,6 +54,16 @@ export class SocketHub {
     }, 20_000);
     this.heartbeat.unref();
   }
+  scheduleOrbital(sessionId: string, atMs: number | undefined): void {
+    this.deadlines.get(sessionId)?.clear(); this.deadlines.delete(sessionId);
+    if (atMs === undefined) return;
+    const deadline = new OrbitalDeadline(); this.deadlines.set(sessionId, deadline);
+    deadline.schedule(atMs, () => {
+      this.deadlines.delete(sessionId);
+      for (const [socket, id] of this.sessions) if (id === sessionId && this.refreshClients.has(socket) && socket.readyState === WebSocket.OPEN && socket.bufferedAmount <= 16_384)
+        socket.send(JSON.stringify({ version: 1, type: 'session.refresh' }));
+    });
+  }
   notify(sessionId: string, revision = ++this.revision): void {
     for (const [socket, id] of this.sessions) if (id === sessionId && socket.readyState === WebSocket.OPEN)
       this.publish(socket, revision);
@@ -56,6 +73,7 @@ export class SocketHub {
     else if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ version: 1, type: 'session.changed', revision }));
   }
   close(): void {
+    this.deadlines.forEach((deadline) => deadline.clear()); this.deadlines.clear();
     clearInterval(this.heartbeat);
     this.timers.forEach(clearTimeout);
     this.server.clients.forEach((socket) => socket.terminate());

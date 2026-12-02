@@ -36,12 +36,13 @@ export function createGameServer(service: RoundService, origin: string, producti
         response.setHeader('Retry-After', '60');
         throw new GameError('RATE_LIMIT', 'Demasiadas solicitudes. Espera un minuto.', 429);
       }
-      if ((path === '/api/session' || path === '/api/penalties/session') && request.method === 'GET') {
+      if ((path === '/api/session' || path === '/api/penalties/session' || path === '/api/orbital/session') && request.method === 'GET') {
         if (!sessionId) {
           sessionId = await service.createSession();
           response.setHeader('Set-Cookie', `vault_session=${sessionId}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400${origin.startsWith('https:') ? '; Secure' : ''}`);
         }
-        sendJson(response, 200, await (path === '/api/penalties/session' ? service.penaltySnapshot(sessionId) : service.snapshot(sessionId)));
+        sendJson(response, 200, await (path === '/api/orbital/session' ? service.orbitalSnapshot(sessionId) : path === '/api/penalties/session' ? service.penaltySnapshot(sessionId) : service.snapshot(sessionId)));
+        if (path === '/api/orbital/session') hub.scheduleOrbital(sessionId, await service.orbitalDeadline(sessionId));
         return;
       }
       if (path === '/api/session/new' && request.method === 'POST') {
@@ -61,6 +62,7 @@ export function createGameServer(service: RoundService, origin: string, producti
       }
       sendJson(response, 200, await dispatchCommand(service, sessionId, path, body, production));
       hub.notify(sessionId);
+      if (path.startsWith('/api/orbital/')) hub.scheduleOrbital(sessionId, await service.orbitalDeadline(sessionId));
     })().catch((error: unknown) => {
       if (response.headersSent) { response.destroy(); return; }
       if (error instanceof GameError) sendJson(response, error.status, { error: { code: error.code, message: error.message } });

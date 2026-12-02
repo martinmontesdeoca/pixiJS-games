@@ -21,9 +21,10 @@ export class PenaltyService {
       const fingerprint = JSON.stringify({ action: 'penalty', betMinor: command.betMinor, zone: command.zone, ...(aim ? { aim } : {}) });
       const replay = replayCommand(session, command.requestId, fingerprint);
       if (replay) {
-        if (!('game' in replay)) throw new GameError('IDEMPOTENCY_CONFLICT', 'Different game');
+        if (!('game' in replay) || replay.game !== 'penalties') throw new GameError('IDEMPOTENCY_CONFLICT', 'Different game');
         return replay;
       }
+      if (session.orbital?.public.status === 'flying') throw new GameError('ROUND_PENDING', 'Finish Orbital flight');
       if (session.rounds[0]?.public.status === 'bonus') throw new GameError('BONUS_PENDING', 'Finish slot bonus');
       if (session.balanceMinor < command.betMinor) throw new GameError('INSUFFICIENT_FUNDS', 'Insufficient credits');
       const goal = this.random.integer(MODEL.tickets) < MODEL.goalTickets;

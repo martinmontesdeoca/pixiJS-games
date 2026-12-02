@@ -15,6 +15,7 @@ const storedSessionSchema = z.object({
 }).strict();
 export const revisionSchema = z.object({
   revision: z.number().int().positive().safe(), expiresAtMs: z.number().int().safe(),
+  orbitalEventAtMs: z.number().int().safe().optional(),
 }).strict();
 
 /** Compress repeated replay snapshots without discarding idempotency records. */
