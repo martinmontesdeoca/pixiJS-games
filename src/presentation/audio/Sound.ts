@@ -1,9 +1,10 @@
 import type { SoundConfig } from '../../themes/soundSchema';
-import type { MusicTrack, SoundCue, SoundLoop, VolumeChannel } from '../../themes/soundSchema';
+import type { MusicTrack, OrbitalSoundCue, RaceSoundCue, SoundCue, SoundLoop, StadiumSound, VolumeChannel } from '../../themes/soundSchema';
 import type { WinCue } from '../../application/winCues';
 import { AudioSynth } from './AudioSynth';
 import { MusicPlayer } from './MusicPlayer';
 import { StadiumAudio } from './StadiumAudio';
+import { FlightEngine } from './FlightEngine';
 
 type SoundMode = 'idle' | 'spinning' | 'bonus' | 'penalties';
 interface LoopClock { elapsedMs: number; step: number }
@@ -13,6 +14,10 @@ export class Sound {
   private synth: AudioSynth | undefined;
   private music: MusicPlayer | undefined;
   private readonly stadium = new StadiumAudio();
+  private readonly engine = new FlightEngine();
+  private flightProgress = 0;
+  private gallopMix = 1;
+  private stadiumConfig: StadiumSound | undefined;
   private musicTrack: MusicTrack = 'base';
   private musicVolume = 1;
   private effectsVolume = 1;
@@ -31,6 +36,7 @@ export class Sound {
     this.resetLoops();
     this.synth?.stop();
     this.stadium.stop();
+    this.engine.stop();
     this.music?.reset();
     const context = this.synth?.context;
     if (!context || context.state === 'closed') return;
@@ -38,7 +44,9 @@ export class Sound {
     void change.catch(() => console.warn('Audio visibility transition unavailable'));
   };
 
-  constructor(private theme: { readonly sound: SoundConfig }) { document.addEventListener('visibilitychange', this.onVisibility); }
+  constructor(private theme: { readonly sound: SoundConfig }) {
+    document.addEventListener('visibilitychange', this.onVisibility); this.configureStadium();
+  }
   get isEnabled(): boolean { return this.enabled; }
   restoreEnabled(enabled: boolean): void {
     if (this.synth) throw new Error('Restore audio preferences before unlocking');
@@ -60,6 +68,7 @@ export class Sound {
 
   applyTheme(theme: { readonly sound: SoundConfig }): void {
     this.synth?.stop();
+    this.engine.destroy();
     this.theme = theme;
     this.synth?.configure(theme.sound);
     this.music?.configure(theme.sound);
@@ -73,6 +82,7 @@ export class Sound {
     if (this.disposed) return false;
     const revision = ++this.revision;
     this.enabled = !this.enabled;
+    this.engine.stop();
     this.synth?.stop();
     this.stadium.stop();
     this.music?.reset();
@@ -96,6 +106,29 @@ export class Sound {
     this.synth?.play(this.theme.sound.cues[cue], this.theme.sound, cue);
   }
 
+  racing(cue: RaceSoundCue): void {
+    if (!this.audible || this.effectsVolume === 0) return;
+    if (cue === 'finish' || cue === 'win') this.stadium.play('cheer', cue === 'win' ? 3000 : 2200);
+    if (cue === 'start') {
+      const sampled = this.stadium.play('start'); this.stadium.play('cheer', 1800);
+      if (sampled) return;
+    }
+    const recipe = this.theme.sound.racing?.[cue];
+    if (recipe) this.synth?.play(recipe, this.theme.sound, `race-${cue}`);
+  }
+  orbital(cue: OrbitalSoundCue): void {
+    if (!this.audible || this.effectsVolume === 0) return;
+    const recipe = this.theme.sound.orbital?.[cue];
+    if (recipe) this.synth?.play(recipe, this.theme.sound, `orbital-${cue}`);
+  }
+  flight(progress: number): void { this.flightProgress = Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0; }
+  gallop(runnersRemaining: number): void {
+    const mix = Number.isFinite(runnersRemaining) ? Math.min(1, Math.max(0, runnersRemaining / 6)) : 0;
+    if (mix === this.gallopMix) return;
+    this.gallopMix = mix;
+    if (this.gallopMix === 0) this.synth?.stop('spin-loop');
+  }
+
   penalty(cue: 'aim' | 'kick' | 'goal' | 'save', celebrationMs = 2800): void {
     if (!this.audible || this.effectsVolume === 0) return;
     if (cue === 'kick' && this.stadium.play('kick')) return;
@@ -114,9 +147,10 @@ export class Sound {
     this.synth?.stop('mystery-loop');
     this.synth?.stop('ambient');
     this.mode = mode;
+    if (mode !== 'spinning') this.engine.stop();
     this.configureStadium();
     this.resetLoops();
-    if (mode === 'bonus') this.setMusicTrack('bonus');
+    if (mode === 'bonus' || (mode === 'spinning' && this.theme.sound.orbital)) this.setMusicTrack('bonus');
     else if (mode === 'idle' || mode === 'penalties') this.setMusicTrack('base');
   }
 
@@ -125,22 +159,27 @@ export class Sound {
     if (channel === 'music') {
       this.musicVolume = volume;
       if (volume === 0) this.music?.reset();
-    } else { this.effectsVolume = volume; if (volume === 0) this.stadium.stop(); }
+    } else { this.effectsVolume = volume; if (volume === 0) { this.stadium.stop(); this.engine.stop(); } }
     this.synth?.setVolumes(this.musicVolume, this.effectsVolume);
   }
 
   /** Driven by the scene ticker; no catch-up burst after a hidden tab or long frame. */
   update(deltaMs: number): void {
-    this.stadium.update(this.mode === 'penalties' && this.audible && this.effectsVolume > 0);
+    this.stadium.update((this.mode === 'penalties' || !!this.theme.sound.racing) && this.audible && this.effectsVolume > 0,
+      this.mode === 'spinning' && this.theme.sound.racing ? this.gallopMix : 0);
     if (!this.audible) return;
     const config = this.theme.sound;
+    if (this.mode === 'spinning' && config.flightEngine && this.synth && this.effectsVolume > 0)
+      this.engine.update(this.synth, config.flightEngine, this.flightProgress);
     if (config.music) { if (this.musicVolume > 0) this.music?.update(); }
     else {
       const ambient = this.mode === 'bonus' ? config.loops.bonus : config.loops.ambient;
       this.loop(ambient, this.ambient, deltaMs, 'ambient', ambient.intervalMs,
         this.mode === 'spinning' ? config.spinningAmbientVolume : 1);
     }
-    if (this.mode === 'spinning' && !this.mysteryActive) this.loop(config.loops.spin, this.spinning, deltaMs, 'spin-loop');
+    if (this.mode === 'spinning' && !this.mysteryActive && !config.flightEngine &&
+      (!config.stadium?.running || (this.gallopMix > 0 && !this.stadium.running)))
+      this.loop(config.loops.spin, this.spinning, deltaMs, 'spin-loop');
   }
 
   mystery(deltaMs: number, progress: number): void {
@@ -194,13 +233,17 @@ export class Sound {
     this.revision++;
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.stadium.destroy();
+    this.engine.destroy();
     await this.synth?.destroy();
     this.synth = undefined;
   }
 
   private get audible(): boolean { return this.enabled && !this.disposed && !document.hidden && this.synth?.context.state === 'running'; }
   private configureStadium(): void {
-    void this.stadium.configure(this.mode === 'penalties' ? this.theme.sound.stadium : undefined).catch(() => this.sampleFailure());
+    const config = this.mode === 'penalties' || this.theme.sound.racing ? this.theme.sound.stadium : undefined;
+    if (config === this.stadiumConfig) return;
+    this.stadiumConfig = config;
+    void this.stadium.configure(config).catch(() => this.sampleFailure());
   }
   private sampleFailure(): void { if (!this.disposed) console.warn('Stadium samples unavailable; using theme sound cues'); }
   private setMusicTrack(track: MusicTrack): void { this.musicTrack = track; this.music?.setTrack(track); }

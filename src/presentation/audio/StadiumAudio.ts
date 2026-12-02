@@ -2,11 +2,11 @@ import type { StadiumSound } from '../../themes/soundSchema';
 import type { AudioSynth } from './AudioSynth';
 
 type Cue = keyof StadiumSound;
-type Slot = 'ambient' | 'cheer' | 'impact';
-const slotFor = (cue: Cue): Slot => cue === 'ambient' || cue === 'cheer' ? cue : 'impact';
-interface Voice { readonly source: AudioBufferSourceNode; readonly gain: GainNode }
+type Slot = 'ambient' | 'cheer' | 'impact' | 'running';
+const slotFor = (cue: Cue): Slot => cue === 'ambient' || cue === 'cheer' || cue === 'running' ? cue : 'impact';
+interface Voice { readonly source: AudioBufferSourceNode; readonly gain: GainNode; fading?: boolean }
 
-/** At most three native sample sources; preparation never queues a late kick or goal. */
+/** At most four native sources (three for football); no queued late contact effects. */
 export class StadiumAudio {
   private synth: AudioSynth | undefined;
   private config: StadiumSound | undefined;
@@ -17,8 +17,10 @@ export class StadiumAudio {
   private revision = 0;
   private disposed = false;
   private ready = false;
+  private runningLevel = 1;
 
   attach(synth: AudioSynth): Promise<void> { this.synth = synth; return this.configure(this.config); }
+  get running(): boolean { return this.voices.has('running'); }
 
   async configure(config: StadiumSound | undefined): Promise<void> {
     this.stop(); this.config = config; this.ready = false;
@@ -42,9 +44,18 @@ export class StadiumAudio {
     for (const path of this.encoded.keys()) if (!paths.includes(path)) this.encoded.delete(path);
   }
 
-  update(audible: boolean): void {
+  update(audible: boolean, runningLevel = 0): void {
     if (!audible) { this.stop(); return; }
     if (!this.voices.has('ambient')) this.play('ambient');
+    if (runningLevel <= 0) { this.fadeRunning(); return; }
+    if (this.voices.get('running')?.fading) this.stop('running');
+    if (!this.voices.has('running')) this.play('running');
+    const voice = this.voices.get('running'), sample = this.config?.running;
+    if (voice && sample && this.synth && runningLevel !== this.runningLevel) {
+      this.runningLevel = runningLevel;
+      voice.gain.gain.cancelScheduledValues(this.synth.context.currentTime);
+      voice.gain.gain.setTargetAtTime(sample.volume * runningLevel, this.synth.context.currentTime, .16);
+    }
   }
 
   play(cue: Cue, durationMs?: number): boolean {
@@ -55,15 +66,17 @@ export class StadiumAudio {
     this.stop(cue);
     const slot = slotFor(cue);
     const source = synth.context.createBufferSource(), gain = synth.context.createGain();
-    source.buffer = buffer; source.playbackRate.value = sample.rate; source.loop = cue === 'ambient';
+    const looping = cue === 'ambient' || cue === 'running';
+    source.buffer = buffer; source.playbackRate.value = sample.rate; source.loop = looping;
     const now = synth.context.currentTime;
-    gain.gain.setValueAtTime(cue === 'ambient' ? 0 : sample.volume, now);
-    if (cue === 'ambient') gain.gain.linearRampToValueAtTime(sample.volume, now + .25);
+    gain.gain.setValueAtTime(looping ? 0 : sample.volume, now);
+    if (looping) gain.gain.linearRampToValueAtTime(sample.volume, now + (cue === 'running' ? .45 : .15));
+    if (cue === 'running') this.runningLevel = 1;
     source.connect(gain).connect(synth.effectsOutput);
     const voice = { source, gain }; this.voices.set(slot, voice);
     source.onended = () => { if (this.voices.get(slot) === voice) this.voices.delete(slot); this.release(voice); };
     source.start(now);
-    if (cue !== 'ambient') {
+    if (!looping) {
       const durationSeconds = durationMs === undefined ? buffer.duration / sample.rate : Math.min(4, durationMs / 1000);
       if (cue === 'cheer') source.loop = true;
       gain.gain.setValueAtTime(sample.volume, now + Math.max(0, durationSeconds - .3));
@@ -78,6 +91,12 @@ export class StadiumAudio {
       if (cue && name !== slotFor(cue)) continue;
       this.voices.delete(name); voice.source.onended = null; voice.source.stop(); this.release(voice);
     }
+  }
+  private fadeRunning(): void {
+    const voice = this.voices.get('running'), now = this.synth?.context.currentTime;
+    if (!voice || voice.fading || now === undefined) return;
+    voice.fading = true; voice.gain.gain.cancelScheduledValues(now);
+    voice.gain.gain.setTargetAtTime(0, now, .15); voice.source.stop(now + .65);
   }
   destroy(): void {
     if (this.disposed) return;
