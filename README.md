@@ -1,12 +1,12 @@
 # VAULT GAMES
 
-La pantalla de inicio muestra tres tarjetas: **Neon Vault**, **Solar Temple** y **Penales**. Los dos primeros usan el mismo motor de slot con diferentes temas; fútbol tiene su propio arranque, escena y controles. La Home no inicializa un juego ni abre sesiones o WebSocket. [Navegación, catálogo y carga](docs/home.md).
+La pantalla de inicio muestra cuatro tarjetas: **Neon Vault**, **Solar Temple**, **Penales** y **Orbital**. Los dos primeros usan el mismo motor de slot con diferentes temas; fútbol y Orbital tienen su propio arranque, escena y controles. La Home no inicializa un juego ni abre sesiones o WebSocket. [Navegación, catálogo y carga](docs/home.md).
 
 **Penales instantáneos — Penalty Arena** es el segundo motor de juego en PixiJS, con identidad deportiva propia, puntería libre mediante clic/toque dentro del arco, saldo compartido, animaciones de remate/arquero y RTP teórico 96%. Su manifiesto visual y musical es independiente de Neon Vault y Solar Temple. Acceso directo: `http://127.0.0.1:5173/?game=penalties`. [Reglas, arquitectura y recuperación](docs/penalties.md).
 
 Demo publicada: [VAULT GAMES](https://pixijs-games-demo.netlify.app/). El frontend y backend usan [Netlify y WebSocket](docs/netlify.md), con [persistencia Firestore en Firebase Spark](docs/firebase.md); PostgreSQL queda como adaptador alternativo. El cliente combina comandos REST y eventos WebSocket autenticados, conservando la autoridad del servidor. La demo usa un proyecto Firebase dedicado.
 
-Los tres juegos comparten una pantalla de carga animada: bloquea los controles hasta cargar recursos, recuperar la sesión autoritativa y autenticar WebSocket. Si la preparación falla o supera 30 segundos, permite reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
+Los cuatro juegos comparten una pantalla de carga animada: bloquea los controles hasta cargar recursos, recuperar la sesión autoritativa y autenticar WebSocket. Si la preparación falla o supera 30 segundos, permite reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
 
 Demo de slot en **TypeScript y PixiJS 8**, con servidor autoritativo de demostración, bono de selección y temas gráficos intercambiables. Solo créditos ficticios: no acepta depósitos ni entrega premios canjeables. El modelo `nv96-v3` tiene **50 líneas y RTP teórico exacto del 96%**, incluyendo el bono, con cálculo racional y simulación reproducible. Frecuencia teórica: 42% de giros con pago, de los que 32 puntos porcentuales son ganancias netas y 10 devoluciones de apuesta. No tiene certificación independiente.
 
@@ -115,3 +115,7 @@ Pendiente para futuras iteraciones: contenedor iframe acordado con backend, CI d
 ## Desarrollo asistido por IA
 
 La IA se utiliza para proponer arquitectura, escribir código y preparar pruebas; cada cambio requiere revisión y ejecución de validaciones. Ver `AGENTS.md`. Las decisiones y limitaciones de esta versión están documentadas aquí; no se presenta una demo como experiencia comercial publicada.
+
+## Orbital
+
+Individual crash game with server-authoritative deadlines, manual/automatic withdrawal and interrupted-flight recovery. Reuses the existing free-tier deployment and shared client infrastructure. See [architecture, protocol and hosting constraints](docs/orbital.md).

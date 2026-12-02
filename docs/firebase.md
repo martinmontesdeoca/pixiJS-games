@@ -44,7 +44,7 @@ No SQL migration is needed. Firestore creates documents on first confirmed use. 
 
 The daily scheduled `cleanup` Function examines at most 100 expired documents per collection. It rechecks expiry transactionally before deleting, so an active session extended during cleanup is preserved. This uses ordinary reads/deletes rather than the paid Firestore TTL feature. Cleanup itself consumes quota. Monitor whether the bounded batch keeps up with expired documents.
 
-Every request consumes quota checks, economic commands write both session and revision documents, and listeners consume reads. Firestore's published daily quotas are shared by all three games; they do not represent an equal number of spins. The exact per-session workload must be measured after deployment.
+Every request consumes quota checks, economic commands write both session and revision documents, and listeners consume reads. Firestore's published daily quotas are shared by all games; they do not represent an equal number of spins. The exact per-session workload must be measured after deployment.
 
 The database, rules and emulator transactions have been checked separately from remote deployment. Emulator coverage does not verify production IAM, TLS, Netlify environment injection or physical mobile performance.
 

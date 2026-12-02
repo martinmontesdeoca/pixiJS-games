@@ -1,6 +1,6 @@
 # Inicio y selección de juegos
 
-La raíz `/` abre la Home con tres experiencias confirmadas: Neon Vault, Solar Temple y Penales. Los dos slots comparten reglas y motor; el fútbol tiene su propia composición y presentación. Cada tarjeta es un enlace HTML completo, utilizable con teclado, clic central y navegación del navegador.
+La raíz `/` abre la Home con cuatro experiencias: Neon Vault, Solar Temple, Penales y Orbital. Los dos slots comparten reglas y motor; el fútbol tiene su propia composición y presentación. Cada tarjeta es un enlace HTML completo, utilizable con teclado, clic central y navegación del navegador.
 
 | Página | Ruta |
 | --- | --- |
@@ -30,3 +30,5 @@ El arte de slots reutiliza sus SVG originales. La tarjeta de fútbol usa un pós
 ## Validación
 
 `tests/game-navigation.test.ts` cubre rutas, enlaces, prioridad del tema de tarjeta, claves de preferencia separadas, las tres entradas reales, assets y rechazo de datos incompatibles o ejecutables. La navegación en navegador debe comprobar carga de cada tarjeta, regreso, recarga, idiomas y ausencia de desbordamiento. El cambio no valida de nuevo el rendimiento en móviles físicos ni reemplaza las pruebas de recuperación del servidor.
+
+Orbital adds a fourth card and a third game engine at `/?game=orbital`; its manifest and original artwork remain independent of slots and football.
