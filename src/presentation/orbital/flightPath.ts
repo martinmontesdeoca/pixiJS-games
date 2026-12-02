@@ -5,6 +5,6 @@ export function orbitalTravel(progress: number): number {
 }
 export function flightX(travel: number): number { return 340 + travel * 535; }
 export function flightY(travel: number, height: number): number {
-  const bottom = height - 55, top = Math.max(65, height * .22);
+  const bottom = height - 78, top = Math.max(90, height * .22);
   return bottom - (bottom - top) * travel ** 1.65;
 }

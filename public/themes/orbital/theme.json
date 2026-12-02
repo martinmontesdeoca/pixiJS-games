@@ -1,10 +1,10 @@
 {
-  "version": 3,
+  "version": 5,
   "id": "orbital",
   "name": "Orbital",
   "title": "ORBITAL",
   "subtitle": "FIND YOUR RETURN POINT",
-  "background": "/themes/orbital/background.svg",
+  "background": "/themes/orbital/cinematic-nebula.webp",
   "colors": {
     "background": "#050e19",
     "panel": "#0d2131",
@@ -1106,25 +1106,25 @@
         }
       },
       "spin": {
-        "intervalMs": 140,
-        "minIntervalMs": 140,
+        "intervalMs": 180,
+        "minIntervalMs": 180,
         "steps": [
-          0.5,
-          0.7492,
           1,
-          0.7492
+          1.04,
+          1.02,
+          0.98
         ],
         "recipe": {
           "notes": [
             {
               "atMs": 0,
-              "durationMs": 85,
-              "ratio": 1,
-              "endRatio": 0.75,
-              "volume": 0.022,
-              "wave": "sawtooth",
-              "attackMs": 5,
-              "filterHz": 1250
+              "durationMs": 230,
+              "ratio": 0.5,
+              "endRatio": 0.55,
+              "volume": 0.025,
+              "wave": "sine",
+              "attackMs": 60,
+              "filterHz": 900
             }
           ]
         }
@@ -1165,11 +1165,11 @@
       }
     },
     "music": {
-      "volume": 0.62,
+      "volume": 0.82,
       "maxVoices": 8,
       "crossfadeMs": 650,
       "base": {
-        "bpm": 78,
+        "bpm": 76,
         "beats": 32,
         "events": [
           {
@@ -1178,121 +1178,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.5,
-                  "endRatio": 0.5,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.5946,
-                  "endRatio": 0.5946,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.75,
-                  "endRatio": 0.75,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 0,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 403.8461538461538,
+                  "durationMs": 1900,
                   "ratio": 0.25,
                   "endRatio": 0.25,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 0,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2,
-                  "endRatio": 2,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4,
-                  "endRatio": 4,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 1,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.095,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 1.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
+                  "atMs": 0,
+                  "durationMs": 1500,
+                  "ratio": 0.74915,
+                  "endRatio": 0.74915,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
+                },
+                {
+                  "atMs": 0,
+                  "durationMs": 650,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.055,
+                  "wave": "triangle",
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -1303,209 +1215,50 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 403.8461538461538,
+                  "durationMs": 650,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.055,
+                  "wave": "triangle",
+                  "attackMs": 35,
+                  "filterHz": 2100
+                }
+              ]
+            }
+          },
+          {
+            "beat": 4,
+            "recipe": {
+              "notes": [
+                {
+                  "atMs": 0,
+                  "durationMs": 1900,
                   "ratio": 0.25,
                   "endRatio": 0.25,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 2,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 3,
-                  "endRatio": 3,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 6,
-                  "endRatio": 6,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 3,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.095,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 3.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.9966,
-                  "endRatio": 2.9966,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 5.9932,
-                  "endRatio": 5.9932,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 4,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.3746,
-                  "endRatio": 0.3746,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.44547432,
-                  "endRatio": 0.44547432,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.74915,
+                  "endRatio": 0.74915,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.5619,
-                  "endRatio": 0.5619,
-                  "volume": 0.012,
+                  "durationMs": 650,
+                  "ratio": 1.49831,
+                  "endRatio": 1.49831,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 4,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.1873,
-                  "endRatio": 0.1873,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 4,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.24505272,
-                  "endRatio": 2.24505272,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.49010544,
-                  "endRatio": 4.49010544,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
-                  "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 5.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.78189728,
-                  "endRatio": 1.78189728,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.56379456,
-                  "endRatio": 3.56379456,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -1516,209 +1269,50 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.1873,
-                  "endRatio": 0.1873,
-                  "volume": 0.038,
+                  "durationMs": 650,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
           },
           {
-            "beat": 6,
+            "beat": 8,
             "recipe": {
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.66984912,
-                  "endRatio": 2.66984912,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 5.33969824,
-                  "endRatio": 5.33969824,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 7,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
+                  "durationMs": 1900,
+                  "ratio": 0.25,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.095,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 7.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.2476,
-                  "endRatio": 2.2476,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.4952,
-                  "endRatio": 4.4952,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 8,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.2973,
-                  "endRatio": 0.2973,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.35354916000000003,
-                  "endRatio": 0.35354916000000003,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.74915,
+                  "endRatio": 0.74915,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.44595,
-                  "endRatio": 0.44595,
-                  "volume": 0.012,
+                  "durationMs": 650,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 8,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.14865,
-                  "endRatio": 0.14865,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 8,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.7838,
-                  "endRatio": 1.7838,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.5676,
-                  "endRatio": 3.5676,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 9,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
-                  "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 9.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.4141966400000001,
-                  "endRatio": 1.4141966400000001,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 2.8283932800000002,
-                  "endRatio": 2.8283932800000002,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -1729,209 +1323,50 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.14865,
-                  "endRatio": 0.14865,
-                  "volume": 0.038,
+                  "durationMs": 650,
+                  "ratio": 1.25992,
+                  "endRatio": 1.25992,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
           },
           {
-            "beat": 10,
+            "beat": 12,
             "recipe": {
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.1892,
-                  "endRatio": 1.1892,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 11,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
+                  "durationMs": 1900,
+                  "ratio": 0.25,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.095,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 11.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.4141966400000001,
-                  "endRatio": 1.4141966400000001,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 2.8283932800000002,
-                  "endRatio": 2.8283932800000002,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 12,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.3337,
-                  "endRatio": 0.3337,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.39683604,
-                  "endRatio": 0.39683604,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.74915,
+                  "endRatio": 0.74915,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.50055,
-                  "endRatio": 0.50055,
-                  "volume": 0.012,
+                  "durationMs": 650,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 12,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.16685,
-                  "endRatio": 0.16685,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 12,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.58734416,
-                  "endRatio": 1.58734416,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.17468832,
-                  "endRatio": 3.17468832,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 13,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
-                  "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 13.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.0022,
-                  "endRatio": 2.0022,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.0044,
-                  "endRatio": 4.0044,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -1942,209 +1377,50 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.16685,
-                  "endRatio": 0.16685,
-                  "volume": 0.038,
+                  "durationMs": 650,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
           },
           {
-            "beat": 14,
+            "beat": 16,
             "recipe": {
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.99993084,
-                  "endRatio": 1.99993084,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.99986168,
-                  "endRatio": 3.99986168,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 15,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
+                  "durationMs": 1900,
+                  "ratio": 0.26487,
+                  "endRatio": 0.26487,
+                  "volume": 0.095,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 15.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.58734416,
-                  "endRatio": 1.58734416,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.17468832,
-                  "endRatio": 3.17468832,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 16,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.5,
-                  "endRatio": 0.5,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.5946,
-                  "endRatio": 0.5946,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.79371,
+                  "endRatio": 0.79371,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.75,
-                  "endRatio": 0.75,
-                  "volume": 0.012,
+                  "durationMs": 650,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 16,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.25,
-                  "endRatio": 0.25,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 16,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 17,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
-                  "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 17.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 3.5636,
-                  "endRatio": 3.5636,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 7.1272,
-                  "endRatio": 7.1272,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -2155,209 +1431,50 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.25,
-                  "endRatio": 0.25,
-                  "volume": 0.038,
+                  "durationMs": 650,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
           },
           {
-            "beat": 18,
+            "beat": 20,
             "recipe": {
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 3,
-                  "endRatio": 3,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 6,
-                  "endRatio": 6,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 19,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
+                  "durationMs": 1900,
+                  "ratio": 0.26487,
+                  "endRatio": 0.26487,
+                  "volume": 0.095,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 19.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 20,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.3746,
-                  "endRatio": 0.3746,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.44547432,
-                  "endRatio": 0.44547432,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.79371,
+                  "endRatio": 0.79371,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.5619,
-                  "endRatio": 0.5619,
-                  "volume": 0.012,
+                  "durationMs": 650,
+                  "ratio": 1.49831,
+                  "endRatio": 1.49831,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 20,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.1873,
-                  "endRatio": 0.1873,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 20,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.78189728,
-                  "endRatio": 1.78189728,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.56379456,
-                  "endRatio": 3.56379456,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 21,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
-                  "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 21.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.4984,
-                  "endRatio": 1.4984,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 2.9968,
-                  "endRatio": 2.9968,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -2368,209 +1485,50 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.1873,
-                  "endRatio": 0.1873,
-                  "volume": 0.038,
+                  "durationMs": 650,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
           },
           {
-            "beat": 22,
+            "beat": 24,
             "recipe": {
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.78189728,
-                  "endRatio": 1.78189728,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.56379456,
-                  "endRatio": 3.56379456,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 23,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
+                  "durationMs": 1900,
+                  "ratio": 0.23597,
+                  "endRatio": 0.23597,
+                  "volume": 0.095,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 23.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.2476,
-                  "endRatio": 2.2476,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.4952,
-                  "endRatio": 4.4952,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 24,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.2973,
-                  "endRatio": 0.2973,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.35354916000000003,
-                  "endRatio": 0.35354916000000003,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.70711,
+                  "endRatio": 0.70711,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.44595,
-                  "endRatio": 0.44595,
-                  "volume": 0.012,
+                  "durationMs": 650,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 24,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.14865,
-                  "endRatio": 0.14865,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 24,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.7838,
-                  "endRatio": 1.7838,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.5676,
-                  "endRatio": 3.5676,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 25,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
-                  "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 25.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.7817783600000001,
-                  "endRatio": 1.7817783600000001,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.5635567200000002,
-                  "endRatio": 3.5635567200000002,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -2581,209 +1539,50 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.14865,
-                  "endRatio": 0.14865,
-                  "volume": 0.038,
+                  "durationMs": 650,
+                  "ratio": 1.25992,
+                  "endRatio": 1.25992,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
           },
           {
-            "beat": 26,
+            "beat": 28,
             "recipe": {
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.4141966400000001,
-                  "endRatio": 1.4141966400000001,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 2.8283932800000002,
-                  "endRatio": 2.8283932800000002,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 27,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
+                  "durationMs": 1900,
+                  "ratio": 0.23597,
+                  "endRatio": 0.23597,
+                  "volume": 0.095,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 27.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.11891656,
-                  "endRatio": 2.11891656,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.23783312,
-                  "endRatio": 4.23783312,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 28,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.3337,
-                  "endRatio": 0.3337,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.39683604,
-                  "endRatio": 0.39683604,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.70711,
+                  "endRatio": 0.70711,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1730.7692307692307,
-                  "ratio": 0.50055,
-                  "endRatio": 0.50055,
-                  "volume": 0.012,
+                  "durationMs": 650,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 28,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.16685,
-                  "endRatio": 0.16685,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 28,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.37834664,
-                  "endRatio": 2.37834664,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.75669328,
-                  "endRatio": 4.75669328,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 29,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
-                  "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 29.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 2.0022,
-                  "endRatio": 2.0022,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 4.0044,
-                  "endRatio": 4.0044,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -2794,84 +1593,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 403.8461538461538,
-                  "ratio": 0.16685,
-                  "endRatio": 0.16685,
-                  "volume": 0.038,
+                  "durationMs": 650,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.055,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 30,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.58734416,
-                  "endRatio": 1.58734416,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 3.17468832,
-                  "endRatio": 3.17468832,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 31,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 65,
-                  "ratio": 0.5,
-                  "endRatio": 0.25,
-                  "volume": 0.009,
-                  "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 31.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 300,
-                  "ratio": 1.3348,
-                  "endRatio": 1.3348,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 210,
-                  "ratio": 2.6696,
-                  "endRatio": 2.6696,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -2879,7 +1607,7 @@
         ]
       },
       "bonus": {
-        "bpm": 96,
+        "bpm": 104,
         "beats": 32,
         "events": [
           {
@@ -2888,104 +1616,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.5,
-                  "endRatio": 0.5,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.5946,
-                  "endRatio": 0.5946,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.75,
-                  "endRatio": 0.75,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 0,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 318.1818181818182,
+                  "durationMs": 1900,
                   "ratio": 0.25,
                   "endRatio": 0.25,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 0,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2,
-                  "endRatio": 2,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "volume": 0.095,
+                  "wave": "sine",
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4,
-                  "endRatio": 4,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 0.5,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 3,
-                  "endRatio": 3,
-                  "volume": 0.0195,
+                  "durationMs": 1500,
+                  "ratio": 0.74915,
+                  "endRatio": 0.74915,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 6,
-                  "endRatio": 6,
-                  "volume": 0.014249999999999999,
+                  "atMs": 0,
+                  "durationMs": 420,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -2996,67 +1653,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 4,
-                  "endRatio": 4,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 8,
-                  "endRatio": 8,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 1,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 1.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 3.5636,
-                  "endRatio": 3.5636,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 7.1272,
-                  "endRatio": 7.1272,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -3067,67 +1680,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.25,
-                  "endRatio": 0.25,
-                  "volume": 0.038,
+                  "durationMs": 420,
+                  "ratio": 1.49831,
+                  "endRatio": 1.49831,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 2,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 3,
-                  "endRatio": 3,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 6,
-                  "endRatio": 6,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 2.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -3138,67 +1697,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 3,
-                  "endRatio": 3,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 6,
-                  "endRatio": 6,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 3,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 3.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 4,
-                  "endRatio": 4,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 8,
-                  "endRatio": 8,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -3209,104 +1724,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.3337,
-                  "endRatio": 0.3337,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "durationMs": 1900,
+                  "ratio": 0.25,
+                  "endRatio": 0.25,
+                  "volume": 0.095,
+                  "wave": "sine",
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.39683604,
-                  "endRatio": 0.39683604,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.74915,
+                  "endRatio": 0.74915,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.50055,
-                  "endRatio": 0.50055,
-                  "volume": 0.012,
+                  "durationMs": 420,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 4,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.16685,
-                  "endRatio": 0.16685,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 4,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.37834664,
-                  "endRatio": 2.37834664,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.75669328,
-                  "endRatio": 4.75669328,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 4.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.0022,
-                  "endRatio": 2.0022,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.0044,
-                  "endRatio": 4.0044,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -3317,67 +1761,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.58734416,
-                  "endRatio": 1.58734416,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.25992,
+                  "endRatio": 1.25992,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.17468832,
-                  "endRatio": 3.17468832,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 5,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 5.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.0022,
-                  "endRatio": 2.0022,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.0044,
-                  "endRatio": 4.0044,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -3388,67 +1788,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.16685,
-                  "endRatio": 0.16685,
-                  "volume": 0.038,
+                  "durationMs": 420,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 6,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.6696,
-                  "endRatio": 2.6696,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.3392,
-                  "endRatio": 5.3392,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 6.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.3348,
-                  "endRatio": 1.3348,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 2.6696,
-                  "endRatio": 2.6696,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -3459,67 +1805,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.0022,
-                  "endRatio": 2.0022,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.0044,
-                  "endRatio": 4.0044,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 7,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 7.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.6696,
-                  "endRatio": 2.6696,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.3392,
-                  "endRatio": 5.3392,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -3530,104 +1832,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.3746,
-                  "endRatio": 0.3746,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "durationMs": 1900,
+                  "ratio": 0.25,
+                  "endRatio": 0.25,
+                  "volume": 0.095,
+                  "wave": "sine",
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.44547432,
-                  "endRatio": 0.44547432,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.74915,
+                  "endRatio": 0.74915,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.5619,
-                  "endRatio": 0.5619,
-                  "volume": 0.012,
+                  "durationMs": 420,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 8,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.1873,
-                  "endRatio": 0.1873,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 8,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.2476,
-                  "endRatio": 2.2476,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.4952,
-                  "endRatio": 4.4952,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 8.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.9968,
-                  "endRatio": 2.9968,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.9936,
-                  "endRatio": 5.9936,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -3638,67 +1869,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.4984,
-                  "endRatio": 1.4984,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 2.9968,
-                  "endRatio": 2.9968,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 9,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 9.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.2476,
-                  "endRatio": 2.2476,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.4952,
-                  "endRatio": 4.4952,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -3709,67 +1896,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.1873,
-                  "endRatio": 0.1873,
-                  "volume": 0.038,
+                  "durationMs": 420,
+                  "ratio": 1.49831,
+                  "endRatio": 1.49831,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 10,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.9968,
-                  "endRatio": 2.9968,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.9936,
-                  "endRatio": 5.9936,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 10.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.66984912,
-                  "endRatio": 2.66984912,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.33969824,
-                  "endRatio": 5.33969824,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -3780,67 +1913,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.2476,
-                  "endRatio": 2.2476,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.4952,
-                  "endRatio": 4.4952,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 11,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 11.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.78189728,
-                  "endRatio": 1.78189728,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.56379456,
-                  "endRatio": 3.56379456,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -3851,104 +1940,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.2973,
-                  "endRatio": 0.2973,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "durationMs": 1900,
+                  "ratio": 0.25,
+                  "endRatio": 0.25,
+                  "volume": 0.095,
+                  "wave": "sine",
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.35354916000000003,
-                  "endRatio": 0.35354916000000003,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.74915,
+                  "endRatio": 0.74915,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.44595,
-                  "endRatio": 0.44595,
-                  "volume": 0.012,
+                  "durationMs": 420,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 12,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.14865,
-                  "endRatio": 0.14865,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 12,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.7838,
-                  "endRatio": 1.7838,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.5676,
-                  "endRatio": 3.5676,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 12.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -3959,67 +1977,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.11891656,
-                  "endRatio": 2.11891656,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.25992,
+                  "endRatio": 1.25992,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.23783312,
-                  "endRatio": 4.23783312,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 13,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 13.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.7838,
-                  "endRatio": 1.7838,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.5676,
-                  "endRatio": 3.5676,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -4030,67 +2004,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.14865,
-                  "endRatio": 0.14865,
-                  "volume": 0.038,
+                  "durationMs": 420,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 14,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.4141966400000001,
-                  "endRatio": 1.4141966400000001,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 2.8283932800000002,
-                  "endRatio": 2.8283932800000002,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 14.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.7838,
-                  "endRatio": 1.7838,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.5676,
-                  "endRatio": 3.5676,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -4101,67 +2021,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 15,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 15.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.1892,
-                  "endRatio": 1.1892,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -4172,104 +2048,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.5,
-                  "endRatio": 0.5,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "durationMs": 1900,
+                  "ratio": 0.26487,
+                  "endRatio": 0.26487,
+                  "volume": 0.095,
+                  "wave": "sine",
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.5946,
-                  "endRatio": 0.5946,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.79371,
+                  "endRatio": 0.79371,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.75,
-                  "endRatio": 0.75,
-                  "volume": 0.012,
+                  "durationMs": 420,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 16,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.25,
-                  "endRatio": 0.25,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 16,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 3,
-                  "endRatio": 3,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 6,
-                  "endRatio": 6,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 16.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -4280,67 +2085,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 3,
-                  "endRatio": 3,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 6,
-                  "endRatio": 6,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 17,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 17.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 4,
-                  "endRatio": 4,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 8,
-                  "endRatio": 8,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -4351,67 +2112,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.25,
-                  "endRatio": 0.25,
-                  "volume": 0.038,
+                  "durationMs": 420,
+                  "ratio": 1.49831,
+                  "endRatio": 1.49831,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 18,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2,
-                  "endRatio": 2,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4,
-                  "endRatio": 4,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 18.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 3,
-                  "endRatio": 3,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 6,
-                  "endRatio": 6,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -4422,67 +2129,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 4,
-                  "endRatio": 4,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 8,
-                  "endRatio": 8,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 19,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 19.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 3.5636,
-                  "endRatio": 3.5636,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 7.1272,
-                  "endRatio": 7.1272,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -4493,104 +2156,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.3337,
-                  "endRatio": 0.3337,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "durationMs": 1900,
+                  "ratio": 0.26487,
+                  "endRatio": 0.26487,
+                  "volume": 0.095,
+                  "wave": "sine",
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.39683604,
-                  "endRatio": 0.39683604,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.79371,
+                  "endRatio": 0.79371,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.50055,
-                  "endRatio": 0.50055,
-                  "volume": 0.012,
+                  "durationMs": 420,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 20,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.16685,
-                  "endRatio": 0.16685,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 20,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.6696,
-                  "endRatio": 2.6696,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.3392,
-                  "endRatio": 5.3392,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 20.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.3348,
-                  "endRatio": 1.3348,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 2.6696,
-                  "endRatio": 2.6696,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -4601,67 +2193,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.0022,
-                  "endRatio": 2.0022,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.25992,
+                  "endRatio": 1.25992,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.0044,
-                  "endRatio": 4.0044,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 21,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 21.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.6696,
-                  "endRatio": 2.6696,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.3392,
-                  "endRatio": 5.3392,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -4672,67 +2220,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.16685,
-                  "endRatio": 0.16685,
-                  "volume": 0.038,
+                  "durationMs": 420,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 22,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.37834664,
-                  "endRatio": 2.37834664,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.75669328,
-                  "endRatio": 4.75669328,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 22.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.0022,
-                  "endRatio": 2.0022,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.0044,
-                  "endRatio": 4.0044,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -4743,67 +2237,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.58734416,
-                  "endRatio": 1.58734416,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.17468832,
-                  "endRatio": 3.17468832,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 23,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 23.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.0022,
-                  "endRatio": 2.0022,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.0044,
-                  "endRatio": 4.0044,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -4814,104 +2264,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.3746,
-                  "endRatio": 0.3746,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "durationMs": 1900,
+                  "ratio": 0.23597,
+                  "endRatio": 0.23597,
+                  "volume": 0.095,
+                  "wave": "sine",
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.44547432,
-                  "endRatio": 0.44547432,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.70711,
+                  "endRatio": 0.70711,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.5619,
-                  "endRatio": 0.5619,
-                  "volume": 0.012,
+                  "durationMs": 420,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 24,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.1873,
-                  "endRatio": 0.1873,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 24,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.9968,
-                  "endRatio": 2.9968,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.9936,
-                  "endRatio": 5.9936,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 24.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.66984912,
-                  "endRatio": 2.66984912,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.33969824,
-                  "endRatio": 5.33969824,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -4922,67 +2301,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.2476,
-                  "endRatio": 2.2476,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.4952,
-                  "endRatio": 4.4952,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 25,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 25.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.78189728,
-                  "endRatio": 1.78189728,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.56379456,
-                  "endRatio": 3.56379456,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -4993,67 +2328,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.1873,
-                  "endRatio": 0.1873,
-                  "volume": 0.038,
+                  "durationMs": 420,
+                  "ratio": 1.49831,
+                  "endRatio": 1.49831,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 26,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.2476,
-                  "endRatio": 2.2476,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.4952,
-                  "endRatio": 4.4952,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 26.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.9968,
-                  "endRatio": 2.9968,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 5.9936,
-                  "endRatio": 5.9936,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -5064,67 +2345,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.4984,
-                  "endRatio": 1.4984,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 2.9968,
-                  "endRatio": 2.9968,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 27,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 27.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.2476,
-                  "endRatio": 2.2476,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.4952,
-                  "endRatio": 4.4952,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -5135,104 +2372,33 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.2973,
-                  "endRatio": 0.2973,
-                  "volume": 0.012,
-                  "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "durationMs": 1900,
+                  "ratio": 0.23597,
+                  "endRatio": 0.23597,
+                  "volume": 0.095,
+                  "wave": "sine",
+                  "attackMs": 180,
+                  "filterHz": 600
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.35354916000000003,
-                  "endRatio": 0.35354916000000003,
-                  "volume": 0.012,
+                  "durationMs": 1500,
+                  "ratio": 0.70711,
+                  "endRatio": 0.70711,
+                  "volume": 0.04,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
+                  "attackMs": 220,
+                  "filterHz": 1100
                 },
                 {
                   "atMs": 0,
-                  "durationMs": 1363.6363636363637,
-                  "ratio": 0.44595,
-                  "endRatio": 0.44595,
-                  "volume": 0.012,
+                  "durationMs": 420,
+                  "ratio": 1.05946,
+                  "endRatio": 1.05946,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 100,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 28,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.14865,
-                  "endRatio": 0.14865,
-                  "volume": 0.038,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 28,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.4141966400000001,
-                  "endRatio": 1.4141966400000001,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 2.8283932800000002,
-                  "endRatio": 2.8283932800000002,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 28.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.7838,
-                  "endRatio": 1.7838,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.5676,
-                  "endRatio": 3.5676,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -5243,67 +2409,23 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.25992,
+                  "endRatio": 1.25992,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 29,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 29.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.1892,
-                  "endRatio": 1.1892,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
@@ -5314,67 +2436,13 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 318.1818181818182,
-                  "ratio": 0.14865,
-                  "endRatio": 0.14865,
-                  "volume": 0.038,
+                  "durationMs": 420,
+                  "ratio": 1,
+                  "endRatio": 1,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 30,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.7838,
-                  "endRatio": 1.7838,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.5676,
-                  "endRatio": 3.5676,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 30.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.3784,
-                  "endRatio": 2.3784,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.7568,
-                  "endRatio": 4.7568,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 }
               ]
             }
@@ -5385,95 +2453,233 @@
               "notes": [
                 {
                   "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 2.11891656,
-                  "endRatio": 2.11891656,
-                  "volume": 0.0195,
+                  "durationMs": 420,
+                  "ratio": 1.41421,
+                  "endRatio": 1.41421,
+                  "volume": 0.065,
                   "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 35,
+                  "filterHz": 2100
                 },
                 {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 4.23783312,
-                  "endRatio": 4.23783312,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 31,
-            "recipe": {
-              "notes": [
-                {
                   "atMs": 0,
-                  "durationMs": 65,
+                  "durationMs": 140,
                   "ratio": 0.5,
                   "endRatio": 0.25,
-                  "volume": 0.009,
+                  "volume": 0.065,
                   "wave": "sine",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                }
-              ]
-            }
-          },
-          {
-            "beat": 31.5,
-            "recipe": {
-              "notes": [
-                {
-                  "atMs": 0,
-                  "durationMs": 180,
-                  "ratio": 1.7838,
-                  "endRatio": 1.7838,
-                  "volume": 0.0195,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
-                },
-                {
-                  "atMs": 18,
-                  "durationMs": 125.99999999999999,
-                  "ratio": 3.5676,
-                  "endRatio": 3.5676,
-                  "volume": 0.014249999999999999,
-                  "wave": "triangle",
-                  "attackMs": 5,
-                  "filterHz": 1800
+                  "attackMs": 6,
+                  "filterHz": 500
                 }
               ]
             }
           }
         ]
       }
+    },
+    "orbital": {
+      "select": {
+        "notes": [
+          {
+            "atMs": 0,
+            "durationMs": 90,
+            "ratio": 2,
+            "endRatio": 2,
+            "volume": 0.055,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          },
+          {
+            "atMs": 55,
+            "durationMs": 90,
+            "ratio": 3,
+            "endRatio": 3,
+            "volume": 0.055,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          }
+        ]
+      },
+      "countdown": {
+        "notes": [
+          {
+            "atMs": 0,
+            "durationMs": 130,
+            "ratio": 2.5,
+            "endRatio": 2.5,
+            "volume": 0.075,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          }
+        ]
+      },
+      "launch": {
+        "notes": [
+          {
+            "atMs": 0,
+            "durationMs": 650,
+            "ratio": 0.35,
+            "endRatio": 2.2,
+            "volume": 0.09,
+            "wave": "sawtooth",
+            "attackMs": 35,
+            "filterHz": 2200
+          },
+          {
+            "atMs": 50,
+            "durationMs": 600,
+            "ratio": 1,
+            "endRatio": 4,
+            "volume": 0.055,
+            "wave": "triangle",
+            "attackMs": 40,
+            "filterHz": 3600
+          }
+        ]
+      },
+      "milestone": {
+        "notes": [
+          {
+            "atMs": 0,
+            "durationMs": 100,
+            "ratio": 2,
+            "endRatio": 2,
+            "volume": 0.04,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          },
+          {
+            "atMs": 55,
+            "durationMs": 100,
+            "ratio": 3,
+            "endRatio": 3,
+            "volume": 0.04,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          },
+          {
+            "atMs": 110,
+            "durationMs": 100,
+            "ratio": 4,
+            "endRatio": 4,
+            "volume": 0.04,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          }
+        ]
+      },
+      "cashout": {
+        "notes": [
+          {
+            "atMs": 0,
+            "durationMs": 220,
+            "ratio": 2,
+            "endRatio": 2,
+            "volume": 0.075,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          },
+          {
+            "atMs": 55,
+            "durationMs": 220,
+            "ratio": 2.5,
+            "endRatio": 2.5,
+            "volume": 0.075,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          },
+          {
+            "atMs": 110,
+            "durationMs": 220,
+            "ratio": 3,
+            "endRatio": 3,
+            "volume": 0.075,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          },
+          {
+            "atMs": 165,
+            "durationMs": 220,
+            "ratio": 4,
+            "endRatio": 4,
+            "volume": 0.075,
+            "wave": "triangle",
+            "attackMs": 8,
+            "filterHz": 3600
+          }
+        ]
+      },
+      "crash": {
+        "notes": [
+          {
+            "atMs": 0,
+            "durationMs": 700,
+            "ratio": 2.8,
+            "endRatio": 0.125,
+            "volume": 0.105,
+            "wave": "sawtooth",
+            "attackMs": 4,
+            "filterHz": 1800
+          },
+          {
+            "atMs": 20,
+            "durationMs": 500,
+            "ratio": 0.55,
+            "endRatio": 0.125,
+            "volume": 0.08,
+            "wave": "triangle",
+            "attackMs": 4,
+            "filterHz": 1000
+          }
+        ]
+      }
+    },
+    "flightEngine": {
+      "lowHz": 55,
+      "highHz": 155,
+      "volume": 0.32,
+      "filterHz": 1550
     }
   },
   "assets": {
-    "ship": "/themes/orbital/ship.svg",
-    "planet": "/themes/orbital/planet.svg",
-    "flame": "/themes/orbital/flame.svg"
+    "ship": "/themes/orbital/cinematic-pioneer.webp",
+    "planet": "/themes/orbital/cinematic-planet.webp",
+    "flame": "/themes/orbital/flame.svg",
+    "space": "/themes/orbital/cinematic-nebula.webp"
   },
   "ships": [
     {
       "id": "pioneer",
       "name": "Pioneer",
-      "src": "/themes/orbital/ship.svg"
+      "src": "/themes/orbital/cinematic-pioneer.webp"
     },
     {
       "id": "vector",
       "name": "Vector",
-      "src": "/themes/orbital/vector.svg"
+      "src": "/themes/orbital/cinematic-vector.webp"
     },
     {
       "id": "eclipse",
       "name": "Eclipse",
-      "src": "/themes/orbital/eclipse.svg"
+      "src": "/themes/orbital/cinematic-eclipse.webp"
     }
-  ]
+  ],
+  "visuals": {
+    "shipWidth": 180,
+    "shipHeight": 101.25,
+    "engineX": -68,
+    "engineSpacing": 10,
+    "planetDiameter": 740,
+    "starCount": 72,
+    "speedLineCount": 18
+  }
 }

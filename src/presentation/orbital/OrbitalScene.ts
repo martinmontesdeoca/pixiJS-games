@@ -1,10 +1,12 @@
 import { Application } from 'pixi.js';
 import type { OrbitalSnapshot } from '../../../shared/orbital';
+import type { OrbitalRound } from '../../../shared/orbital';
 import { orbitalMultiplier } from '../../../shared/orbital';
 import { Particles } from '../pixi/Particles';
 import type { OrbitalTheme } from '../../themes/OrbitalThemeLoader';
 import { OrbitalVisual } from './OrbitalVisual';
 import { fitOrbitalViewport } from './orbitalViewport';
+import { OrbitalRoundPresentation } from './OrbitalRoundPresentation';
 
 interface OrbitalFrame { multiplierHundredths: number; countdownSeconds: number; elapsedSeconds: number }
 /** One ticker owns visual time and sound updates. Snapshot time is aligned at receipt. */
@@ -13,13 +15,15 @@ export class OrbitalScene {
   private readonly visual: OrbitalVisual;
   private readonly motion = matchMedia('(prefers-reduced-motion: reduce)');
   private snapshot: OrbitalSnapshot | undefined;
+  private shownRound: OrbitalRound | null = null;
   private receivedAtMs = 0;
   private resize: ResizeObserver | undefined;
   private readonly particles = new Particles(48);
   private lastStatus = '';
   private lastRound = '';
   private readonly visibility = (): void => { if (document.hidden) this.app.stop(); else this.app.start(); };
-  constructor(private readonly theme: OrbitalTheme, private readonly frame: (frame: OrbitalFrame, deltaMs: number) => void) { this.visual = new OrbitalVisual(theme); }
+  constructor(private readonly theme: OrbitalTheme, private readonly frame: (frame: OrbitalFrame, deltaMs: number) => void,
+    private readonly presentation = new OrbitalRoundPresentation()) { this.visual = new OrbitalVisual(theme); }
   async initialize(host: HTMLElement): Promise<void> {
     await this.app.init({ width: 1000, height: 550, backgroundAlpha: 0, preference: 'webgl', antialias: false,
       resolution: Math.min(devicePixelRatio || 1, 1.5), autoDensity: true });
@@ -41,6 +45,7 @@ export class OrbitalScene {
   }
   restore(snapshot: OrbitalSnapshot): void {
     const round = snapshot.round;
+    this.shownRound = this.presentation.present(round);
     if (round && round.status !== 'flying' && this.lastRound === round.id && this.lastStatus === 'flying' && !this.motion.matches)
       this.particles.burst(this.visual.ship.x, this.visual.ship.y, 36, round.status === 'cashed' ? [this.theme.colors.accent, this.theme.colors.text] : [this.theme.colors.gold, this.theme.colors.secondary]);
     if (round?.id !== this.lastRound) this.particles.clear();
@@ -50,7 +55,7 @@ export class OrbitalScene {
   destroy(): void { this.resize?.disconnect(); document.removeEventListener('visibilitychange', this.visibility); this.app.destroy(true, { children: true }); }
   private readonly tick = (): void => {
     const deltaMs = Math.min(50, Math.max(0, this.app.ticker.deltaMS));
-    const round = this.snapshot?.round;
+    const round = this.shownRound;
     const now = (this.snapshot?.serverNowMs ?? 0) + performance.now() - this.receivedAtMs;
     const flying = round?.status === 'flying';
     const elapsedMs = round ? now - round.startsAtMs : 0;

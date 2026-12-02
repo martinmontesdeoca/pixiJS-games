@@ -7,7 +7,9 @@ import type { OrbitalShip } from '../../themes/OrbitalThemeLoader';
 import { OrbitalHangar } from './OrbitalHangar';
 import type { VolumeChannel } from '../../themes/soundSchema';
 import { AudioControls } from '../ui/AudioControls';
+import { CreditBalance } from '../ui/CreditBalance';
 import { element, textNode } from '../ui/dom';
+import { OrbitalRoundPresentation } from './OrbitalRoundPresentation';
 
 interface Actions {
   launch(betMinor: number, auto: number | null): void; cashout(): void; recover(): void;
@@ -30,10 +32,13 @@ export class OrbitalUi {
   private countdown = 0;
   private lastDisplay = '';
   private lastSecond = -1;
+  private readonly credits = new CreditBalance();
+  private readonly motion = matchMedia('(prefers-reduced-motion: reduce)');
   private readonly milestones = [100, 150, 200, 300, 500, 1000, 2000]
     .map((value) => ({ value, node: document.createElement('span') }));
-  constructor(private readonly i18n: Localizer, actions: Actions, ships: readonly OrbitalShip[], selectedShip: string) {
-    this.audio = new AudioControls(actions.volume, i18n, actions.language);
+  constructor(private readonly i18n: Localizer, actions: Actions, ships: readonly OrbitalShip[], selectedShip: string,
+    private readonly presentation = new OrbitalRoundPresentation()) {
+    this.audio = new AudioControls(actions.volume, i18n, actions.language, 'orbital-history');
     this.hangar = new OrbitalHangar(ships, selectedShip, i18n, actions.ship);
     this.bet.replaceChildren(...BETS.map((amount) => { const option = textNode('option', i18n.credits(amount)); option.value = String(amount); return option; }));
     this.bet.value = '200';
@@ -56,11 +61,17 @@ export class OrbitalUi {
     this.refreshLocale(); this.render(this.state);
   }
   render(state: OrbitalState): void {
+    const previous = 'snapshot' in this.state ? this.state.snapshot : undefined;
     this.state = state;
     const snapshot = 'snapshot' in state ? state.snapshot : undefined;
-    const round = snapshot?.round;
+    const round = this.presentation.present(snapshot?.round ?? null);
+    if (snapshot) {
+      if (round?.status === 'cashed' && round.payoutMinor > 0 && previous?.round?.id === round.id && previous.round.status !== 'cashed')
+        this.credits.animate(`orbital:${round.id}`, snapshot.balanceMinor);
+      else this.credits.reconcile(snapshot.balanceMinor);
+    }
     if (round?.status === 'flying') { this.bet.value = String(round.betMinor); this.auto.value = round.autoCashoutHundredths === null ? 'off' : String(round.autoCashoutHundredths); }
-    const ready = state.phase === 'ready' && !this.busy;
+    const ready = state.phase === 'ready' && !this.busy && !this.credits.pending;
     const inspecting = (state.phase === 'ready' || state.phase === 'error') && !this.busy;
     this.hangar.setLocked(!ready);
     this.bet.disabled = !ready; this.auto.disabled = !ready;
@@ -74,7 +85,7 @@ export class OrbitalUi {
     const error = element('orbital-error', HTMLElement);
     error.hidden = state.phase !== 'error'; error.textContent = state.phase === 'error' ? this.i18n.error(state.code) : '';
     element('orbital-bonus-link', HTMLElement).hidden = !snapshot?.slotBonusPending;
-    if (snapshot) element('orbital-balance', HTMLElement).textContent = this.i18n.credits(snapshot.balanceMinor);
+    if (snapshot) element('orbital-balance', HTMLElement).textContent = this.i18n.credits(this.credits.value);
     element('orbital-status', HTMLElement).textContent = this.i18n.t(`orbital.${state.phase}`);
     const result = element('orbital-result', HTMLElement);
     result.hidden = !round || round.status === 'flying';
@@ -82,7 +93,13 @@ export class OrbitalUi {
     element('orbital-stage', HTMLElement).dataset['outcome'] = round?.status ?? 'idle';
     if (!inspecting && this.dialog.open) this.dialog.close();
   }
-  frame(multiplierHundredths: number, countdownSeconds: number, elapsedSeconds: number): void {
+  frame(multiplierHundredths: number, countdownSeconds: number, elapsedSeconds: number, deltaMs: number): void {
+    const counting = this.credits.counting;
+    this.credits.update(deltaMs, this.motion.matches);
+    if (counting) {
+      element('orbital-balance', HTMLElement).textContent = this.i18n.credits(this.credits.value);
+      if (!this.credits.pending) this.render(this.state);
+    }
     this.countdown = countdownSeconds;
     const label = countdownSeconds > 0 ? String(countdownSeconds) : `${this.i18n.credits(multiplierHundredths)}×`;
     if (label !== this.lastDisplay) { this.multiplier.textContent = label; this.lastDisplay = label; }
@@ -138,7 +155,9 @@ export class OrbitalUi {
       table.append(header);
       for (const round of snapshot.history) {
         const row = document.createElement('tr');
-        for (const text of [this.i18n.credits(round.betMinor), this.i18n.credits(round.payoutMinor), `${this.i18n.t(round.status === 'cashed' ? 'orbital.cashed' : 'orbital.crashed')} · ${this.i18n.credits(round.multiplierHundredths)}×`]) row.append(textNode('td', text));
+        const status = this.i18n.t(round.status === 'cashed' ? 'orbital.cashed' : 'orbital.crashed');
+        const separator = round.status === 'cashed' ? ' - ' : ' · ';
+        for (const text of [this.i18n.credits(round.betMinor), this.i18n.credits(round.payoutMinor), `${status}${separator}${this.i18n.credits(round.multiplierHundredths)}×`]) row.append(textNode('td', text));
         table.append(row);
       }
       content.append(table);

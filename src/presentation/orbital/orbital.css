@@ -15,8 +15,8 @@ body[data-view="orbital"] .ambient-art { opacity: .24; }
 .orbital-ship-card[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 25px #8affd918; }
 .orbital-stage { position: relative; overflow: hidden; border: 1px solid var(--orbital-line); border-radius: 22px 22px 4px 4px; background: radial-gradient(ellipse at 72% 4%,#26465e66,transparent 65%),#07121d; }
 .orbital-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 80px #02081366; }
-.orbital-canvas { height: clamp(240px,calc(100dvh - 455px),440px); width: 100%; }
-.orbital-instruments { position: absolute; top: 12%; left: 8%; pointer-events: none; }
+.orbital-canvas { height: clamp(320px,calc(100dvh - 390px),520px); width: 100%; }
+.orbital-instruments { position: absolute; top: 12%; left: 6%; pointer-events: none; padding-left:18px; border-left:1px solid #a5f4e34d; text-shadow:0 2px 16px #000; }
 .orbital-telemetry { font-size: 9px; letter-spacing: .22em; color: #8cabb6; }
 .orbital-elapsed { font-size: 10px; letter-spacing: .13em; color: #a3ced1; font-variant-numeric: tabular-nums; }
 .orbital-milestones { position: absolute; top: 14px; right: 5%; display: flex; gap: 5px; pointer-events: none; }
@@ -40,7 +40,7 @@ body[data-view="orbital"] .ambient-art { opacity: .24; }
  .orbital-heading { align-items: center; }.orbital-hangar-button { max-width: 140px; padding: 9px 11px; font-size: 9px; }
  .orbital-ship-grid { gap: 6px; }.orbital-ship-card { font-size: 12px; padding: 15px 4px; }
  .orbital-milestones { top: 10px; gap: 3px; }.orbital-milestones span { font-size: 8px; padding: 3px 5px; }
- .orbital-canvas { height: auto; aspect-ratio: 1000/550; }
+ .orbital-canvas { height: auto; aspect-ratio: 1000/650; }
  .orbital-heading { margin: 14px 0; }.orbital-sector { display: none; }
  .orbital-console { grid-template-columns: 1fr 1fr; padding: 19px 16px; gap: 18px 14px; }
  .orbital-wallet { grid-column: 1/-1; display: flex; align-items: baseline; justify-content: space-between; }

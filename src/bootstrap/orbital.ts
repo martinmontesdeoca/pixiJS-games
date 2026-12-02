@@ -12,6 +12,8 @@ import { element } from '../presentation/ui/dom';
 import type { StartupObserver } from '../application/StartupObserver';
 import { orbitalDuration } from '../../shared/orbital';
 import { ThemePreference } from '../infrastructure/ThemePreference';
+import { OrbitalAudio } from '../presentation/orbital/OrbitalAudio';
+import { OrbitalRoundPresentation } from '../presentation/orbital/OrbitalRoundPresentation';
 
 export async function bootstrapOrbital(shell: GameShell<OrbitalTheme>, startup?: StartupObserver): Promise<() => void> {
   const transport = new HttpOrbitalClient();
@@ -23,19 +25,20 @@ export async function bootstrapOrbital(shell: GameShell<OrbitalTheme>, startup?:
   const intents = new OrbitalIntentStore({ getItem: (key) => sessionStorage.getItem(key),
     setItem: (key, value) => sessionStorage.setItem(key, value), removeItem: (key) => sessionStorage.removeItem(key) });
   let disposed = false, phase = 'loading', timer: ReturnType<typeof setTimeout> | undefined;
-  let lastRound = '', lastStatus = '';
+  const audio = new OrbitalAudio(shell.sound);
+  const presentation = new OrbitalRoundPresentation();
   let connection: ConnectionState = 'connecting';
   const paintConnection = (): void => { element('connection-status', HTMLElement).textContent = shell.i18n.t(`connection.${connection}`); };
-  const scene = new OrbitalScene(shell.theme, (frame, deltaMs) => { ui.frame(frame.multiplierHundredths, frame.countdownSeconds, frame.elapsedSeconds); shell.sound.update(deltaMs); });
+  const scene = new OrbitalScene(shell.theme, (frame, deltaMs) => {
+    ui.frame(frame.multiplierHundredths, frame.countdownSeconds, frame.elapsedSeconds, deltaMs);
+    audio.frame(frame.multiplierHundredths, frame.countdownSeconds, frame.elapsedSeconds); shell.sound.update(deltaMs);
+  }, presentation);
   const controller = new OrbitalController(transport, intents, (state) => {
     phase = state.phase; ui.render(state);
     if ((state.phase === 'ready' || state.phase === 'flying') && state.snapshot) {
       const snapshot = state.snapshot, round = snapshot.round;
       scene.restore(snapshot);
-      if (round && (round.id !== lastRound || round.status !== lastStatus)) {
-        shell.sound.play(round.status === 'flying' ? 'spin' : round.status === 'cashed' ? 'win' : 'stop');
-        lastRound = round.id; lastStatus = round.status;
-      }
+      audio.restore(snapshot);
       clearTimeout(timer);
       if (state.phase === 'flying' && round) {
         // One bounded safety wake-up, plus server WS deadlines; no polling per frame.
@@ -50,8 +53,8 @@ export async function bootstrapOrbital(shell: GameShell<OrbitalTheme>, startup?:
     launch: (bet, auto) => { void controller.launch(bet, auto); }, cashout: () => { void controller.cashout(); },
     recover: () => { void controller.recover(); }, sound: () => shell.toggleSound(),
     volume: (channel, value) => shell.volume(channel, value), language: (code) => { void shell.changeLanguage(code); },
-    ship: (id) => { if (phase === 'ready') { scene.selectShip(id); shipPreference.save(id); } },
-  }, shell.theme.ships, selectedShip);
+    ship: (id) => { if (phase === 'ready') { scene.selectShip(id); shipPreference.save(id); shell.sound.orbital('select'); } },
+  }, shell.theme.ships, selectedShip, presentation);
   const realtime = new RealtimeClient(() => { void controller.recover(); }, (state) => {
     connection = state; paintConnection();
     startup?.connection(state === 'connected');
