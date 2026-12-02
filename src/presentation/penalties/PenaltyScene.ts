@@ -1,4 +1,5 @@
-import { Application, Container, Text } from 'pixi.js';
+import { Application, Container, Graphics, Text } from 'pixi.js';
+import { creditEase } from '../ui/CreditBalance';
 import type { Ticker } from 'pixi.js';
 import type { PenaltyAim, PenaltyRound } from '../../../shared/penalties';
 import { DEFAULT_AIM } from '../../application/penalties/penaltyAim';
@@ -9,6 +10,7 @@ import type { Localizer } from '../../localization/Localizer';
 import type { KitColors } from '../../themes/penaltyArt';
 import { Particles } from '../pixi/Particles';
 import type { PenaltyVisual } from './PenaltyVisual';
+import { penaltyViewport } from './penaltyViewport';
 
 interface SceneEvents { sound(cue: 'kick' | 'goal' | 'save', celebrationMs?: number): void; count(amountMinor: number): void; tick(deltaMs: number): void; result(round: PenaltyRound | null): void }
 interface Playback { round: PenaltyRound; elapsedMs: number; impacted: boolean; resolve(): void }
@@ -18,10 +20,12 @@ export class PenaltyScene {
   private readonly app = new Application();
   private readonly world = new Container();
   private readonly particles = new Particles(60);
+  private readonly resultBackdrop = new Graphics();
   private readonly result = new Text({ text: '', style: { fontFamily: 'Arial', fontWeight: '900', fontSize: 45, fill: '#ffffff', letterSpacing: 3 } });
   private readonly value = new Text({ text: '', style: { fontFamily: 'Arial', fontWeight: '700', fontSize: 24, fill: '#ffffff' } });
   private visual: PenaltyVisual;
   private host: HTMLElement | undefined;
+  private resize: ResizeObserver | undefined;
   private playback: Playback | undefined;
   private timeSeconds = 0;
   private lastRound: PenaltyRound | null = null;
@@ -42,8 +46,9 @@ export class PenaltyScene {
     host.append(this.app.canvas); this.app.canvas.setAttribute('aria-hidden', 'true');
     this.app.canvas.style.width = '100%'; this.app.canvas.style.height = '100%';
     this.app.stage.addChild(this.world);
-    this.world.addChild(this.visual.root, this.particles.root, this.result, this.value);
+    this.world.addChild(this.visual.root, this.particles.root, this.resultBackdrop, this.result, this.value);
     this.layout(); this.applyTheme(this.theme); this.restore(null);
+    this.resize = new ResizeObserver(() => this.layout()); this.resize.observe(host);
     this.app.ticker.maxFPS = 60; this.app.ticker.add(this.tick);
     document.addEventListener('visibilitychange', this.visibility);
     if (document.hidden) this.app.stop();
@@ -63,6 +68,8 @@ export class PenaltyScene {
     else this.visual.kits({ shirt: theme.penalties?.kit ?? theme.colors.accent, shorts: '#172438', socks: '#edf1f5' },
       { shirt: theme.penalties?.keeperKit ?? theme.colors.secondary, shorts: '#172438', socks: '#172438' });
     this.result.style.fill = theme.colors.accent; this.value.style.fill = theme.colors.gold;
+    this.resultBackdrop.clear().roundRect(-215, -32, 430, 99, 14).fill({ color: theme.colors.background, alpha: .94 })
+      .stroke({ color: theme.colors.accent, alpha: .65, width: 2 });
   }
   selectAim(aim: PenaltyAim): void { this.aim = { ...aim }; this.visual.selectAim(aim); }
   setKits(striker: KitColors, keeper: KitColors): void {
@@ -90,16 +97,22 @@ export class PenaltyScene {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true; this.cancel();
+    this.resize?.disconnect();
     document.removeEventListener('visibilitychange', this.visibility);
     this.app.ticker.remove(this.tick); this.visual.root.removeFromParent(); this.visual.destroy();
     this.app.destroy(true, { children: true });
   }
   private layout(): void {
-    this.app.renderer.resize(this.visual.width, this.visual.height);
+    const viewport = penaltyViewport(this.visual.width, this.visual.height, this.host?.clientWidth ?? 0, this.host?.clientHeight ?? 0);
+    this.app.renderer.resize(viewport.width, viewport.height); this.world.x = -viewport.offsetX;
+    this.visual.resize?.(viewport.height);
     // autoDensity writes pixel dimensions during resize; keep the CSS viewport responsive.
     this.app.canvas.style.width = '100%'; this.app.canvas.style.height = '100%';
-    if (this.host) this.host.style.aspectRatio = `${this.visual.width}/${this.visual.height}`;
-    this.result.position.set(this.visual.width / 2, 48); this.value.position.set(this.visual.width / 2, 87);
+    if (this.host) this.host.style.aspectRatio = viewport.width === this.visual.width ? `${viewport.width}/${viewport.height}` : 'auto';
+    const centerX = viewport.offsetX + viewport.width / 2;
+    const anchor = this.visual.resultAnchor?.() ?? { x: centerX, y: 48 };
+    this.result.position.copyFrom(anchor); this.value.position.set(anchor.x, anchor.y + 39);
+    this.resultBackdrop.position.copyFrom(anchor);
   }
   private timing(): PenaltyTiming {
     const timing = this.motion.matches ? { contactMs: 100, flightMs: 220, celebrateMs: 650 }
@@ -109,6 +122,7 @@ export class PenaltyScene {
   }
   private showResult(round: PenaltyRound | null): void {
     this.lastRound = round;
+    this.resultBackdrop.visible = !!round;
     this.result.text = round ? this.i18n.t(round.outcome === 'goal' ? 'penalty.goal' : 'penalty.save') : '';
     this.value.text = round?.payoutMinor ? `+${this.i18n.credits(round.payoutMinor)}` : '';
     this.events.result(round);
@@ -140,7 +154,7 @@ export class PenaltyScene {
     this.visual.animate(active.round, frame, reduced);
     if (frame.impact) {
       this.impact(active);
-      const amountMinor = Math.round(active.round.payoutMinor * (1 - (1 - frame.count) ** 3));
+      const amountMinor = Math.round(active.round.payoutMinor * creditEase(frame.count));
       this.events.count(amountMinor);
       if (this.lastRound && !penaltyResultVisible(active.round.outcome, frame)) this.showResult(null);
       if (this.lastRound && active.round.outcome === 'goal') this.value.text = `+${this.i18n.credits(amountMinor)}`;

@@ -16,7 +16,7 @@ from football_ball import create_ball
 from football_stage import build_stage
 from propshop_actor import create_player, attach_motion
 from striker_wait import prepend_wait
-from keeper_contacts import choose_contact, contact_position
+from keeper_contacts import choose_contact, contact_position, ground_position
 
 OUT = ROOT / '.runtime/propshop-bake'
 WIDTH, HEIGHT = 1360, 640
@@ -93,7 +93,7 @@ def main():
                 lambda key: render(scene, key, not args.metadata_only))
             clips['striker-idle'] = idle_clip
         prefix_count = len(frames)
-        hand_mode, hand_positions = None, []
+        hand_mode, hand_positions, ground_positions = None, [], []
         contact_index = prefix_count + round((contact - first) / step) if contact is not None else None
         if name.startswith('keeper-') and contact_index is not None:
             contact_source = first + (contact_index - prefix_count) * step
@@ -104,6 +104,12 @@ def main():
         for index in range(count):
             frame = min(last, first + index * step)
             scene.frame_set(math.floor(frame), subframe=frame % 1)
+            if name.startswith('keeper-'):
+                bpy.context.view_layer.update()
+                ground_point = project(scene, ground_position(rig))
+                if mirror:
+                    ground_point['x'] = WIDTH - ground_point['x']
+                ground_positions.append(ground_point)
             if hand_mode:
                 bpy.context.view_layer.update()
                 point = project(scene, contact_position(rig, hand_mode))
@@ -113,6 +119,8 @@ def main():
             key = f'{name}-{index:03d}'; render(scene, key, not args.metadata_only); frames.append(key)
         clip = {'frames': frames, 'fps': fps, 'loop': loop, 'source': source,
                 'sourceFirstFrame': first, 'sourceStep': step, 'mirror': mirror}
+        if ground_positions:
+            clip['groundPositions'] = ground_positions
         if contact is not None:
             clip['contactFrame'] = contact_index
             if hand_mode:

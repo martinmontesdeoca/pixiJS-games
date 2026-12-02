@@ -42,7 +42,7 @@ def main():
         sequences[name] = {key: clip[key] for key in ['frames', 'fps', 'loop']}
         if 'contactFrame' in clip:
             sequences[name]['contactFrame'] = clip['contactFrame']
-        for field in ['handPositions', 'saveStyle']:
+        for field in ['handPositions', 'groundPositions', 'saveStyle']:
             if field in clip:
                 sequences[name][field] = clip[field]
         for frame in clip['frames']:

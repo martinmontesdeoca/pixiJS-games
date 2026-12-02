@@ -6,8 +6,11 @@ interface Point { readonly x: number; readonly y: number }
 export interface KeeperClip {
   readonly frames: readonly string[]; readonly fps: number; readonly contactFrame?: number | undefined;
   readonly handPositions?: readonly Point[] | undefined; readonly saveStyle?: 'hold' | 'parry' | undefined;
+  readonly groundPositions?: readonly Point[] | undefined;
 }
+export interface KeeperOffset extends Point { readonly groundY?: number }
 const PARRY_CONTACT_MS = 70;
+export const KEEPER_RECOVERY_MS = 550;
 const ZERO = { x: 0, y: 0 };
 const SAVE_DISTANCE_METERS = 14.5;
 
@@ -38,9 +41,15 @@ export function selectKeeperSaveClip<T extends KeeperClip>(high: T, low: T, cent
   return selectedIndex === selected.contactFrame ? selected : { ...selected, contactFrame: selectedIndex };
 }
 
-export function keeperAimOffset(clip: KeeperClip, width: number, mirror: boolean, target: Point): Point {
+export function keeperAimOffset(clip: KeeperClip, width: number, mirror: boolean, target: Point, groundY?: number): KeeperOffset {
   const contact = palmAt(clip, clip.contactFrame ?? Math.floor(clip.frames.length / 2), width, mirror);
-  return contact ? { x: target.x - contact.x, y: target.y - contact.y } : ZERO;
+  return contact ? { x: target.x - contact.x, y: target.y - contact.y, ...(groundY === undefined ? {} : { groundY }) } : ZERO;
+}
+
+/** A missed dive still stays on the field; it does not follow the aimed ball. */
+export function keeperFieldOffset(clip: KeeperClip, groundY: number): KeeperOffset {
+  const contact = clip.groundPositions?.[clip.contactFrame ?? Math.floor(clip.frames.length / 2)];
+  return contact ? { x: 0, y: groundY - contact.y, groundY } : ZERO;
 }
 
 function palmAt(clip: KeeperClip, index: number, width: number, mirror: boolean): Point | undefined {
@@ -49,21 +58,30 @@ function palmAt(clip: KeeperClip, index: number, width: number, mirror: boolean)
 }
 
 /** Uses the same discrete frame as the sprite, including reflected right-hand saves. */
-export function sampleKeeperPose(clip: KeeperClip, progress: number, afterImpactMs: number, width: number, mirror: boolean, reduced: boolean, aimOffset: Point = ZERO) {
+export function sampleKeeperPose(clip: KeeperClip, progress: number, afterImpactMs: number, width: number, mirror: boolean, reduced: boolean, aimOffset: KeeperOffset = ZERO) {
   const contactIndex = clip.contactFrame ?? Math.floor(clip.frames.length / 2);
   const contactMs = contactIndex * 1000 / clip.fps;
-  const elapsedMs = reduced ? progress >= 1 ? contactMs : 0 : Math.min(1, Math.max(0, progress)) * contactMs + Math.max(0, afterImpactMs);
+  const landedKeyPose = reduced && !!clip.groundPositions && afterImpactMs >= KEEPER_RECOVERY_MS;
+  const elapsedMs = reduced ? progress < 1 ? 0 : landedKeyPose ? (clip.frames.length - 1) * 1000 / clip.fps : contactMs
+    : Math.min(1, Math.max(0, progress)) * contactMs + Math.max(0, afterImpactMs);
   const index = clipFrame(elapsedMs, clip.fps, clip.frames.length, false);
   const t = Math.min(1, Math.max(0, progress)), slide = t * t * (3 - 2 * t);
-  const offset = { x: aimOffset.x * slide, y: aimOffset.y * slide };
+  const ground = clip.groundPositions?.[index], contactGround = clip.groundPositions?.[contactIndex];
+  const depthOffset = ground && aimOffset.groundY !== undefined ? aimOffset.groundY - ground.y : 0;
+  const contactDepth = contactGround && aimOffset.groundY !== undefined ? aimOffset.groundY - contactGround.y : 0;
+  const recovery = Math.min(1, Math.max(0, (afterImpactMs - PARRY_CONTACT_MS) / (KEEPER_RECOVERY_MS - PARRY_CONTACT_MS)));
+  const jump = reduced ? landedKeyPose ? 0 : 1 : 1 - recovery * recovery * (3 - 2 * recovery);
+  // Vertical reach is a temporary jump, not a permanent move backward into the net.
+  const offset = { x: aimOffset.x * slide, y: depthOffset + (aimOffset.y - contactDepth) * slide * jump };
   const hand = palmAt(clip, index, width, mirror), contact = palmAt(clip, contactIndex, width, mirror);
   return { elapsedMs, frameIndex: index, offset,
+    ground: ground ? { x: (mirror ? width - ground.x : ground.x) + offset.x, y: ground.y + depthOffset } : undefined,
     hand: hand ? { x: hand.x + offset.x, y: hand.y + offset.y } : undefined,
     contact: contact ? { x: contact.x + aimOffset.x, y: contact.y + aimOffset.y } : undefined };
 }
 
 /** Catch/release is presentation only; it cannot turn a settled goal into a save. */
-export function sampleKeeperBall(clip: KeeperClip, input: BallTrajectoryInput, width: number, mirror: boolean, aimOffset: Point = ZERO) {
+export function sampleKeeperBall(clip: KeeperClip, input: BallTrajectoryInput, width: number, mirror: boolean, aimOffset: KeeperOffset = ZERO) {
   const pose = sampleKeeperPose(clip, input.progress, input.afterImpactMs, width, mirror, input.reducedMotion, aimOffset);
   if (input.outcome !== 'save' || !pose.contact) return sampleBallTrajectory(input);
   const interception = keeperInterception(input);

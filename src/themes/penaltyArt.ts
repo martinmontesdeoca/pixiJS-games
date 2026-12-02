@@ -12,7 +12,8 @@ const crowd = z.object({ image, bounds: rectangle, idle: rectangle, cheer: recta
   cheerAmplitudePx: z.number().min(2).max(12), celebrateMs: z.number().int().min(1500).max(4000) }).strict();
 const clip = z.object({ frames: z.array(identifier).min(1).max(96), fps: z.number().min(1).max(60),
   loop: z.boolean(), contactFrame: z.number().int().min(0).max(95).optional(),
-  handPositions: z.array(skeletonPoint).min(1).max(96).optional(), saveStyle: z.enum(['hold', 'parry']).optional() }).strict();
+  handPositions: z.array(skeletonPoint).min(1).max(96).optional(),
+  groundPositions: z.array(skeletonPoint).min(1).max(96).optional(), saveStyle: z.enum(['hold', 'parry']).optional() }).strict();
 export const penaltyArtSchema = z.object({
   version: z.literal(1), id: identifier, width: z.number().int().min(800).max(1920), height: z.number().int().min(360).max(1080),
   background: image, net: image, pages: z.array(image).min(1).max(12), ballFrame: identifier,
@@ -37,6 +38,7 @@ export const penaltyArtSchema = z.object({
     if (sequence.frames.some((name) => !art.frames[name])) fail('Missing animation frame');
     if (sequence.contactFrame !== undefined && sequence.contactFrame >= sequence.frames.length) fail('Invalid contact frame');
     if (sequence.handPositions && (sequence.handPositions.length !== sequence.frames.length || sequence.contactFrame === undefined)) fail('Invalid palm track');
+    if (sequence.groundPositions && sequence.groundPositions.length !== sequence.frames.length) fail('Invalid ground track');
     if (sequence.saveStyle && !sequence.handPositions) fail('Save style requires palm track');
   }
   if (art.clips['striker-kick'].contactFrame === undefined) fail('Kick contact frame required');

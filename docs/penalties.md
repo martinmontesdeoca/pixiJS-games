@@ -42,3 +42,12 @@ El panel **Uniformes de los jugadores** permite elegir presets y colores de cami
 `PenaltyScene` orquesta el reloj puro `penaltyFrame`, audio, conteo y partículas. `PenaltyVisual` permite sustituir presentación sin acceder al transporte o al saldo. `BakedPenaltyVisual` consume clips semánticos. El catálogo de estilos está en `public/themes/penalties.json`, admite una o más entradas y exige un manifiesto de assets; ya no acepta una entrada sin manifiesto como sustituto básico. Se validan atlas y referencias antes de activar una presentación. El cargador espera solicitudes pendientes al fallar y conserva las texturas compartidas hasta liberar su último propietario. Las preferencias guardadas de estilos retirados, incluidos `vector` y `vector-classic`, migran al primer estilo disponible (`stadium`) conservando íntegros los uniformes de ambos jugadores. El arranque guarda esa preferencia normalizada.
 
 Pendientes de validación externa: Android de gama baja y Safari iOS reales, profiling CPU/GPU y despliegue público con PostgreSQL/gateway configurados.
+
+
+## Profundidad del arquero y recuperación de atajadas
+
+Los clips del arquero incluyen `groundPositions`: 215 puntos de las caderas proyectados sobre el plano del césped, extraídos de las mismas poses y cámara de Blender que los sprites. Se verificó que las pistas de manos y los identificadores de frames coinciden exactamente con los assets publicados; no se volvieron a renderizar texturas ni se modificaron resultados.
+
+`sampleKeeperPose` separa la profundidad del cuerpo del ajuste vertical para alcanzar la pelota. La referencia de suelo permanece en el plano de intercepción de 14,5m, delante de la línea de gol de 16m. El desplazamiento extra de alcance termina tras la atajada: mantiene los primeros 70ms de contacto y vuelve suavemente al apoyo hasta 550ms, conservando el movimiento lateral. Una sombra local preasignada indica el apoyo durante el salto; no se agrega otro ticker ni un filtro. Las poses de espera usan el mismo plano para evitar un salto al empezar o terminar la jugada. Movimiento reducido muestra las poses clave de contacto y de caída.
+
+Las pruebas recorren una cuadrícula de 21x21 puntos de puntería, ambos modos de movimiento y fases de vuelo/contacto/recuperación. Verifican el plano de suelo delantero, manos/pelota coincidentes y caída fuera de la red. También cubren las seis direcciones de intentos fallidos sin modificar la trayectoria de un gol confirmado y rechazan pistas de suelo incompatibles.

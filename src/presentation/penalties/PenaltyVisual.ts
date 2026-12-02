@@ -11,6 +11,8 @@ export interface PenaltyVisual {
   readonly height: number;
   readonly contactMs: number;
   readonly celebrationDurationMs: number;
+  resize?(height: number): void;
+  resultAnchor?(): { x: number; y: number };
   target(zone: number, aim?: PenaltyAim): { x: number; y: number };
   applyTheme(theme: PenaltyTheme): void;
   kits(striker: KitColors, keeper: KitColors): void;

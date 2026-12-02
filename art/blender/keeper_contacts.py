@@ -22,3 +22,10 @@ def contact_position(rig, side):
     if side == 'both':
         return (palm(rig, 'Left') + palm(rig, 'Right')) / 2
     return palm(rig, side)
+
+
+def ground_position(rig):
+    """Project root travel onto the field, independent of the athlete's jump height."""
+    point = rig.matrix_world @ rig.pose.bones['mixamorig:Hips'].head
+    point.z = 0
+    return point

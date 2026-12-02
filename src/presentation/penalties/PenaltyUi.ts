@@ -9,6 +9,7 @@ import type { LocaleEntry } from '../../localization/schema';
 import type { PenaltyTheme } from '../../themes/penaltyTheme';
 import type { VolumeChannel } from '../../themes/soundSchema';
 import { AudioControls } from '../ui/AudioControls';
+import { CreditBalance } from '../ui/CreditBalance';
 import { element, textNode } from '../ui/dom';
 import { PenaltyWardrobe } from './PenaltyWardrobe';
 import type { KitCatalog } from './PenaltyWardrobe';
@@ -29,17 +30,17 @@ export class PenaltyUi {
   private readonly styleSelect = element('penalty-style', HTMLSelectElement);
   private styleCatalog: readonly PenaltyStyle[] = [];
   private readonly dialog = element('info-dialog', HTMLDialogElement);
-  private readonly aimControl = element('penalty-aim-control', HTMLButtonElement);
+  private readonly aimControl = element('penalty-canvas', HTMLDivElement);
   private state: PenaltyState = { phase: 'loading' };
   private snapshot: PenaltySnapshot | undefined;
   private busy = false;
   private soundEnabled = false;
   private aim: PenaltyAim = DEFAULT_AIM;
-  private displayedCount = 0;
+  private readonly credits = new CreditBalance();
   private shownDialog: 'rules' | 'history' | undefined;
   constructor(private theme: PenaltyTheme, private readonly i18n: Localizer, private readonly actions: Actions,
     appearance: PenaltyAppearance, kits: KitCatalog) {
-    this.audio = new AudioControls(actions.volume, i18n, actions.language);
+    this.audio = new AudioControls(actions.volume, i18n, actions.language, 'penalty-history');
     this.wardrobe = new PenaltyWardrobe(appearance, kits, i18n, actions.outfit);
     const signal = this.events.signal;
     this.bet.replaceChildren(...BETS.map((amount) => { const option = textNode('option', i18n.credits(amount)); option.value = String(amount); return option; }));
@@ -86,7 +87,7 @@ export class PenaltyUi {
     this.styleSelect.disabled = !this.ready;
     element('penalty-shoot', HTMLButtonElement).disabled = !this.ready || !!this.snapshot?.slotBonusPending;
     this.bet.disabled = !this.ready;
-    this.aimControl.disabled = !this.ready || !!this.snapshot?.slotBonusPending;
+    this.aimControl.setAttribute('aria-disabled', String(!this.ready || !!this.snapshot?.slotBonusPending));
     const recovery = element('penalty-recover', HTMLButtonElement);
     recovery.hidden = state.phase !== 'error';
     recovery.disabled = !inspecting || state.phase !== 'error';
@@ -96,9 +97,13 @@ export class PenaltyUi {
     const error = element('penalty-error', HTMLElement);
     error.hidden = state.phase !== 'error'; error.textContent = state.phase === 'error' ? this.i18n.error(state.code) : '';
     if (!inspecting) this.dialog.close();
-    if (state.phase === 'animating') { this.displayedCount = 0; this.count(0); }
+    if (state.phase === 'animating') {
+      this.credits.hold(`penalty:${state.round.id}`, state.snapshot.balanceMinor, state.round.payoutMinor);
+      element('penalty-balance', HTMLElement).textContent = this.i18n.credits(this.credits.value);
+    }
     else if (this.snapshot) {
-      element('penalty-balance', HTMLElement).textContent = this.i18n.credits(this.snapshot.balanceMinor);
+      this.credits.reconcile(this.snapshot.balanceMinor); this.credits.finish();
+      element('penalty-balance', HTMLElement).textContent = this.i18n.credits(this.credits.value);
     }
     this.showResult(null);
     this.paintAim();
@@ -112,10 +117,8 @@ export class PenaltyUi {
   count(amountMinor: number): void {
     if (this.state.phase !== 'animating') return;
     const state = this.state;
-    const next = Math.min(state.round.payoutMinor, Math.max(0, amountMinor));
-    if (next === this.displayedCount && amountMinor !== 0) return;
-    this.displayedCount = next;
-    element('penalty-balance', HTMLElement).textContent = this.i18n.credits(state.snapshot.balanceMinor - state.round.payoutMinor + this.displayedCount);
+    this.credits.advance(`penalty:${state.round.id}`, amountMinor);
+    element('penalty-balance', HTMLElement).textContent = this.i18n.credits(this.credits.value);
   }
   applyTheme(theme: PenaltyTheme): void {
     this.theme = theme;
@@ -163,7 +166,6 @@ export class PenaltyUi {
   private paintAim(): void {
     this.aimControl.setAttribute('aria-label', this.i18n.t('penalty.aimPosition', {
       horizontal: Math.round(this.aim.xPermille / 10), vertical: Math.round(this.aim.yPermille / 10) }));
-    element('penalty-target-label', HTMLElement).textContent = this.i18n.t('penalty.aimChosen');
   }
   private info(kind: 'rules' | 'history'): void {
     if (this.busy || !['ready', 'error'].includes(this.state.phase)) return;
