@@ -49,3 +49,20 @@ PixiJS se distribuye bajo MIT; las animaciones y SVG de esta demo son originales
 ## Validación
 
 Pruebas del intervalo de símbolos, duración/cancelación del emblema, transformaciones de reels, apertura confirmada, snapshots repetidos, recuperación y movimiento reducido. TypeScript se comprueba independientemente del bundler. El build conserva una comprobación que rechaza la inclusión accidental del runtime retirado.
+
+
+## Conteo de créditos compartido
+
+`CreditBalance` es el componente de presentación común de Neon Vault, Solar Temple, Penales, Orbital y Royal Raceway. Solo recibe saldos y premios ya confirmados por el servidor. Comparte retención del premio, progreso monotónico en unidades menores enteras, curva de interpolación, conciliación y cancelación de callbacks antiguos. No envía comandos económicos ni modifica snapshots.
+
+Los slots y Penales alimentan el progreso del mismo conteo visual de su premio; los bonos conservan su tween de 650ms. Carreras retiene el premio hasta la celebración y Orbital cuenta al confirmar el retiro; sus tweens usan 850ms en el ticker de cada escena. Los débitos confirmados son inmediatos. Snapshots repetidos y cambios de idioma conservan el importe parcial; un saldo distinto cancela el objetivo anterior. Carga inicial y recuperación histórica muestran el saldo confirmado sin volver a presentar pagos; movimiento reducido termina el conteo al comenzar el pago. Los controles de nueva apuesta en Orbital/Carreras esperan a que termine.
+
+El botón de sonido compartido usa `aria-pressed` como única fuente de estado visual: altavoz sin línea cuando está habilitado, altavoz con línea diagonal cuando está silenciado. No hay un booleano independiente para el dibujo.
+
+## Navegación sin destellos de controles
+
+`index.html` carga `src/app.css` como hoja de estilos del documento, antes del primer pintado. Este archivo conserva el orden de los estilos compartidos y de cada juego; no se inyectan desde JavaScript. Así los SVG de ajustes y controles no aparecen temporalmente con su relleno negro predeterminado al entrar o salir de un juego. El contenido comienza oculto y `main.ts` lo muestra después de seleccionar la ruta y sus secciones. La pantalla de carga conserva su espera de sesión y conexión confirmadas.
+
+## Guía gráfica de líneas
+
+En Info de ambos slots, el desplegable de líneas muestra una grilla de 5 × 3 por línea. `PaylineGuide` consume directamente `shared/paylines.ts`, conservando el orden e identificadores del servidor; el recorrido pasa por el centro de las cinco celdas resaltadas. Se explican los premios de 3, 4 o 5 símbolos desde la izquierda y se conserva la tabla de pagos. Los diagramas son SVG estáticos, sin ticker, filtros ni recursos de tema adicionales. Heredan los colores del tema y ofrecen descripciones de filas en español e inglés, navegación por teclado y dos columnas en pantallas pequeñas. La guía no evalúa premios ni cambia su presentación durante una ronda.

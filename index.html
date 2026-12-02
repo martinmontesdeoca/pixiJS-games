@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070b21" />
-    <meta name="description" content="VAULT GAMES: Neon Vault, Solar Temple, Penales y Orbital. Cuatro experiencias HTML5 con créditos ficticios." />
+    <meta name="description" content="VAULT GAMES: Neon Vault, Solar Temple, Penales, Orbital y Royal Raceway. Cinco experiencias HTML5 con créditos ficticios." />
     <title>VAULT GAMES · Juegos</title>
     <link rel="icon" type="image/svg+xml" href="/themes/neon-vault/scatter.svg" />
+    <link rel="stylesheet" href="/src/app.css" />
   </head>
   <body>
     <div id="startup-screen" class="startup-screen" hidden aria-busy="true">
@@ -19,12 +20,12 @@
       </div>
     </div>
     <div class="ambient" aria-hidden="true"><div id="ambient-art" class="ambient-art" data-layered="false"><div class="ambient-layer ambient-far"></div><div class="ambient-layer ambient-mid"></div><div class="ambient-layer ambient-near"></div></div></div>
-    <main id="app-content" class="game-shell">
+    <main id="app-content" class="game-shell" hidden>
       <header class="topbar">
         <a class="studio" href="/" aria-label="VAULT GAMES, inicio" data-i18n-aria="static.home"><span class="studio-mark">V</span><span class="brand-name">VAULT GAMES</span></a>
         <div id="home-toolbar" class="home-toolbar"><details class="audio-settings"><summary aria-label="Configuración" data-i18n-aria="menu.volumeTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v4m0 6v8M12 3v10m0 6v2M19 3v1m0 6v11"/><circle cx="5" cy="10" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="19" cy="7" r="3"/></svg></summary><div class="audio-mixer"><label for="home-language" data-i18n="menu.language">Idioma</label><select id="home-language" aria-label="Idioma" data-i18n-aria="menu.language" disabled><option>Español</option></select><button type="button" class="text-button asset-credits-button" data-open-credits aria-haspopup="dialog" aria-controls="asset-credits" data-i18n="menu.assetCredits">Créditos de recursos</button></div></details></div>
         <div id="game-toolbar" class="toolbar" hidden>
-          <button id="sound" class="icon-button" aria-label="Activar sonido" aria-pressed="false" title="Sonido" data-i18n-title="sound.title">♫</button>
+          <button id="sound" class="icon-button" aria-label="Activar sonido" aria-pressed="false" title="Sonido" data-i18n-title="sound.title"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m3 3 18 18"/></svg></button>
           <details id="audio-settings" class="audio-settings" inert>
             <summary aria-label="Volúmenes de música y efectos" data-i18n-aria="menu.volumes" title="Volúmenes" data-i18n-title="menu.volumeTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v4m0 6v8M12 3v10m0 6v2M19 3v1m0 6v11"/><circle cx="5" cy="10" r="3"/><circle cx="12" cy="16" r="3"/><circle cx="19" cy="7" r="3"/></svg></summary>
             <div class="audio-mixer">
@@ -32,6 +33,7 @@
               <label for="music-volume"><span data-i18n="menu.music">Música</span> <output id="music-volume-value" for="music-volume">100%</output><input id="music-volume" type="range" min="0" max="100" step="1" value="100" aria-valuetext="100%" /></label>
               <label for="effects-volume"><span data-i18n="menu.effects">Efectos</span> <output id="effects-volume-value" for="effects-volume">100%</output><input id="effects-volume" type="range" min="0" max="100" step="1" value="100" aria-valuetext="100%" /></label>
               <label class="language-control" for="language-select"><span data-i18n="menu.language">Idioma</span><select id="language-select" disabled></select></label>
+              <div id="settings-history"></div>
               <button type="button" class="text-button asset-credits-button" data-open-credits aria-haspopup="dialog" aria-controls="asset-credits" data-i18n="menu.assetCredits">Créditos de recursos</button>
               <p data-i18n="menu.audioHint">Activa ♫ para escuchar. Si estaba activado, el audio vuelve al primer toque tras recargar.</p>
             </div>
@@ -99,26 +101,26 @@
         <div class="utility-row">
           <button id="history" class="text-button utility-button"><span class="utility-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7a9 9 0 1 1-1 8M4 2v5h5M12 7v5l3 2"/></svg></span><span data-i18n="static.history">Historial de rondas</span></button>
           <button id="recover" hidden disabled class="text-button utility-button"><span class="utility-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9a8 8 0 0 1 14-2l2 3m0-6v6h-6M19 15a8 8 0 0 1-14 2l-2-3m0 6v-6h6"/></svg></span><span data-i18n="static.recover">Recuperar ronda</span></button>
-          <button id="demo-bonus" class="text-button utility-button demo-bonus" hidden><span class="utility-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg></span><span data-i18n="static.demoBonus">Probar bono · demo</span></button>
         </div>
-        <details id="demo-tools" class="demo-tools" hidden><summary data-i18n="static.scenarios">Escenarios de prueba · solo desarrollo</summary><div><button id="demo-big" class="text-button" data-i18n="static.demoBig">Probar Big Win</button><button id="demo-mega" class="text-button">Probar Mega Win · 50 combinaciones</button></div></details>
         <p id="result" class="sr-only" aria-live="polite"></p>
-        <button id="bonus-preview" class="auto-button" hidden disabled data-i18n="static.preview">VER ANIMACIÓN DEL BONO · SIN APUESTA</button>
         <p id="error" class="error-message" role="alert" hidden></p>
         <button id="new-session" class="text-button" hidden data-i18n="static.newSession">Reiniciar demo · nueva sesión y saldo</button>
+
+        <details id="slot-debug" class="slot-debug" hidden><summary data-i18n="menu.debug">Debug</summary><div class="slot-debug-panel"><button id="demo-bonus" class="text-button utility-button demo-bonus" hidden><span class="utility-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg></span><span data-i18n="static.demoBonus">Probar bono · demo</span></button><details id="demo-tools" class="demo-tools" hidden><summary data-i18n="static.scenarios">Escenarios de prueba · solo desarrollo</summary><div><button id="demo-big" class="text-button" data-i18n="static.demoBig">Probar Big Win</button><button id="demo-mega" class="text-button">Probar Mega Win · 50 combinaciones</button></div></details><button id="bonus-preview" class="auto-button" hidden disabled data-i18n="static.preview">VER ANIMACIÓN DEL BONO · SIN APUESTA</button></div></details>
       </section>
 
       <section id="penalty-root" class="penalty-game" aria-labelledby="penalty-title" hidden>
         <header class="penalty-heading"><div class="penalty-brand"><span class="penalty-crest" aria-hidden="true"><svg viewBox="0 0 64 76" fill="none"><path d="M5 5h54v40c0 11-13 21-27 27C18 66 5 56 5 45Z" stroke="currentColor" stroke-width="3"/><path d="M16 35V20h32v15M24 20v15m16-15v15m-24-7h32" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="48" r="10" stroke="currentColor" stroke-width="2"/><path d="m32 42 6 4-2 7h-8l-2-7Z" fill="currentColor"/></svg></span><div><span class="eyebrow" data-i18n="penalty.eyebrow">EL PARTIDO SE DEFINE AQUÍ</span><h1 id="penalty-title">PENALTY ARENA</h1></div></div><span class="penalty-badge">2×<small data-i18n="penalty.payout">GOL PAGA 2×</small></span></header>
         <div class="feature-strip"><span data-i18n="penalty.chance">48% PROBABILIDAD DE GOL</span><span><span data-i18n="static.rtp">RTP TEÓRICO</span> <b>96%</b></span></div>
-        <div class="penalty-arena"><div id="penalty-canvas" role="img" data-i18n-aria="penalty.canvas" aria-label="Estadio de penales"></div><div class="penalty-live"><span class="live-dot" aria-hidden="true"></span><span id="penalty-status" role="status" data-i18n="penalty.loading">Preparando el estadio…</span></div><button id="penalty-skip" class="win-skip" hidden data-i18n="penalty.skip">SALTAR ANIMACIÓN</button></div>
+        <div class="penalty-arena"><div id="penalty-canvas" role="group" tabindex="0" aria-label="Estadio de penales" aria-describedby="penalty-aim-hint" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"></div><div class="penalty-live"><span class="live-dot" aria-hidden="true"></span><span id="penalty-status" role="status" data-i18n="penalty.loading">Preparando el estadio…</span></div><button id="penalty-skip" class="win-skip" hidden data-i18n="penalty.skip">SALTAR ANIMACIÓN</button></div>
+        <p id="penalty-aim-hint" class="sr-only" data-i18n="penalty.aimHint">Tocá cualquier punto del arco o usá las flechas del teclado.</p>
         <div class="penalty-console">
-          <div class="penalty-targets"><span class="metric-label" data-i18n="penalty.aim">APUNTÁ AL ARCO</span><button id="penalty-aim-control" class="penalty-aim-control" type="button" aria-describedby="penalty-aim-hint" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" disabled><span aria-hidden="true">⌖</span><span data-i18n="penalty.adjustAim">AJUSTAR MIRA</span></button><span id="penalty-target-label" class="metric-unit" role="status"></span><span id="penalty-aim-hint" class="metric-unit" data-i18n="penalty.aimHint">Tocá cualquier punto del arco o usá las flechas del teclado.</span></div>
+
           <div class="penalty-stake"><label for="penalty-bet" class="metric-label" data-i18n="static.totalBet">APUESTA TOTAL</label><select id="penalty-bet" disabled></select><span class="metric-unit" data-i18n="penalty.hint">Elegí el punto del remate y pateá.</span></div>
           <button id="penalty-shoot" class="penalty-shoot" disabled><span aria-hidden="true" class="penalty-ball-icon">⚽</span><strong data-i18n="penalty.shoot">PATEAR</strong><span class="metric-unit" data-i18n="static.space">ESPACIO</span></button>
           <div class="penalty-wallet"><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="penalty-balance">—</strong></div>
         </div>
-        <p id="penalty-result" class="penalty-result" aria-live="polite" hidden></p>
+        <p id="penalty-result" class="sr-only" aria-live="polite" hidden></p>
         <dialog id="penalty-wardrobe" class="penalty-wardrobe" aria-labelledby="penalty-wardrobe-title" inert>
           <header class="wardrobe-header"><h2 id="penalty-wardrobe-title" data-i18n="penalty.wardrobe">UNIFORMES DE LOS JUGADORES</h2><button id="penalty-wardrobe-close" class="icon-button" type="button" aria-label="Cerrar uniformes" data-i18n-aria="penalty.closeWardrobe">×</button></header>
           <label id="penalty-style-control" class="penalty-style" hidden><span data-i18n="penalty.style">Estilo visual</span><select id="penalty-style" disabled></select></label>
@@ -154,6 +156,15 @@
         <div class="orbital-utility"><button id="orbital-history" type="button" class="text-button" data-i18n="static.history">Historial de rondas</button><button id="orbital-recover" type="button" class="text-button" data-i18n="static.recover" hidden>Recuperar ronda</button></div>
       </section>
 
+      <section id="race-root" class="race-game" aria-labelledby="race-title" hidden>
+        <header class="race-heading"><div><span class="race-eyebrow">VAULT GAMES</span><h1 id="race-title">ROYAL RACEWAY</h1><p data-i18n="race.subtitle">EL INSTINTO ELIGE. LA PISTA DECIDE.</p></div><div class="race-heading-actions"><label class="race-surface-control" for="race-surface"><span data-i18n="race.surface">PISTA</span><select id="race-surface" disabled></select></label><span class="race-emblem" aria-hidden="true">R / R</span></div></header>
+        <div class="race-stage"><div id="race-telemetry" class="race-telemetry"><span data-i18n="race.order">POSICIONES EN VIVO</span><div id="race-order" class="race-order" aria-hidden="true"></div><strong id="race-distance"></strong></div><div id="race-canvas" class="race-canvas"></div><div id="race-presentation" class="race-presentation" role="status" hidden><h2 id="race-presentation-title"></h2><p id="race-presentation-detail"></p></div><div id="race-countdown" class="race-start-signal" role="status" aria-live="polite" hidden><span id="race-start-label"></span><span class="race-start-dial"><strong id="race-start-value"></strong></span></div><div id="race-winner-card" class="race-winner-card" role="status" hidden><span class="race-winner-label" data-i18n="race.winnerTitle">GANADOR DE LA CARRERA</span><span id="race-winner-number" class="race-winner-number"></span><img id="race-winner-portrait" alt="" width="480" height="400"><h2 id="race-winner-name"></h2><p id="race-winner-stats"></p><small data-i18n="race.noPrize">Tu selección no ganó esta carrera.</small></div><p id="race-result" class="race-result" role="status" hidden></p><progress id="race-progress" max="1" value="0" data-i18n-aria="race.distanceLabel" aria-label="Avance de la carrera"></progress></div>
+        <h2 class="race-select-title" data-i18n="race.select">ELEGÍ TU CABALLO</h2><div id="race-runners" class="race-runners" role="group" data-i18n-aria="race.select" aria-label="Elegí tu caballo"></div>
+        <div class="race-console"><div><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="race-balance">—</strong></div><label for="race-bet"><span class="metric-label" data-i18n="static.totalBet">APUESTA TOTAL</span><select id="race-bet" disabled></select></label><button id="race-start" class="race-action" type="button" data-i18n="race.start" disabled>A LA PISTA</button></div>
+        <p id="race-status" class="race-status" role="status"></p><p id="race-error" class="error-message" role="alert" hidden></p><a id="race-bonus-link" class="text-button" href="/?game=slot" data-i18n="race.bonusPending" hidden>Terminá el bono del slot antes de correr.</a>
+        <div class="race-utility"><button id="race-history" type="button" class="text-button" data-i18n="static.history">Historial de rondas</button><button id="race-recover" type="button" class="text-button" data-i18n="static.recover" hidden>Recuperar ronda</button></div>
+      </section>
+
       <footer class="footer"><span id="connection-status" role="status" data-i18n="home.footer">VAULT GAMES</span></footer>
     </main>
 
@@ -168,7 +179,7 @@
       <p class="bonus-note" data-i18n="bonus.note">Tu progreso se conserva al recargar.</p>
     </dialog>
 
-    <dialog id="asset-credits" class="info-dialog asset-credits" aria-labelledby="asset-credits-title"><button id="asset-credits-close" class="dialog-close" aria-label="Cerrar créditos" data-i18n-aria="credits.close">×</button><h2 id="asset-credits-title" data-i18n="menu.assetCredits">Créditos de recursos</h2><p class="penalty-credits"><span data-i18n="penalty.artCredits">Créditos 3D</span>: <a href="https://sketchfab.com/3d-models/low-poly-soccer-player-45270d99f19d45fab208a70d1929469f" target="_blank" rel="noopener noreferrer">Low Poly Soccer Player · PropShop</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · <span data-i18n="penalty.artChanges">Rig, uniformes y renders modificados</span> · <a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> · <a href="https://polyhaven.com/a/orlando_stadium" target="_blank" rel="noopener noreferrer">Orlando Stadium · Poly Haven</a> · <a href="https://ambientcg.com/view?id=Grass004" target="_blank" rel="noopener noreferrer">Grass004 · ambientCG</a> (CC0)</p><p class="penalty-credits"><a href="https://opengameart.org/content/free-crowd-cheering-sounds" target="_blank" rel="noopener noreferrer" data-i18n="penalty.audioCredits">Audio de público: Gregor Quendel · fragmentos, mezcla y compresión modificados</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p></dialog>
+    <dialog id="asset-credits" class="info-dialog asset-credits" aria-labelledby="asset-credits-title"><button id="asset-credits-close" class="dialog-close" aria-label="Cerrar créditos" data-i18n-aria="credits.close">×</button><h2 id="asset-credits-title" data-i18n="menu.assetCredits">Créditos de recursos</h2><p class="penalty-credits"><span data-i18n="penalty.artCredits">Créditos 3D</span>: <a href="https://sketchfab.com/3d-models/low-poly-soccer-player-45270d99f19d45fab208a70d1929469f" target="_blank" rel="noopener noreferrer">Low Poly Soccer Player · PropShop</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · <span data-i18n="penalty.artChanges">Rig, uniformes y renders modificados</span> · <a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> · <a href="https://polyhaven.com/a/orlando_stadium" target="_blank" rel="noopener noreferrer">Orlando Stadium · Poly Haven</a> · <a href="https://ambientcg.com/view?id=Grass004" target="_blank" rel="noopener noreferrer">Grass004 · ambientCG</a> (CC0)</p><p class="penalty-credits"><a href="https://quaternius.com/packs/ultimateanimatedanimals.html" target="_blank" rel="noopener noreferrer">Ultimate Animated Animal Pack · Quaternius · CC0</a> · <span data-i18n="race.assets">Caballos y animaciones CC0. Jinete, montura y renders adaptados.</span></p><p class="penalty-credits"><a href="https://opengameart.org/content/free-crowd-cheering-sounds" target="_blank" rel="noopener noreferrer" data-i18n="penalty.audioCredits">Audio de público: Gregor Quendel · fragmentos, mezcla y compresión modificados</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p></dialog>
     <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title"><button id="info-close" class="dialog-close" aria-label="Cerrar información" data-i18n-aria="info.close">×</button><h2 id="info-title" data-i18n="info.title">Cómo jugar</h2><div id="info-content"></div></dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>

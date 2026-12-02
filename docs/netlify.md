@@ -11,7 +11,7 @@ La demo de portfolio usa el adaptador **Firestore en Firebase Spark** descrito e
 
 ## Despliegue activo
 
-[VAULT GAMES](https://pixijs-games-demo.netlify.app/) sirve los cuatro juegos, REST mediante Functions y WebSocket mediante Netlify Server. Firestore confirma saldo, rondas e idempotencia en transacciones; sus documentos de revisión alimentan las suscripciones del gateway. La Function diaria `cleanup` elimina registros vencidos con un límite por ejecución. Ver configuración y mantenimiento en [firebase.md](firebase.md).
+[VAULT GAMES](https://pixijs-games-demo.netlify.app/) sirve los cinco juegos, REST mediante Functions y WebSocket mediante Netlify Server. Firestore confirma saldo, rondas e idempotencia en transacciones; sus documentos de revisión alimentan las suscripciones del gateway. La Function diaria `cleanup` elimina registros vencidos con un límite por ejecución. Ver configuración y mantenimiento en [firebase.md](firebase.md).
 
 Los secretos de producción están disponibles para el build privado, Functions y runtime de Server con autorización del propietario. No se incluyen en variables `VITE_*` ni en los assets del cliente. Publicar con Node 24 y `netlify deploy --prod --context production`; subir solo `dist/` no despliega el backend.
 
@@ -59,3 +59,7 @@ Referencias oficiales: [Netlify Functions](https://docs.netlify.com/build/functi
 ## Orbital
 
 Orbital reuses this deployment with durable per-session deadlines, negotiated WebSocket wake-ups and no per-frame database updates. See [orbital.md](orbital.md) for protocol, limits and recovery.
+
+## Simultaneous portfolio tabs
+
+The realtime gateway admits up to eight authenticated sockets per session, enough for the five games and bounded reload/review overlap, while retaining its 200-socket global cap, origin verification, authentication and payload/backpressure limits. A session at capacity receives WebSocket close code 1013 (temporary capacity), so the existing bounded reconnect policy retries and performs REST recovery when admitted. Invalid authentication/messages still close with 1008 and are not automatically retried. Capacity is not an authentication failure and must not strand a new game behind startup merely because three other game tabs are open.

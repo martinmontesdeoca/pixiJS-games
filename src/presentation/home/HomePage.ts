@@ -36,6 +36,13 @@ export class HomePage {
     const background = document.createElement('img'); background.src = game.artwork; background.alt = '';
     background.className = 'game-card-backdrop'; background.decoding = 'async'; background.width = 720; background.height = 548;
     art.append(background);
+    if (game.kind === 'orbital') for (const layer of game.artLayers ?? []) {
+      const image = document.createElement('img'); image.src = layer.src; image.alt = ''; image.decoding = 'async';
+      image.className = 'game-card-layer'; image.width = 512; image.height = 288;
+      image.style.setProperty('--art-x', `${layer.x}%`); image.style.setProperty('--art-y', `${layer.y}%`);
+      image.style.setProperty('--art-width', `${layer.width}%`); image.style.setProperty('--art-rotation', `${layer.rotation}deg`);
+      art.append(image);
+    }
     if (game.kind === 'slot') {
       const symbols = document.createElement('div'); symbols.className = 'game-card-symbols';
       for (const src of game.symbols) { const image = document.createElement('img'); image.src = src; image.alt = ''; image.width = 200; image.height = 200; symbols.append(image); }

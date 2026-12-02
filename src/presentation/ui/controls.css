@@ -1,4 +1,8 @@
 /* Circular control deck; all colors follow the active theme. */
+.sound-icon { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+#sound .sound-slash { display:none; }
+#sound[aria-pressed="false"] .sound-slash { display:block; }
+#sound[aria-pressed="false"] .sound-waves { display:none; }
 .controls {
   grid-template-columns: minmax(0, 1fr) 176px minmax(0, 1fr);
   grid-template-areas: 'summary summary summary' 'bet spin autoplay';

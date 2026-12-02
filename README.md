@@ -1,12 +1,14 @@
 # VAULT GAMES
 
-La pantalla de inicio muestra cuatro tarjetas: **Neon Vault**, **Solar Temple**, **Penales** y **Orbital**. Los dos primeros usan el mismo motor de slot con diferentes temas; fútbol y Orbital tienen su propio arranque, escena y controles. La Home no inicializa un juego ni abre sesiones o WebSocket. [Navegación, catálogo y carga](docs/home.md).
+La pantalla de inicio muestra cinco tarjetas: **Neon Vault**, **Solar Temple**, **Penales**, **Orbital** y **Royal Raceway**. Los dos primeros usan el mismo motor de slot con diferentes temas; fútbol, Orbital y carreras tienen su propio arranque, escena y controles. La Home no inicializa un juego ni abre sesiones o WebSocket. [Navegación, catálogo y carga](docs/home.md).
+
+**Royal Raceway** agrega carreras virtuales de seis caballos: selección previa a la salida, cuotas fijas con RTP exacto del 96% por opción, resultado autoritativo, recuperación e historial. Usa animaciones CC0 de Quaternius renderizadas con Blender/RTX 5080 a un atlas WebP. [Jugar en la demo](https://pixijs-games-demo.netlify.app/?game=racing). [Modelo, contrato y licencias](docs/racing.md).
 
 **Penales instantáneos — Penalty Arena** es el segundo motor de juego en PixiJS, con identidad deportiva propia, puntería libre mediante clic/toque dentro del arco, saldo compartido, animaciones de remate/arquero y RTP teórico 96%. Su manifiesto visual y musical es independiente de Neon Vault y Solar Temple. Acceso directo: `http://127.0.0.1:5173/?game=penalties`. [Reglas, arquitectura y recuperación](docs/penalties.md).
 
 Demo publicada: [VAULT GAMES](https://pixijs-games-demo.netlify.app/). El frontend y backend usan [Netlify y WebSocket](docs/netlify.md), con [persistencia Firestore en Firebase Spark](docs/firebase.md); PostgreSQL queda como adaptador alternativo. El cliente combina comandos REST y eventos WebSocket autenticados, conservando la autoridad del servidor. La demo usa un proyecto Firebase dedicado.
 
-Los cuatro juegos comparten una pantalla de carga animada: bloquea los controles hasta cargar recursos, recuperar la sesión autoritativa y autenticar WebSocket. Si la preparación falla o supera 30 segundos, permite reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
+Los cinco juegos comparten una pantalla de carga animada: bloquea los controles hasta cargar recursos, recuperar la sesión autoritativa y autenticar WebSocket. Si la preparación falla o supera 30 segundos, permite reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
 
 Demo de slot en **TypeScript y PixiJS 8**, con servidor autoritativo de demostración, bono de selección y temas gráficos intercambiables. Solo créditos ficticios: no acepta depósitos ni entrega premios canjeables. El modelo `nv96-v3` tiene **50 líneas y RTP teórico exacto del 96%**, incluyendo el bono, con cálculo racional y simulación reproducible. Frecuencia teórica: 42% de giros con pago, de los que 32 puntos porcentuales son ganancias netas y 10 devoluciones de apuesta. No tiene certificación independiente.
 
@@ -21,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Abrir **http://127.0.0.1:5173** y elegir una tarjeta. Enlaces directos: `/?game=slot&theme=neon-vault`, `/?game=slot&theme=solar-temple` y `/?game=penalties`. El cliente usa Vite y el servidor escucha en `127.0.0.1:3001`. Usar ese host exacto: las mutaciones validan el origen. `npm run dev` inicia ambos procesos; Ctrl+C los detiene.
+Abrir **http://127.0.0.1:5173** y elegir una tarjeta. Enlaces directos: `/?game=slot&theme=neon-vault`, `/?game=slot&theme=solar-temple`, `/?game=penalties`, `/?game=orbital` y `/?game=racing`. El cliente usa Vite y el servidor escucha en `127.0.0.1:3001`. Usar ese host exacto: las mutaciones validan el origen. `npm run dev` inicia ambos procesos; Ctrl+C los detiene.
 
 En este workspace se preparó Node 24 localmente bajo `.runtime/node/`, sin modificar Node global. En PowerShell, `./scripts/dev.ps1` lo utiliza automáticamente. Esa carpeta no se versiona; en otra máquina se requiere instalar Node 24. En desarrollo también se admite el origen exacto `http://localhost:5173`, con sesión independiente de `127.0.0.1`.
 

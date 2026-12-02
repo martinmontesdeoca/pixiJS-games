@@ -51,7 +51,33 @@
       "category": "home.crash",
       "detail": "home.orbital.detail",
       "accent": "#9ff5df",
-      "artwork": "/themes/orbital/background.svg"
+      "artwork": "/themes/orbital/cinematic-nebula.webp",
+      "artLayers": [
+        {
+          "src": "/themes/orbital/cinematic-planet.webp",
+          "x": 12,
+          "y": 93,
+          "width": 90,
+          "rotation": 0
+        },
+        {
+          "src": "/themes/orbital/cinematic-pioneer.webp",
+          "x": 62,
+          "y": 40,
+          "width": 69,
+          "rotation": -16
+        }
+      ]
+    },
+    {
+      "id": "raceway",
+      "kind": "racing",
+      "title": "home.racing.title",
+      "description": "home.racing.description",
+      "category": "home.racing.category",
+      "detail": "home.racing.detail",
+      "accent": "#eecb83",
+      "artwork": "/themes/raceway/cover-start.png"
     }
   ]
 }

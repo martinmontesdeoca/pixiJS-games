@@ -10,7 +10,12 @@ export class AudioControls {
   private readonly inputs: HTMLInputElement[] = [];
   private readonly language = element('language-select', HTMLSelectElement);
 
-  constructor(onVolume: (channel: VolumeChannel, volume: number) => void, private readonly i18n = new Localizer(), onLanguage: (code: string) => void = () => undefined) {
+  constructor(onVolume: (channel: VolumeChannel, volume: number) => void, private readonly i18n = new Localizer(),
+    onLanguage: (code: string) => void = () => undefined, historyId = 'history') {
+    const history = element(historyId, HTMLButtonElement);
+    history.className = 'text-button settings-history-button';
+    element('settings-history', HTMLElement).replaceChildren(history);
+    history.addEventListener('click', () => { this.panel.open = false; }, { signal: this.listeners.signal });
     for (const channel of ['music', 'effects'] as const) {
       const input = element(`${channel}-volume`, HTMLInputElement);
       const output = element(`${channel}-volume-value`, HTMLElement);

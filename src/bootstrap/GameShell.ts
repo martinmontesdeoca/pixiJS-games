@@ -1,3 +1,5 @@
+import { RaceThemeLoader } from '../themes/RaceThemeLoader';
+import type { RaceTheme } from '../themes/RaceThemeLoader';
 import { Assets } from 'pixi.js';
 import { ThemeLoader } from '../themes/ThemeLoader';
 import type { Theme } from '../themes/schema';
@@ -26,7 +28,7 @@ interface ShellView<T extends ShellTheme> {
   showError(message: string): void;
 }
 interface GameHooks<T extends ShellTheme> { canChange(): boolean; applyTheme(theme: T): void; localeChanged(): void; themeChanged?(theme: T): void }
-interface ShellOptions { themeId?: string; themeStorageKey?: 'slot.theme' | 'penalties.theme' | 'orbital.theme' }
+interface ShellOptions { themeId?: string; themeStorageKey?: 'slot.theme' | 'penalties.theme' | 'orbital.theme' | 'racing.theme' }
 
 /** Shared preferences, assets and audio lifecycle for the game composition roots. */
 export class GameShell<T extends ShellTheme = Theme> {
@@ -44,6 +46,7 @@ export class GameShell<T extends ShellTheme = Theme> {
     private currentPath: string, private readonly preference: ThemePreference, private readonly loader: ThemeResources<T>) {}
 
   static create(options: ShellOptions = {}): Promise<GameShell> { return this.initialize(new ThemeLoader(), options); }
+  static createRacing(): Promise<GameShell<RaceTheme>> { return this.initialize(new RaceThemeLoader(), { themeStorageKey: 'racing.theme' }); }
   static createOrbital(): Promise<GameShell<OrbitalTheme>> { return this.initialize(new OrbitalThemeLoader(), { themeId: 'orbital', themeStorageKey: 'orbital.theme' }); }
   static createPenalties(): Promise<GameShell<PenaltyTheme>> {
     return this.initialize(new PenaltyThemeLoader(), { themeStorageKey: 'penalties.theme' });

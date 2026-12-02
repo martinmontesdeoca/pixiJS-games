@@ -1,0 +1,80 @@
+/* Shared portrait shell: keep the canvas primary and secondary actions in Settings. */
+.settings-history-button { width:100%; margin-top:14px; text-align:left; }
+.settings-history-button .utility-symbol { display:none; }
+.utility-row,.orbital-utility,.race-utility { padding-block:0; }
+.audio-mixer { max-height:calc(100dvh - 90px); overflow-y:auto; overscroll-behavior:contain; }
+#penalty-canvas:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.slot-debug { position:fixed; right:12px; bottom:max(10px,env(safe-area-inset-bottom)); z-index:25; }
+.slot-debug>summary { cursor:pointer; list-style:none; min-height:44px; display:grid; place-items:center; padding:8px 16px; border:1px solid #899db855; border-radius:12px; background:var(--panel); color:var(--text); font-size:11px; }
+.slot-debug>summary::-webkit-details-marker { display:none; }
+.slot-debug-panel { position:absolute; bottom:calc(100% + 8px); right:0; display:grid; gap:10px; width:min(320px,calc(100vw - 24px)); max-height:60svh; overflow-y:auto; padding:16px; border:1px solid #899db855; border-radius:14px; background:var(--panel); box-shadow:0 12px 35px #0008; }
+.slot-debug-panel .demo-tools { margin:0; padding:0; }
+.slot-debug-panel .demo-tools>div { display:grid; }
+.slot-debug-panel .utility-button { justify-content:center; padding:8px; }
+.slot-debug-panel #bonus-preview { min-height:44px; }
+.slot-debug[inert] { opacity:.4; }
+.slot-debug summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+@media(max-width:650px) {
+ body:not([data-view="home"]) .game-shell { min-height:100svh; padding:0 10px env(safe-area-inset-bottom); display:flex; flex-direction:column; }
+ body:not([data-view="home"]) .topbar { min-height:56px; gap:8px; flex-shrink:0; }
+ body:not([data-view="home"]) .toolbar { gap:5px; }
+ body:not([data-view="home"]) .icon-button,body:not([data-view="home"]) .audio-settings>summary { width:40px; height:44px; }
+ body:not([data-view="home"]) .game-navigation { margin-top:0; min-height:32px; align-items:center; font-size:10px; }
+ body:not([data-view="home"]) .game-navigation a { padding:6px 10px; border:0; }
+ body:not([data-view="home"]) .footer { margin-top:auto; padding:10px 0 6px; font-size:9px; line-height:1.2; border:0; }
+ .utility-row,.orbital-utility,.race-utility { padding:0; margin:0; }
+ .audio-mixer { right:-45px; padding:16px; }
+
+ body[data-view="penalties"] .penalty-heading { padding:10px 0 12px; gap:8px; }
+ body[data-view="penalties"] .penalty-heading h1 { font-size:clamp(21px,5.3vw,30px); }
+ body[data-view="penalties"] .feature-strip { padding:9px 0; font-size:7px; }
+ body[data-view="penalties"] .penalty-console { grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr); padding:12px; gap:10px; }
+ body[data-view="penalties"] .penalty-shoot { width:86px; height:82px; gap:4px; }
+ .penalty-shoot .metric-unit { display:none; }
+ .penalty-wallet { padding-left:9px; }
+ .penalty-wallet strong { font-size:19px; }
+ .penalty-result { margin:8px 0; }
+ body[data-view="penalties"] #penalty-canvas { height:var(--mobile-stage-height,calc(100svh - 332px)); min-height:240px; aspect-ratio:auto; }
+
+ .orbital-heading { margin:10px 0 12px; gap:8px; }
+ .orbital-heading h1 { font-size:29px; }
+ .orbital-heading p { font-size:8px; }
+ .orbital-canvas { height:var(--mobile-stage-height,calc(100svh - 330px)); min-height:240px; aspect-ratio:auto; }
+ .orbital-console { grid-template-columns:repeat(3,minmax(0,1fr)); padding:12px; gap:10px 8px; }
+ .orbital-wallet { grid-column:auto; display:grid; gap:7px; }
+ .orbital-wallet strong { font-size:20px; }
+ .orbital-console label { gap:7px; }
+ .orbital-console .metric-label { font-size:8px; letter-spacing:.06em; }
+ .orbital-console select { min-height:44px; padding:7px 4px; font-size:13px; }
+ .orbital-action { min-height:48px; }
+ .orbital-status { margin:9px 2px; font-size:10px; }
+ .orbital-game { padding-bottom:0; }
+
+ .race-heading { padding:6px 0 10px; }
+ .race-heading h1 { font-size:24px; }
+ .race-canvas { height:var(--mobile-stage-height,auto); aspect-ratio:480/620; }
+ .race-select-title { margin:9px 0 6px; font-size:9px; }
+ .race-runners { grid-template-columns:repeat(6,minmax(98px,1fr)); gap:6px; overflow-x:auto; padding-bottom:5px; scrollbar-width:thin; scroll-snap-type:x proximity; }
+ .race-runner { grid-template-rows:42px auto auto 1fr; gap:3px; padding:5px 7px; scroll-snap-align:start; }
+ .race-runner strong { font-size:11px; }.race-runner small { font-size:9px; }.race-odds { font-size:13px; }
+ .race-number { width:19px; height:19px; font-size:11px; }
+ .race-console { padding:8px; gap:8px; margin-top:7px; }
+ .race-console select,.race-action { min-height:44px; }
+ .race-status { margin:7px 0; font-size:10px; }
+
+ body[data-view="slot"] .slot { width:100%; flex:1; display:flex; flex-direction:column; }
+ .game-heading { padding:9px 0 12px; }
+ .game-heading h1 { margin-top:5px; font-size:36px; }
+ .game-heading .eyebrow { font-size:8px; letter-spacing:2px; }
+ .heading-orbit { width:190px; height:55px; }
+ .feature-strip { padding-bottom:9px; }
+ body[data-view="slot"] .machine { display:flex; flex-direction:column; justify-content:center; min-height:var(--mobile-stage-height,320px); }
+ .machine-top { flex-shrink:0; }
+ .machine-bottom { padding-bottom:5px; }
+ .controls { margin-top:10px; padding:12px; gap:7px 4px; flex-shrink:0; }
+ .credit-summary { gap:12px; }
+ .metric strong { font-size:24px; }
+ .spin-stack { height:132px; }
+ .utility-row { padding:0; }
+}
