@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+ <defs>
+  <radialGradient id="space"><stop stop-color="#18374a"/><stop offset="1" stop-color="#040a14"/></radialGradient>
+  <radialGradient id="planet" cx=".7" cy=".15"><stop stop-color="#549ca5"/><stop offset=".38" stop-color="#23475d"/><stop offset=".75" stop-color="#102238"/><stop offset="1" stop-color="#070e1c"/></radialGradient>
+  <linearGradient id="hull" x2="0" y2="1"><stop stop-color="#faf9ed"/><stop offset=".45" stop-color="#97b2be"/><stop offset="1" stop-color="#334c61"/></linearGradient>
+  <linearGradient id="wake"><stop stop-color="#79f9dc" stop-opacity="0"/><stop offset="1" stop-color="#79f9dc"/></linearGradient>
+ </defs>
+ <path fill="url(#space)" d="M0 0h1600v1000H0z"/>
+ <g fill="#c2e1eb"><circle cx="143" cy="122" r="2"/><circle cx="491" cy="73" r="1"/><circle cx="1274" cy="101" r="2"/><circle cx="1090" cy="330" r="1"/><circle cx="748" cy="230" r="2"/><circle cx="329" cy="413" r="1"/><circle cx="1411" cy="589" r="2"/><circle cx="985" cy="743" r="1"/><circle cx="1221" cy="855" r="1"/><circle cx="58" cy="570" r="1"/><circle cx="1418" cy="317" r="1"/></g>
+ <circle cx="365" cy="1020" r="600" fill="url(#planet)" stroke="#7ce0de" stroke-opacity=".3" stroke-width="3"/>
+ <path d="M-100 730Q250 220 850 670" fill="none" stroke="#c7f3e4" stroke-opacity=".1" stroke-width="1"/>
+ <path d="M-120 790Q220 220 920 670" fill="none" stroke="#c7f3e4" stroke-opacity=".08" stroke-width="1"/>
+ <g transform="translate(1120 352) rotate(-27)">
+  <path d="M-630 0H-65" stroke="url(#wake)" stroke-width="3"/>
+  <path d="m-50-13-140 13 140 13" fill="#75f6dd" opacity=".4"/>
+  <path d="m-47-13-14-40 46 30 67 8Q105 0 52 15l-67 8-46 30 14-40Z" fill="url(#hull)"/>
+  <path d="m-34-6 75-5 24 11-24 11-75-5Z" fill="#254b64"/>
+  <ellipse cx="28" rx="18" ry="7" fill="#a3ffe6"/>
+  <path d="m-56-47 31 23m-31 71 31-23" stroke="#ffa56b" stroke-width="5"/>
+ </g>
+ <circle cx="1320" cy="690" r="120" fill="none" stroke="#bddfef" stroke-opacity=".08"/>
+ <circle cx="1320" cy="690" r="124" fill="none" stroke="#bddfef" stroke-opacity=".04"/>
+</svg>

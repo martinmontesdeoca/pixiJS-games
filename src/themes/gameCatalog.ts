@@ -10,6 +10,7 @@ const fields = { id: identifier, title: message, description: message, category:
 const game = z.discriminatedUnion('kind', [
   z.object({ ...fields, kind: z.literal('slot'), themeId: identifier, symbols: z.array(image).length(3) }).strict(),
   z.object({ ...fields, kind: z.literal('penalties') }).strict(),
+  z.object({ ...fields, kind: z.literal('orbital') }).strict(),
 ]);
 export const gameCatalogSchema = z.object({ version: z.literal(1), games: z.array(game).min(1).max(20) }).strict()
   .refine((catalog) => new Set(catalog.games.map((entry) => entry.id)).size === catalog.games.length, 'Duplicate games');

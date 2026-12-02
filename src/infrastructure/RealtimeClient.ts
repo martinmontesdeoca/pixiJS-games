@@ -71,7 +71,7 @@ export class RealtimeClient {
       this.lastMessage = Date.now();
       socket.onopen = () => {
         if (!this.disposed && this.socket === socket) {
-          socket.send(JSON.stringify({ version: 1, type: 'authenticate', ticket: ticket.ticket }));
+          socket.send(JSON.stringify({ version: 1, type: 'authenticate', ticket: ticket.ticket, supportsSessionRefresh: true }));
         }
       };
       socket.onmessage = (event) => {
@@ -86,6 +86,7 @@ export class RealtimeClient {
             this.onState('connected');
             this.onSync();
           }
+          if (message.type === 'session.refresh') this.onSync();
           if (message.type === 'session.changed' && message.revision > this.revision) {
             this.revision = message.revision;
             // Includes gaps: always recover the authoritative snapshot instead of applying deltas.

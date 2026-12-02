@@ -4,6 +4,7 @@ import './presentation/ui/ambient.css';
 import './presentation/ui/audio.css';
 import './presentation/penalties/penalties.css';
 import './presentation/home/home.css';
+import './presentation/orbital/orbital.css';
 import './presentation/ui/startup.css';
 import { gameRoute } from './application/gameNavigation';
 import { element } from './presentation/ui/dom';
@@ -16,7 +17,7 @@ const startup = route.kind === 'home' ? undefined : new StartupScreen(() => loca
 const credits = new AssetCredits();
 document.body.dataset['view'] = route.kind;
 for (const [id, visible] of [['home-root', route.kind === 'home'], ['slot-root', route.kind === 'slot'],
-  ['penalty-root', route.kind === 'penalties'], ['home-toolbar', route.kind === 'home'],
+  ['penalty-root', route.kind === 'penalties'], ['orbital-root', route.kind === 'orbital'], ['home-toolbar', route.kind === 'home'],
   ['game-toolbar', route.kind !== 'home'], ['game-navigation', route.kind !== 'home'],
   ['penalty-wardrobe-open', route.kind === 'penalties']] as const) {
   element(id, HTMLElement).hidden = !visible;
@@ -26,6 +27,11 @@ async function bootstrap(): Promise<() => void> {
   if (route.kind === 'home') return (await import('./bootstrap/home')).bootstrapHome();
   // No renderer, game assets, audio graph or session is constructed for the Home.
   const { GameShell } = await import('./bootstrap/GameShell');
+  if (route.kind === 'orbital') {
+    const shell = await GameShell.createOrbital();
+    try { return await (await import('./bootstrap/orbital')).bootstrapOrbital(shell, startup); }
+    catch (error) { shell.destroy(); throw error; }
+  }
   if (route.kind === 'penalties') {
     const shell = await GameShell.createPenalties();
     try { return await (await import('./bootstrap/penalties')).bootstrapPenalties(shell, startup); }
@@ -43,7 +49,7 @@ void bootstrap().then((stop) => { if (disposed) stop(); else cleanup = stop; }).
   if (disposed) return;
   console.error('Page initialization failed', error);
   startup?.failed();
-  const target = element(route.kind === 'home' ? 'home-error' : route.kind === 'penalties' ? 'penalty-error' : 'error', HTMLElement);
+  const target = element(route.kind === 'orbital' ? 'orbital-error' : route.kind === 'home' ? 'home-error' : route.kind === 'penalties' ? 'penalty-error' : 'error', HTMLElement);
   target.hidden = false; target.textContent = new Localizer().t('error.start');
   element('loading', HTMLElement).hidden = true;
 });

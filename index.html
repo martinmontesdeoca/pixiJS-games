@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070b21" />
-    <meta name="description" content="VAULT GAMES: Neon Vault, Solar Temple y Penales. Tres experiencias HTML5 con créditos ficticios." />
+    <meta name="description" content="VAULT GAMES: Neon Vault, Solar Temple, Penales y Orbital. Cuatro experiencias HTML5 con créditos ficticios." />
     <title>VAULT GAMES · Juegos</title>
     <link rel="icon" type="image/svg+xml" href="/themes/neon-vault/scatter.svg" />
   </head>
@@ -139,6 +139,19 @@
         </dialog>
         <p id="penalty-error" class="error-message" role="alert" hidden></p><a id="penalty-bonus-link" class="text-button" href="/?game=slot" data-i18n="penalty.bonusPending" hidden>Terminá el bono del slot antes de patear.</a>
         <div class="utility-row"><button id="penalty-history" class="text-button utility-button" data-i18n="static.history">Historial de rondas</button><button id="penalty-recover" hidden disabled class="text-button utility-button" data-i18n="static.recover">Recuperar ronda</button></div>
+      </section>
+
+      <section id="orbital-root" class="orbital-game" aria-labelledby="orbital-title" hidden>
+        <header class="orbital-heading"><div><h1 id="orbital-title">ORBITAL</h1><p data-i18n="orbital.subtitle">ENCONTRÁ TU PUNTO DE RETORNO</p></div><span class="orbital-sector" data-i18n="orbital.sector">SECTOR 07 / ÓRBITA BAJA</span></header>
+        <div id="orbital-stage" class="orbital-stage" data-outcome="idle"><div id="orbital-canvas" class="orbital-canvas"></div><div class="orbital-instruments"><span class="orbital-telemetry" data-i18n="orbital.telemetry">TELEMETRÍA DE VUELO</span><strong id="orbital-multiplier" class="orbital-multiplier">1,00×</strong></div><p id="orbital-result" class="orbital-result" role="status" hidden></p></div>
+        <div class="orbital-console">
+          <div class="orbital-wallet"><span class="metric-label" data-i18n="static.credits">CRÉDITOS</span><strong id="orbital-balance">—</strong></div>
+          <label for="orbital-bet"><span class="metric-label" data-i18n="static.totalBet">APUESTA TOTAL</span><select id="orbital-bet" disabled></select></label>
+          <label for="orbital-auto"><span class="metric-label" data-i18n="orbital.auto">RETIRO AUTOMÁTICO</span><select id="orbital-auto" disabled></select></label>
+          <button id="orbital-launch" type="button" class="orbital-action" data-i18n="orbital.launch" disabled>DESPEGAR</button><button id="orbital-cashout" type="button" class="orbital-action orbital-cashout" data-i18n="orbital.cashout" hidden disabled>RETIRAR</button>
+        </div>
+        <p id="orbital-status" class="orbital-status" role="status"></p><p id="orbital-error" class="error-message" role="alert" hidden></p><a id="orbital-bonus-link" class="text-button" href="/?game=slot" data-i18n="orbital.bonusPending" hidden>Terminá el bono del slot antes de despegar.</a>
+        <div class="orbital-utility"><button id="orbital-history" type="button" class="text-button" data-i18n="static.history">Historial de rondas</button><button id="orbital-recover" type="button" class="text-button" data-i18n="static.recover" hidden>Recuperar ronda</button></div>
       </section>
 
       <footer class="footer"><span id="connection-status" role="status" data-i18n="home.footer">VAULT GAMES</span></footer>

@@ -11,7 +11,7 @@ export class ApiError extends Error {
   }
 }
 
-/** Cookie transport shared by both games; it never decides outcomes or balances. */
+/** Cookie transport shared by the games; it never decides outcomes or balances. */
 export class JsonHttpClient {
   private readonly pending = new Set<AbortController>();
   private readonly lifetime = new AbortController();

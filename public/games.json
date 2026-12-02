@@ -42,6 +42,16 @@
       "detail": "home.penalties.detail",
       "accent": "#b9ef50",
       "artwork": "/themes/home/football.webp"
+    },
+    {
+      "id": "orbital",
+      "kind": "orbital",
+      "title": "home.orbital.title",
+      "description": "home.orbital.description",
+      "category": "home.crash",
+      "detail": "home.orbital.detail",
+      "accent": "#9ff5df",
+      "artwork": "/themes/orbital/background.svg"
     }
   ]
 }

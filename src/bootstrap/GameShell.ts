@@ -10,6 +10,8 @@ import type { LocaleEntry } from '../localization/schema';
 import type { VolumeChannel } from '../themes/soundSchema';
 import { localizeDom } from '../presentation/ui/localizeDom';
 import { selectThemePath } from '../themes/selectTheme';
+import { OrbitalThemeLoader } from '../themes/OrbitalThemeLoader';
+import type { OrbitalTheme } from '../themes/OrbitalThemeLoader';
 import { PenaltyThemeLoader } from '../themes/PenaltyThemeLoader';
 import type { PenaltyTheme } from '../themes/penaltyTheme';
 import type { ShellTheme, ThemeEntry, ThemeResources } from '../themes/ThemeResources';
@@ -24,9 +26,9 @@ interface ShellView<T extends ShellTheme> {
   showError(message: string): void;
 }
 interface GameHooks<T extends ShellTheme> { canChange(): boolean; applyTheme(theme: T): void; localeChanged(): void; themeChanged?(theme: T): void }
-interface ShellOptions { themeId?: string; themeStorageKey?: 'slot.theme' | 'penalties.theme' }
+interface ShellOptions { themeId?: string; themeStorageKey?: 'slot.theme' | 'penalties.theme' | 'orbital.theme' }
 
-/** Shared preferences, assets and audio lifecycle for both game composition roots. */
+/** Shared preferences, assets and audio lifecycle for the game composition roots. */
 export class GameShell<T extends ShellTheme = Theme> {
   private readonly localeLoader = new LocaleLoader();
   private readonly preferences = new PlayerPreferences({ getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) });
@@ -42,6 +44,7 @@ export class GameShell<T extends ShellTheme = Theme> {
     private currentPath: string, private readonly preference: ThemePreference, private readonly loader: ThemeResources<T>) {}
 
   static create(options: ShellOptions = {}): Promise<GameShell> { return this.initialize(new ThemeLoader(), options); }
+  static createOrbital(): Promise<GameShell<OrbitalTheme>> { return this.initialize(new OrbitalThemeLoader(), { themeId: 'orbital', themeStorageKey: 'orbital.theme' }); }
   static createPenalties(): Promise<GameShell<PenaltyTheme>> {
     return this.initialize(new PenaltyThemeLoader(), { themeStorageKey: 'penalties.theme' });
   }
