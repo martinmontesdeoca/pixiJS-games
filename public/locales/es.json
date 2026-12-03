@@ -9,6 +9,7 @@
     "credits.close": "Cerrar créditos",
     "penalty.closeWardrobe": "Cerrar uniformes",
     "startup.title": "Cargando juego",
+    "startup.homeTitle": "Cargando inicio",
     "startup.error": "No pudimos completar la carga. Podés reintentar sin perder tu ronda confirmada.",
     "startup.retry": "Reintentar",
     "menu.language": "Idioma",

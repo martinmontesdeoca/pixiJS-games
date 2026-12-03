@@ -11,6 +11,10 @@ import { GameModeNavigation } from './integration/GameModeNavigation';
 
 const route = gameRoute(location.search);
 const modeNavigation = new GameModeNavigation(route);
+const startupTitleKey = route.kind === 'home' ? 'startup.homeTitle' : 'startup.title';
+const startupTitle = element('startup-title', HTMLElement);
+startupTitle.dataset['i18n'] = startupTitleKey;
+startupTitle.textContent = new Localizer().t(startupTitleKey);
 const startup = new StartupScreen(() => location.reload(),
   () => modeNavigation.bridge?.ready(), () => modeNavigation.bridge?.fail(), { realtime: route.kind !== 'home' });
 const credits = new AssetCredits();

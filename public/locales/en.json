@@ -9,6 +9,7 @@
     "credits.close": "Close credits",
     "penalty.closeWardrobe": "Close uniforms",
     "startup.title": "Loading game",
+    "startup.homeTitle": "Loading Home",
     "startup.error": "We couldn't finish loading. Retry without losing your confirmed round.",
     "startup.retry": "Retry",
     "menu.language": "Language",
