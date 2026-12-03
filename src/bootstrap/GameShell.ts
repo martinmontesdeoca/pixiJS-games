@@ -121,6 +121,7 @@ export class GameShell<T extends ShellTheme = Theme> {
       if (this.disposed) return;
       this.i18n.activate(next); localizeDom(this.i18n); this.view?.refreshLocale(); this.hooks.localeChanged();
       this.settings = { ...this.settings, language: code }; this.preferences.save(this.settings);
+      this.host?.localeChanged(code);
     } catch { failure = this.i18n.t('error.language'); }
     finally {
       this.busy = false;
@@ -143,6 +144,7 @@ export class GameShell<T extends ShellTheme = Theme> {
   }
   private persistSound(enabled: boolean): void {
     this.view?.setSound(enabled); this.settings = { ...this.settings, soundEnabled: enabled }; this.preferences.save(this.settings);
+    this.host?.audioChanged(enabled);
   }
   volume(channel: VolumeChannel, volume: number): void {
     this.sound.setVolume(channel, volume);

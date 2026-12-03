@@ -15,6 +15,8 @@ Messages are bounded JSON strings, at most 2,048 characters, validated by `share
 | Host → game | `audio.mute` | Disable audio through the existing preferences/controller path, when allowed by game state. Enabling audio remains a gesture in the game. |
 | Host → game | `locale.set` | Request a supported locale, when allowed by game state. |
 | Game → host | `game.ack` | Correlate the command sequence with applied/busy/unsupported/unavailable/failed. |
+| Game → host | `game.audio.changed` | Report the enabled state after an audio preference is applied, including changes made inside the game. |
+| Game → host | `game.locale.changed` | Report an applied locale change. The parent updates its own language without sending an echo command. |
 | Game → host | `game.exit` | Ask the parent to open the direct game or Home. |
 | Game → host | `game.navigate` | Ask the parent to switch to another validated game route, such as a pending slot bonus, retaining integration mode. No arbitrary URL is accepted. |
 | Game → host | `game.failed` | Startup failed; the parent offers the direct link. A later successful recovery can announce readiness again. |
@@ -22,6 +24,8 @@ Messages are bounded JSON strings, at most 2,048 characters, validated by `share
 `MessageInbox` checks exact origin **and** the expected parent/contentWindow, direction-specific schema, connection and increasing sequence. Unknown fields, non-string/oversized messages, wrong versions, duplicates and older sequences are discarded. Gaps are acceptable for these cosmetic messages; economic state never travels over this channel. A per-window budget bounds processing at 20 messages per second. The parent permits one command at a time; the game independently rejects concurrent work as busy. Timeouts are 35 seconds for startup and 10 seconds for an acknowledgement. The visible diagnostic log holds only 20 entries and contains no credentials or server payloads.
 
 The bridge is injected into the shared shell through `GameHostPort`. Scene code does not depend on parent DOM or call a host global. Listeners, command timers and shell bindings have explicit owners and cleanup.
+
+The host toolbar generates `audio.mute` / `locale.set` followed by a correlated `game.ack`. Controls inside the game generate `game.audio.changed` / `game.locale.changed` notifications; they do not fabricate a host command or acknowledgement. The diagnostic log displays payload details for these cosmetic events and automatically follows the latest entry. The parent serializes locale loads and does not send a command back in response to a notification.
 
 ## Origin, CSP and sandbox
 

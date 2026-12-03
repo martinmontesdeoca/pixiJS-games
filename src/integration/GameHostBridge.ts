@@ -33,6 +33,8 @@ export class GameHostBridge implements GameHostPort {
     this.send({ type: 'game.exit', payload: { destination } });
   }
   navigate(route: PlayRoute): void { this.send({ type: 'game.navigate', payload: { route } }); }
+  audioChanged(enabled: boolean): void { this.send({ type: 'game.audio.changed', payload: { enabled } }); }
+  localeChanged(code: string): void { this.send({ type: 'game.locale.changed', payload: { code } }); }
   destroy(): void { this.disposed = true; this.events.abort(); this.controls = undefined; }
   private async receive(message: HostMessage): Promise<void> {
     if (message.type === 'host.connect') { this.connectionId = message.connectionId; this.publishState(); return; }
