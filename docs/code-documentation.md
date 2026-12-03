@@ -24,4 +24,8 @@ El ejemplo ilustra la sintaxis, no una firma nueva del protocolo. Los tipos ya e
 
 Se documentaron especialmente los puertos de juego/persistencia, los controladores de rondas, la política HTTP y el ciclo de vida WebSocket. No se añadieron comentarios mecánicos a todos los métodos privados.
 
+## Documentar una funcionalidad completa
+
+TSDoc/JSDoc explica contratos y motivos cerca del código. El [flujo de desarrollo](feature-development.md) registra además problema, criterios de aceptación, alternativas, implementación, fallos y evidencia de validación. Los [casos de funcionalidades](features/README.md) muestran esa estructura aplicada al bono, recuperación y carga/idioma. No duplicar todo el protocolo en comentarios ni presentar estudios retrospectivos como especificaciones históricas previas.
+
 Referencias: [TSDoc: resumen y remarks](https://tsdoc.org/pages/tags/remarks/), [TypeScript: JSDoc](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html).
