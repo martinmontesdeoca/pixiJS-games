@@ -1,6 +1,6 @@
 # Inicio y selección de juegos
 
-La raíz `/` abre la Home con cuatro experiencias: Neon Vault, Solar Temple, Penales y Orbital. Los dos slots comparten reglas y motor; el fútbol tiene su propia composición y presentación. Cada tarjeta es un enlace HTML completo, utilizable con teclado, clic central y navegación del navegador.
+La raíz `/` abre la Home con cinco experiencias: Neon Vault, Solar Temple, Penales, Orbital y Royal Raceway. Los dos slots comparten reglas y motor; las otras experiencias tienen su propia composición y presentación. Cada tarjeta es un enlace HTML completo, utilizable con teclado, clic central y navegación del navegador.
 
 | Página | Ruta |
 | --- | --- |
@@ -8,13 +8,17 @@ La raíz `/` abre la Home con cuatro experiencias: Neon Vault, Solar Temple, Pen
 | Neon Vault | `/?game=slot&theme=neon-vault` |
 | Solar Temple | `/?game=slot&theme=solar-temple` |
 | Penales | `/?game=penalties` |
+| Orbital | `/?game=orbital` |
+| Royal Raceway | `/?game=racing` |
 | Último tema de slot / bono pendiente | `/?game=slot` |
 
 Las rutas desconocidas muestran la Home. El enlace directo antiguo de fútbol se conserva. La raíz deja de arrancar automáticamente el slot. Desde cada juego, **Todos los juegos** o el logo llevan al inicio. La navegación no crea apuestas ni cambia la resolución de una ronda: al volver se recupera el estado del servidor, incluido un bono pendiente. El enlace de bono pendiente del fútbol apunta al slot.
 
 ## Composición y recursos
 
-`main.ts` elige la página y carga su bootstrap con importación dinámica. La Home usa DOM, catálogo y localización; no construye `GameShell`, renderer, grafo de audio, cliente de sesión ni WebSocket. El slot se extrajo de `main.ts` a `bootstrap/slot.ts`, conservando sus colaboradores y limpieza. Fútbol mantiene `bootstrap/penalties.ts`. El adaptador oficial de Pixi sin eval se importa al arrancar cualquiera de los juegos.
+`main.ts` elige la página y carga su bootstrap con importación dinámica. La Home usa DOM, catálogo, localización y una lectura REST del saldo compartido; no construye `GameShell`, renderer, grafo de audio ni WebSocket. El slot se extrajo de `main.ts` a `bootstrap/slot.ts`, conservando sus colaboradores y limpieza. Fútbol mantiene `bootstrap/penalties.ts`. El adaptador oficial de Pixi sin eval se importa al arrancar cualquiera de los juegos.
+
+La pantalla compartida de carga permanece visible y deja el contenido inerte hasta que el catálogo y el idioma estén listos y `HomeWallet` reciba un saldo confirmado. Para Home no se exige realtime; los juegos mantienen su requisito de conexión autenticada y sincronización final. Un error de saldo muestra Reintentar sin revelar las tarjetas como disponibles. Las actualizaciones posteriores del saldo se hacen en la propia Home, sin volver a bloquear toda la pantalla.
 
 `public/games.json` define las tarjetas: identificador, clase de juego, tema de slot, claves de traducción, imágenes y acento. `gameCatalogSchema` valida versión, tipos, rutas locales, identificadores únicos y claves de localización. El arranque comprueba que los temas declarados existan en el catálogo. Los destinos se construyen por tipo de juego; el manifiesto no admite handlers ni URLs de scripts. El contenido se renderiza con `textContent` y APIs DOM, sin interpolar HTML.
 

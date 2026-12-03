@@ -15,7 +15,7 @@ export class StartupScreen implements StartupObserver {
   get complete(): boolean { return this.finished; }
 
   constructor(onRetry: () => void, private readonly onReady: () => void = () => undefined,
-    private readonly onFailure: () => void = () => undefined) {
+    private readonly onFailure: () => void = () => undefined, private readonly requirements: { readonly realtime: boolean } = { realtime: true }) {
     this.root.hidden = false;
     this.root.dataset['state'] = 'loading';
     this.root.setAttribute('aria-busy', 'true');
@@ -25,9 +25,9 @@ export class StartupScreen implements StartupObserver {
     this.timeout = setTimeout(() => this.failed(), STARTUP_TIMEOUT_MS);
   }
 
-  // Realtime authentication triggers a final REST sync; wait for that ready state,
-  // so removing the screen never reveals controls still marked as recovering.
-  sessionReady(): void { if (this.connected && !this.finished) { this.destroy(); this.onReady(); } }
+  // Playable games require authenticated realtime and its final REST sync.
+  // Home only reads the shared wallet; it must not open a socket to finish loading.
+  sessionReady(): void { if ((!this.requirements.realtime || this.connected) && !this.finished) { this.destroy(); this.onReady(); } }
   connection(connected: boolean): void { this.connected = connected; }
   failed(): void {
     if (this.finished || this.root.dataset['state'] === 'error') return;

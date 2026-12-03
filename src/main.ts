@@ -11,8 +11,8 @@ import { GameModeNavigation } from './integration/GameModeNavigation';
 
 const route = gameRoute(location.search);
 const modeNavigation = new GameModeNavigation(route);
-const startup = route.kind === 'home' ? undefined : new StartupScreen(() => location.reload(),
-  () => modeNavigation.bridge?.ready(), () => modeNavigation.bridge?.fail());
+const startup = new StartupScreen(() => location.reload(),
+  () => modeNavigation.bridge?.ready(), () => modeNavigation.bridge?.fail(), { realtime: route.kind !== 'home' });
 const credits = new AssetCredits();
 const startupTransport = route.kind === 'home' ? undefined : new StartupTransport(SESSION_PATHS[route.kind]);
 document.body.dataset['view'] = route.kind;
@@ -26,7 +26,7 @@ for (const [id, visible] of [['home-root', route.kind === 'home'], ['slot-root',
 element('app-content', HTMLElement).hidden = false;
 
 async function bootstrap(): Promise<() => void> {
-  if (route.kind === 'home') return (await import('./bootstrap/home')).bootstrapHome();
+  if (route.kind === 'home') return (await import('./bootstrap/home')).bootstrapHome(startup);
   // Home reads the shared wallet without constructing a renderer, game assets or an audio graph.
   const { GameShell } = await import('./bootstrap/GameShell');
   if (route.kind === 'racing') {

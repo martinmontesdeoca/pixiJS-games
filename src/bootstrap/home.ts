@@ -7,8 +7,9 @@ import { LocaleLoader } from '../localization/LocaleLoader';
 import { localizeDom } from '../presentation/ui/localizeDom';
 import { HomeWallet } from '../application/HomeWallet';
 import { HttpGameClient } from '../infrastructure/HttpGameClient';
+import type { StartupObserver } from '../application/StartupObserver';
 
-export async function bootstrapHome(): Promise<() => void> {
+export async function bootstrapHome(startup?: Pick<StartupObserver, 'sessionReady' | 'failed'>): Promise<() => void> {
   const preferences = new PlayerPreferences({ getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) });
   let settings = preferences.read();
   const loader = new LocaleLoader();
@@ -25,7 +26,11 @@ export async function bootstrapHome(): Promise<() => void> {
   let disposed = false, busy = false;
   const view = new HomePage(catalog.games, i18n, locales.languages, (code) => { void changeLanguage(code); });
   const events = new AbortController();
-  const wallet = new HomeWallet(new HttpGameClient(), (state) => view.setWallet(state));
+  const wallet = new HomeWallet(new HttpGameClient(), (state) => {
+    view.setWallet(state);
+    if (state.status === 'ready') startup?.sessionReady();
+    else if (state.status === 'unavailable') startup?.failed();
+  });
   const refreshWallet = (): void => { if (!document.hidden) void wallet.refresh(); };
   refreshWallet();
   document.addEventListener('visibilitychange', refreshWallet, { signal: events.signal });
