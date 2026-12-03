@@ -7,7 +7,7 @@ export class SlotViewport {
   private stretch = 0;
   constructor(host: HTMLElement, resize: (width: number, height: number) => void, world: Container, reels: readonly Reel[]) {
     const layout = (): void => {
-      const stretch = host.clientWidth <= 630 ? 1.5 : 1;
+      const stretch = matchMedia('(max-width:650px)').matches ? 1.5 : 1;
       if (stretch === this.stretch) return;
       this.stretch = stretch; resize(1000, 500 * stretch); world.scale.y = stretch;
       host.style.aspectRatio = `1000/${500 * stretch}`;

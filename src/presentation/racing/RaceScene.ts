@@ -28,7 +28,7 @@ export class RaceScene {
     host.append(this.app.canvas); this.app.canvas.setAttribute('aria-hidden', 'true');
     this.app.canvas.style.width = '100%'; this.app.canvas.style.height = '100%';
     const layout = (): void => {
-      const mobile = host.clientWidth <= 630 && host.clientHeight > 0;
+      const mobile = matchMedia('(max-width:650px)').matches && host.clientHeight > 0;
       const width = mobile ? Math.max(560, Math.round(620 * host.clientWidth / host.clientHeight)) : 1000;
       const height = mobile ? Math.max(620, Math.round(width * host.clientHeight / host.clientWidth)) : 620;
       this.app.renderer.resize(width, height); this.visual.resize(width, height);

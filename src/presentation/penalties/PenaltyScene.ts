@@ -103,7 +103,8 @@ export class PenaltyScene {
     this.app.destroy(true, { children: true });
   }
   private layout(): void {
-    const viewport = penaltyViewport(this.visual.width, this.visual.height, this.host?.clientWidth ?? 0, this.host?.clientHeight ?? 0);
+    const viewport = penaltyViewport(this.visual.width, this.visual.height, this.host?.clientWidth ?? 0, this.host?.clientHeight ?? 0,
+      matchMedia('(max-width:650px)').matches);
     this.app.renderer.resize(viewport.width, viewport.height); this.world.x = -viewport.offsetX;
     this.visual.resize?.(viewport.height);
     // autoDensity writes pixel dimensions during resize; keep the CSS viewport responsive.

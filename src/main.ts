@@ -3,7 +3,7 @@ import { element } from './presentation/ui/dom';
 import { Localizer } from './localization/Localizer';
 import { StartupScreen } from './presentation/ui/StartupScreen';
 import { AssetCredits } from './presentation/ui/AssetCredits';
-import { MobileGameLayout } from './presentation/ui/MobileGameLayout';
+import { GameViewportLayout } from './presentation/ui/GameViewportLayout';
 import { StartupTransport } from './infrastructure/StartupTransport';
 import { SESSION_PATHS } from '../shared/realtime';
 import { prepareGame } from './bootstrap/prepareGame';
@@ -45,7 +45,7 @@ const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined;
 void bootstrap().then((stop) => {
   if (disposed) { stop(); return; }
   cleanup = stop;
-  const layout = route.kind === 'home' ? undefined : new MobileGameLayout(route.kind);
+  const layout = route.kind === 'home' ? undefined : new GameViewportLayout(route.kind);
   cleanup = () => { layout?.destroy(); stop(); };
 }).catch((error: unknown) => {
   startupTransport?.destroy();

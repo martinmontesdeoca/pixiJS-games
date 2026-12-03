@@ -1,0 +1,86 @@
+/* Fit the authored scenes to the available height, retaining normal page overflow for errors. */
+@media(min-width:651px) {
+ body:not([data-view="home"]) .game-shell { padding-top:0; padding-bottom:0; }
+ body:not([data-view="home"]) .topbar { min-height:58px; }
+ body:not([data-view="home"]) .game-navigation { margin-top:0; min-height:32px; align-items:center; }
+ body:not([data-view="home"]) .game-navigation a { padding:5px 12px; font-size:11px; }
+ body:not([data-view="home"]) .footer { margin:6px 0 0; padding:5px 0; font-size:10px; }
+ #slot-root,#penalty-root,#orbital-root,#race-root { width:min(100%,var(--desktop-game-width,100%)); margin-inline:auto; }
+ #slot-root { width:min(100%,max(480px,var(--desktop-game-width,100%))); }
+ .game-heading { padding:8px 0 10px; }
+ .game-heading h1 { font-size:36px; margin:5px 0 0; }
+ .game-heading .eyebrow { font-size:8px; }
+ .heading-orbit { height:65px; }
+ .feature-strip { padding-bottom:8px; }
+ .machine-top { height:20px; }
+ .machine-bottom { padding-bottom:6px; }
+ .controls { grid-template-areas:'summary summary summary' 'bet spin autoplay'; grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr); gap:6px 12px; margin-top:10px; padding:10px 18px; }
+ .credit-summary { flex-direction:row; gap:10px; }
+ .credit-summary .metric { flex-direction:row; align-items:baseline; gap:6px; }
+ .credit-summary .win { text-align:right; }
+ .controls .metric-label { font-size:10px; }
+ .controls .metric strong { font-size:23px; }
+ .spin-stack { width:116px; height:126px; }
+ .spin-button { --dial-size:116px; padding:10px; }
+ .spin-glyph { width:36px; height:36px; }
+ #spin-label { font-size:10px; }
+ .auto-orb { width:68px; height:68px; min-height:68px; }
+ body[data-view="penalties"] .penalty-heading { padding:8px 0 10px; }
+ body[data-view="penalties"] .penalty-heading h1 { font-size:30px; }
+ .penalty-crest { width:36px; height:44px; }
+ body[data-view="penalties"] .feature-strip { padding:8px 0; }
+ body[data-view="penalties"] .penalty-console { padding:10px 18px; grid-template-columns:1fr 88px 1fr; gap:18px; }
+ body[data-view="penalties"] .penalty-shoot { width:80px; height:80px; }
+ .penalty-stake .metric-unit,.penalty-shoot .metric-unit { display:none; }
+ .penalty-stake select { font-size:18px; }
+ .orbital-game { padding-bottom:0; }
+ .orbital-heading { margin:8px 0 10px; }
+ .orbital-heading h1 { font-size:36px; }
+ .orbital-canvas { height:var(--desktop-stage-height,calc(100dvh - 300px)); }
+ .orbital-console { padding:14px 20px; gap:16px; }
+ .orbital-console .metric-label { font-size:11px; }
+ .orbital-action { min-height:54px; }
+ .orbital-status { margin:8px 4px; }
+ .race-game { display:grid; grid-template-columns:minmax(0,1fr) 240px; column-gap:12px; }
+ .race-heading { grid-column:1/-1; }
+ .race-stage { grid-column:1; grid-row:2; align-self:start; }
+ .race-selection { grid-column:2; grid-row:2; display:flex; flex-direction:column; height:var(--desktop-stage-height,calc(100dvh - 300px)); min-height:0; overflow:hidden; }
+ .race-select-title { margin:0 0 6px; }
+ .race-runners { flex:1; min-height:0; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:6px; }
+ .race-runner { grid-template-rows:minmax(24px,1fr) auto auto auto; padding:5px; gap:2px; }
+ .race-runner strong { font-size:11px; }.race-runner small { font-size:9px; }
+ .race-runner-motion { max-height:100%; }
+ .race-console { grid-column:1/-1; }
+ .race-status,.race-utility,#race-error,#race-bonus-link { grid-column:1/-1; }
+}
+/* Short laptop windows keep touch-size wager controls and a single-row credit summary. */
+@media(min-width:651px) and (max-height:700px) {
+ body:not([data-view="home"]) .topbar { min-height:50px; }
+ body:not([data-view="home"]) .game-navigation { min-height:26px; }
+ #slot-root { width:min(100%,max(360px,var(--desktop-game-width,100%))); }
+ .game-heading { padding:3px 0 6px; }
+ .game-heading h1 { font-size:28px; margin:3px 0 0; }
+ .game-heading .eyebrow { font-size:7px; letter-spacing:1px; }
+ .feature-strip { font-size:7px; letter-spacing:0; gap:8px; padding-bottom:6px; }
+ .feature-strip .bonus-hint { font-size:7px; }
+ .feature-strip b { font-size:10px; }
+ .machine-top { height:16px; font-size:6px; letter-spacing:1px; }
+ .machine-bottom { padding:0 8px 5px; }
+ .machine-bottom>span:first-child { display:none; }
+ .machine-bottom .status { width:100%; font-size:10px; min-height:14px; }
+ .controls { grid-template-areas:'summary summary summary' 'bet spin autoplay'; grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr); padding:7px 10px; gap:5px 10px; margin-top:7px; }
+ .credit-summary { flex-direction:row; gap:8px; }
+ .credit-summary .metric { flex-direction:row; align-items:baseline; gap:6px; }
+ .credit-summary .win { text-align:right; }
+ .controls .metric strong { font-size:18px; }
+ .controls .metric-label { font-size:8px; letter-spacing:.5px; }
+ .spin-stack { width:76px; height:84px; }
+ .spin-button { --dial-size:76px; padding:7px; }
+ .spin-glyph { width:24px; height:24px; }
+ #spin-label { font-size:8px; letter-spacing:.5px; }
+ .spin-shortcut { display:none; }
+ .auto-orb { width:54px; height:54px; min-height:54px; }
+ .auto-orbit { width:20px; height:20px; }
+ .stepper { margin-top:3px; gap:3px 2px; }
+ .stepper strong { font-size:16px; }
+}
