@@ -98,9 +98,13 @@ Los SVG del proyecto son originales y editables. `node scripts/generate-assets.m
 - El cliente hace como máximo un retry automático para fallos transitorios, con espera aleatoria acotada, y reconcilia después con el estado actual. No reintenta errores de validación ni autenticación; tras incertidumbre exige recuperar.
 - Estado privado en `.runtime/demo-state.json`, excluido de Git. Se escribe un archivo temporal y se reemplaza antes de publicar el nuevo snapshot en memoria. No borrar este archivo si se necesita recuperar una sesión.
 - El almacenamiento es para **un solo proceso**, sin garantía de durabilidad ante pérdida de energía ni coordinación entre instancias. No equivale a una base transaccional de producción. Tiene límites de sesiones, historial y operaciones; requiere migración a almacenamiento transaccional para operar a escala.
-- El modo de build aplica CSP por cabecera, sin `unsafe-eval` ni `unsafe-inline`. Se carga el adaptador oficial `pixi.js/unsafe-eval`: pese al nombre, reemplaza la generación dinámica de funciones de Pixi por implementaciones sin eval. El desarrollo de Vite usa su propia política para HMR. El servidor prohíbe embebido (`frame-ancestors 'none'`); aún no se implementó integración de host por `postMessage`.
+- El modo de build aplica CSP por cabecera, sin `unsafe-eval` ni `unsafe-inline`. Se carga el adaptador oficial `pixi.js/unsafe-eval`: pese al nombre, reemplaza la generación dinámica de funciones de Pixi por implementaciones sin eval. El desarrollo de Vite usa su propia política para HMR. Las páginas directas prohíben embebido; solo `/embedded/` permite un contenedor del mismo origen. El puente `postMessage` valida origen, ventana emisora y contrato, sin aceptar operaciones económicas.
 - Un límite de frecuencia en memoria y un payload máximo acotan el servidor demo; no sustituyen protección de infraestructura.
 - En producción deben añadirse identidad real, autorización acordada con RGS, observabilidad, política de retención, almacenamiento transaccional y revisión de seguridad.
+
+## Integración y presentación técnica
+
+Configuración permite alternar entre el juego directo y un [contenedor iframe con postMessage](docs/host-integration.md). El contenedor usa el mismo origen y conserva sesión y recuperación; no demuestra aislamiento de código hostil ni autenticación cross-site. Ver [guía de entrevista](docs/interview-guide.md) y [lista de pruebas móviles](docs/mobile-checklist.md).
 
 ## Rendimiento y verificación
 
@@ -116,7 +120,7 @@ Ver [matemática y RTP](docs/math.md) para probabilidades, contribución del bon
 
 Las animaciones de entrada del bono, impulso de rodillos y apertura de cofres están implementadas con **PixiJS y TypeScript propios**, sin runtime de pago. Se incluyen en desarrollo y en el build público sin parámetros de activación. Spine se retiró por la condición de publicar esta demo sin comprar licencias; esta versión no demuestra integración Spine. Ver [animaciones y licencias](docs/animation.md).
 
-Pendiente para futuras iteraciones: contenedor iframe acordado con backend, CI de regresión visual y profiling en Android/iOS reales. La demo publicada ya usa REST y WebSocket autenticado con Firestore en Netlify; el adaptador PostgreSQL queda como alternativa que requiere su propia configuración. No se anuncia soporte WebGPU.
+Pendiente para futuras iteraciones: integración cross-site acordada con un operador externo, CI de regresión visual y profiling en Android/iOS reales. El contenedor actual demuestra la integración en el mismo origen. La demo publicada ya usa REST y WebSocket autenticado con Firestore en Netlify; el adaptador PostgreSQL queda como alternativa que requiere su propia configuración. No se anuncia soporte WebGPU.
 
 ## Dirección de arte
 
