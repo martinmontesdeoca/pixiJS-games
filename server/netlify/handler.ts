@@ -5,6 +5,8 @@ import { dispatchCommand } from '../commands.js';
 import { productionCsp } from '../http.js';
 import { issueTicket } from '../realtime/tickets.js';
 import { newSessionSchema } from '../../shared/protocol.js';
+import { isSessionPath, SESSION_BOOTSTRAP_HEADER } from '../../shared/realtime.js';
+import { sessionBootstrapHeaders } from '../realtime/sessionBootstrap.js';
 
 export interface RequestQuota { accept(key: string, limit: number): Promise<boolean> }
 
@@ -21,14 +23,17 @@ export function createFunctionHandler(service: RoundService, origin: string, quo
         throw new GameError('FORBIDDEN', 'Origen no permitido.', 403);
       if (!await quota.accept(`ip:${ip}`, 180)) { headers.set('Retry-After', '60'); throw new GameError('RATE_LIMIT', 'Espera un minuto antes de continuar.', 429); }
       const sessionId = request.headers.get('cookie')?.match(/(?:^|;\s*)vault_session=([a-f0-9-]{36})(?:;|$)/)?.[1];
-      if ((path === '/api/session' || path === '/api/penalties/session' || path === '/api/orbital/session' || path === '/api/racing/session') && request.method === 'GET') {
+      if (isSessionPath(path) && request.method === 'GET') {
         let id = sessionId;
         if (!id) {
           if (!await quota.accept(`create:${ip}`, 20)) throw new GameError('RATE_LIMIT', 'Demasiadas sesiones nuevas.', 429);
           id = await service.createSession();
           headers.set('Set-Cookie', `vault_session=${id}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=86400`);
         }
-        return reply(200, await (path === '/api/racing/session' ? service.raceSnapshot(id) : path === '/api/orbital/session' ? service.orbitalSnapshot(id) : path === '/api/penalties/session' ? service.penaltySnapshot(id) : service.snapshot(id)));
+        const snapshot = await (path === '/api/racing/session' ? service.raceSnapshot(id) : path === '/api/orbital/session' ? service.orbitalSnapshot(id) : path === '/api/penalties/session' ? service.penaltySnapshot(id) : service.snapshot(id));
+        const requested = request.headers.get(SESSION_BOOTSTRAP_HEADER) === '1' && request.headers.get('x-game-client') === 'neon-vault-v1';
+        for (const [name, value] of Object.entries(sessionBootstrapHeaders(id, realtime, requested))) headers.set(name, value);
+        return reply(200, snapshot);
       }
       if (!sessionId && path !== '/api/session/new') throw new GameError('SESSION_REQUIRED', 'Carga primero una sesión.', 401);
       if (request.method !== 'POST') throw new GameError('NOT_FOUND', 'Ruta no disponible.', 404);

@@ -9,6 +9,8 @@ import { randomBytes } from 'node:crypto';
 import { SocketHub } from './realtime/SocketHub.js';
 import { issueTicket } from './realtime/tickets.js';
 import { newSessionSchema } from '../shared/protocol.js';
+import { isSessionPath, SESSION_BOOTSTRAP_HEADER } from '../shared/realtime.js';
+import { sessionBootstrapHeaders } from './realtime/sessionBootstrap.js';
 
 export function createGameServer(service: RoundService, origin: string, production: boolean) {
   const limiter = new RateLimiter();
@@ -36,12 +38,16 @@ export function createGameServer(service: RoundService, origin: string, producti
         response.setHeader('Retry-After', '60');
         throw new GameError('RATE_LIMIT', 'Demasiadas solicitudes. Espera un minuto.', 429);
       }
-      if ((path === '/api/session' || path === '/api/penalties/session' || path === '/api/orbital/session' || path === '/api/racing/session') && request.method === 'GET') {
+      if (isSessionPath(path) && request.method === 'GET') {
         if (!sessionId) {
           sessionId = await service.createSession();
           response.setHeader('Set-Cookie', `vault_session=${sessionId}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400${origin.startsWith('https:') ? '; Secure' : ''}`);
         }
-        sendJson(response, 200, await (path === '/api/racing/session' ? service.raceSnapshot(sessionId) : path === '/api/orbital/session' ? service.orbitalSnapshot(sessionId) : path === '/api/penalties/session' ? service.penaltySnapshot(sessionId) : service.snapshot(sessionId)));
+        const snapshot = await (path === '/api/racing/session' ? service.raceSnapshot(sessionId) : path === '/api/orbital/session' ? service.orbitalSnapshot(sessionId) : path === '/api/penalties/session' ? service.penaltySnapshot(sessionId) : service.snapshot(sessionId));
+        const requested = request.headers[SESSION_BOOTSTRAP_HEADER.toLowerCase()] === '1' && request.headers['x-game-client'] === 'neon-vault-v1';
+        const endpoint = { url: origin.replace(/^http/, 'ws') + '/realtime', secret };
+        for (const [name, value] of Object.entries(sessionBootstrapHeaders(sessionId, endpoint, requested))) response.setHeader(name, value);
+        sendJson(response, 200, snapshot);
         if (path === '/api/orbital/session') hub.scheduleOrbital(sessionId, await service.orbitalDeadline(sessionId));
         return;
       }
