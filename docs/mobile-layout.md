@@ -12,4 +12,6 @@ All games move their actual history button, with its original handler and disabl
 
 Responsive browser checks do not replace testing on physical low-end Android or iOS Safari, including audio playback and address-bar resizing.
 
+Slot stake controls use a two-row, 90px-wide stepper at every breakpoint: amount above the 44px decrease/increase buttons. Equal side columns keep Spin centered and Auto on the right. At 350px and below the spin dial shrinks to 84px; the shared mobile deck reserves horizontal padding and gaps so both stake targets remain outside the dial, including its small press rotation.
+
 Penalty result text and the counting payout are anchored just above the visible goal, with a bounded backing panel. The DOM result announcement is screen-reader-only and cannot enter the page flow or move the lower controls when a goal/save appears.

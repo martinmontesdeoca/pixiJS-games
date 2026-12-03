@@ -72,7 +72,7 @@
  body[data-view="slot"] .machine { display:flex; flex-direction:column; justify-content:center; min-height:var(--mobile-stage-height,320px); }
  .machine-top { flex-shrink:0; }
  .machine-bottom { padding-bottom:5px; }
- .controls { margin-top:10px; padding:12px; gap:7px 4px; flex-shrink:0; }
+ .controls { margin-top:10px; padding:12px 8px; gap:7px 8px; flex-shrink:0; }
  .credit-summary { gap:12px; }
  .metric strong { font-size:24px; }
  .spin-stack { height:132px; }
