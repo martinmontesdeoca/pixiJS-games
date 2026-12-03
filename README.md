@@ -104,7 +104,11 @@ Los SVG del proyecto son originales y editables. `node scripts/generate-assets.m
 
 ## Rendimiento y verificación
 
+Ver la [revisión de requisitos de la vacante](docs/job-requirements.md) para capacidades demostradas, evidencia de código y pendientes reales.
+
 Ver [presupuestos y matriz de QA](docs/performance.md). Un ticker gobierna animaciones; los símbolos y partículas se reutilizan; el delta se acota; la resolución está limitada; el render se pausa con la página oculta. Los premios no dependen del frame rate.
+
+`GameViewportLayout` comparte el presupuesto de altura entre las cinco experiencias: mide encabezados, controles y pie al redimensionar, conserva las proporciones de la escena y libera su observer al salir. En escritorio, Royal Raceway coloca la selección junto a la pista; los slots usan controles compactos en ventanas bajas. No se oculta el desbordamiento de la página para esconder controles o errores, y los diálogos largos conservan su scroll accesible. El formato de celular depende del viewport, no del ancho reducido de una escena en PC.
 
 Las pruebas cubren idempotencia concurrente, conflicto de payload, aislamiento de sesiones, tres picks únicos, persistencia/reinicio, validación de temas y transiciones de aplicación. La comprobación de arquitectura revisa clases de hasta 300 líneas y límites de dependencias definidos.
 
