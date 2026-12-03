@@ -5,8 +5,15 @@ import { PlayerPreferences } from '../infrastructure/PlayerPreferences';
 import { localizeDom } from '../presentation/ui/localizeDom';
 import { element } from '../presentation/ui/dom';
 import { HostPage } from './HostPage';
+import { readStartupLocale } from '../infrastructure/readStartupLocale';
+import { localizeStartup } from '../presentation/ui/localizeStartup';
+import { startupMessage } from '../localization/startupLocale';
 
 const loader = new LocaleLoader();
+const startupLocale = readStartupLocale();
+localizeStartup(startupLocale, document);
+document.documentElement.removeAttribute('data-startup-locale-pending');
+document.title = `VAULT GAMES · ${startupMessage(startupLocale, 'integration.title')}`;
 let page: HostPage | undefined, disposed = false;
 async function start(): Promise<void> {
   const preferences = new PlayerPreferences(localStorage), settings = preferences.read();
@@ -25,7 +32,7 @@ async function start(): Promise<void> {
     if (!disposed) { i18n.activate(pack); localizeDom(i18n); document.title = `VAULT GAMES · ${i18n.t('integration.title')}`; }
   });
 }
-void start().catch(() => { if (!disposed) element('host-status', HTMLElement).textContent = new Localizer().t('integration.error'); });
+void start().catch(() => { if (!disposed) element('host-status', HTMLElement).textContent = startupMessage(startupLocale, 'integration.error'); });
 const stop = (): void => { disposed = true; page?.destroy(); };
 window.addEventListener('pagehide', (event) => { if (!event.persisted) stop(); });
 if (import.meta.hot) import.meta.hot.dispose(stop);

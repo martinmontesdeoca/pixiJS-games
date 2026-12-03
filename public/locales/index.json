@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "default": "es",
+  "default": "en",
   "languages": [
     {
       "code": "es",

@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import { clientObfuscation, CLIENT_MINIFIER_OPTIONS } from './scripts/client-obfuscation.ts';
+import { startupLocales } from './scripts/startup-locales.ts';
 
 export default defineConfig({
-  plugins: [{ name: 'embedded-development-document', configureServer(server) {
+  plugins: [startupLocales(), { name: 'embedded-development-document', configureServer(server) {
     server.middlewares.use((request, _response, next) => {
       if (request.url?.split('?')[0] === '/embedded/') request.url = request.url.replace('/embedded/', '/index.html');
       next();

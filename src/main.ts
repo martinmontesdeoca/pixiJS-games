@@ -1,6 +1,8 @@
 import { gameRoute } from './application/gameNavigation';
 import { element } from './presentation/ui/dom';
-import { Localizer } from './localization/Localizer';
+import { startupMessage } from './localization/startupLocale';
+import { readStartupLocale } from './infrastructure/readStartupLocale';
+import { localizeStartup } from './presentation/ui/localizeStartup';
 import { StartupScreen } from './presentation/ui/StartupScreen';
 import { AssetCredits } from './presentation/ui/AssetCredits';
 import { GameViewportLayout } from './presentation/ui/GameViewportLayout';
@@ -11,10 +13,11 @@ import { GameModeNavigation } from './integration/GameModeNavigation';
 
 const route = gameRoute(location.search);
 const modeNavigation = new GameModeNavigation(route);
+const startupLocale = readStartupLocale();
 const startupTitleKey = route.kind === 'home' ? 'startup.homeTitle' : 'startup.title';
 const startupTitle = element('startup-title', HTMLElement);
 startupTitle.dataset['i18n'] = startupTitleKey;
-startupTitle.textContent = new Localizer().t(startupTitleKey);
+localizeStartup(startupLocale, element('startup-screen', HTMLDivElement));
 const startup = new StartupScreen(() => location.reload(),
   () => modeNavigation.bridge?.ready(), () => modeNavigation.bridge?.fail(), { realtime: route.kind !== 'home' });
 const credits = new AssetCredits();
@@ -60,7 +63,7 @@ void bootstrap().then((stop) => {
   console.error('Page initialization failed', error);
   startup?.failed();
   const target = element(route.kind === 'racing' ? 'race-error' : route.kind === 'orbital' ? 'orbital-error' : route.kind === 'home' ? 'home-error' : route.kind === 'penalties' ? 'penalty-error' : 'error', HTMLElement);
-  target.hidden = false; target.textContent = new Localizer().t('error.start');
+  target.hidden = false; target.textContent = startupMessage(startupLocale, 'error.start');
   element('loading', HTMLElement).hidden = true;
 });
 if (import.meta.hot) import.meta.hot.dispose(dispose);

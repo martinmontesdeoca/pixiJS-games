@@ -2,6 +2,14 @@
 
 El menú de configuración junto a ♫ permite elegir Español o English, activar/silenciar audio y ajustar música y efectos por separado. Se conservan al recargar en el mismo navegador/origen. El idioma cambia sin recargar, sin reiniciar la música y sin alterar apuestas, rondas ni resultados.
 
+La primera visita usa **English**, según `default` en el catálogo. Una preferencia guardada tiene prioridad, también durante la primera pantalla de carga.
+
+## Idioma desde el primer texto visible
+
+El build extrae únicamente los mensajes de arranque de los diccionarios registrados y los incluye en un módulo pequeño compartido. Home, los cinco juegos y el contenedor de integración leen la preferencia validada y aplican esos mensajes antes de mostrar el loader; no esperan a una descarga para cambiar del español al idioma elegido. El resto de la localización y los assets conserva su carga habitual. Si falla un recurso, los controles de error iniciales también mantienen el idioma elegido.
+
+La extracción valida los mismos catálogos y diccionarios que el loader normal. Agregar otro idioma sigue requiriendo solo sus datos y un nuevo build. No se incluyen todos los diccionarios completos en el JavaScript inicial; el presupuesto de 350.000 bytes gzip sigue comprobándose durante el build.
+
 ## Agregar otro idioma sin cambiar TypeScript
 
 1. Copiar `public/locales/en.json` a `public/locales/fr.json`, por ejemplo.

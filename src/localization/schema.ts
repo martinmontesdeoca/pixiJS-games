@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import spanish from '../../public/locales/es.json';
+import spanish from '../../public/locales/es.json' with { type: 'json' };
 
 const code = z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/);
 const placeholders = (text: string): string => [...new Set(text.match(/\{[a-zA-Z]+\}/g) ?? [])].sort().join(',');
