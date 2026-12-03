@@ -53,6 +53,18 @@
  .race-console { grid-column:1/-1; }
  .race-status,.race-utility,#race-error,#race-bonus-link { grid-column:1/-1; }
 }
+/* Keep complete runner details beside the portrait when a short iframe limits height. */
+@media(min-width:651px) and (max-height:620px) {
+ .race-runner { grid-template-columns:40px minmax(0,1fr); grid-template-rows:auto auto 1fr; gap:2px 4px; text-align:left; }
+ .race-runner-art { grid-column:1; grid-row:1/4; min-height:40px; }
+ .race-runner strong { grid-column:2; grid-row:1; font-size:9px; line-height:1.1; }
+ .race-odds { grid-column:2; grid-row:2; font-size:12px; }
+ .race-runner small { grid-column:2; grid-row:3; font-size:8px; line-height:1.2; }
+ .race-number { width:16px; height:16px; font-size:9px; }
+}
+@media(min-width:651px) and (max-height:580px) {
+ .game-heading .eyebrow,.machine-top { display:none; }
+}
 /* Short laptop windows keep touch-size wager controls and a single-row credit summary. */
 @media(min-width:651px) and (max-height:700px) {
  body:not([data-view="home"]) .topbar { min-height:50px; }
