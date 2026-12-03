@@ -1,5 +1,6 @@
 /* Shared portrait shell: keep the canvas primary and secondary actions in Settings. */
 .settings-history-button { width:100%; margin-top:14px; text-align:left; }
+#integration-mode { display:block; }
 .settings-history-button .utility-symbol { display:none; }
 .utility-row,.orbital-utility,.race-utility { padding-block:0; }
 .audio-mixer { max-height:calc(100dvh - 90px); overflow-y:auto; overscroll-behavior:contain; }

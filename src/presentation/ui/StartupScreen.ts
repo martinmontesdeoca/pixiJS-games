@@ -14,7 +14,8 @@ export class StartupScreen implements StartupObserver {
   private finished = false;
   get complete(): boolean { return this.finished; }
 
-  constructor(onRetry: () => void) {
+  constructor(onRetry: () => void, private readonly onReady: () => void = () => undefined,
+    private readonly onFailure: () => void = () => undefined) {
     this.root.hidden = false;
     this.root.dataset['state'] = 'loading';
     this.root.setAttribute('aria-busy', 'true');
@@ -26,7 +27,7 @@ export class StartupScreen implements StartupObserver {
 
   // Realtime authentication triggers a final REST sync; wait for that ready state,
   // so removing the screen never reveals controls still marked as recovering.
-  sessionReady(): void { if (this.connected) this.destroy(); }
+  sessionReady(): void { if (this.connected && !this.finished) { this.destroy(); this.onReady(); } }
   connection(connected: boolean): void { this.connected = connected; }
   failed(): void {
     if (this.finished || this.root.dataset['state'] === 'error') return;
@@ -36,6 +37,7 @@ export class StartupScreen implements StartupObserver {
     element('startup-error', HTMLElement).hidden = false;
     element('startup-actions', HTMLElement).hidden = false;
     this.retry.focus();
+    this.onFailure();
   }
 
   destroy(): void {

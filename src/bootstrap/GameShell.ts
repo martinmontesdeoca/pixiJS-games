@@ -18,6 +18,8 @@ import { PenaltyThemeLoader } from '../themes/PenaltyThemeLoader';
 import type { PenaltyTheme } from '../themes/penaltyTheme';
 import type { ShellTheme, ThemeEntry, ThemeResources } from '../themes/ThemeResources';
 import { loadShellResources } from './loadShellResources';
+import type { GameHostPort } from '../application/GameHostPort';
+import type { HostCommandStatus } from '../../shared/hostProtocol';
 
 interface ShellView<T extends ShellTheme> {
   applyTheme(theme: T): void;
@@ -40,19 +42,21 @@ export class GameShell<T extends ShellTheme = Theme> {
   private hooks: GameHooks<T> | undefined;
   private disposed = false;
   private readonly events = new AbortController();
+  private unbindHost: (() => void) | undefined;
   busy = false;
 
   private constructor(readonly i18n: Localizer, public theme: T, readonly sound: Sound,
     private readonly themes: readonly ThemeEntry[], private readonly languages: readonly LocaleEntry[],
-    private currentPath: string, private readonly preference: ThemePreference, private readonly loader: ThemeResources<T>) {}
+    private currentPath: string, private readonly preference: ThemePreference, private readonly loader: ThemeResources<T>,
+    private readonly host?: GameHostPort) {}
 
-  static create(options: ShellOptions = {}): Promise<GameShell> { return this.initialize(new ThemeLoader(), options); }
-  static createRacing(): Promise<GameShell<RaceTheme>> { return this.initialize(new RaceThemeLoader(), { themeStorageKey: 'racing.theme' }); }
-  static createOrbital(): Promise<GameShell<OrbitalTheme>> { return this.initialize(new OrbitalThemeLoader(), { themeId: 'orbital', themeStorageKey: 'orbital.theme' }); }
-  static createPenalties(): Promise<GameShell<PenaltyTheme>> {
-    return this.initialize(new PenaltyThemeLoader(), { themeStorageKey: 'penalties.theme' });
+  static create(options: ShellOptions = {}, host?: GameHostPort): Promise<GameShell> { return this.initialize(new ThemeLoader(), options, host); }
+  static createRacing(host?: GameHostPort): Promise<GameShell<RaceTheme>> { return this.initialize(new RaceThemeLoader(), { themeStorageKey: 'racing.theme' }, host); }
+  static createOrbital(host?: GameHostPort): Promise<GameShell<OrbitalTheme>> { return this.initialize(new OrbitalThemeLoader(), { themeId: 'orbital', themeStorageKey: 'orbital.theme' }, host); }
+  static createPenalties(host?: GameHostPort): Promise<GameShell<PenaltyTheme>> {
+    return this.initialize(new PenaltyThemeLoader(), { themeStorageKey: 'penalties.theme' }, host);
   }
-  private static async initialize<TTheme extends ShellTheme>(loader: ThemeResources<TTheme>, options: ShellOptions): Promise<GameShell<TTheme>> {
+  private static async initialize<TTheme extends ShellTheme>(loader: ThemeResources<TTheme>, options: ShellOptions, host?: GameHostPort): Promise<GameShell<TTheme>> {
     // Pixi's inline image worker needs blob: script permission. Decode the small
     // atlas set with createImageBitmap directly to preserve the deployed CSP.
     Assets.setPreferences({ preferWorkers: false });
@@ -68,12 +72,18 @@ export class GameShell<T extends ShellTheme = Theme> {
     const sound = new Sound(theme);
     sound.restoreEnabled(settings.soundEnabled);
     sound.setVolume('music', settings.musicVolume); sound.setVolume('effects', settings.effectsVolume);
-    return new GameShell(i18n, theme, sound, themes, catalog.languages, path, preference, loader);
+    return new GameShell(i18n, theme, sound, themes, catalog.languages, path, preference, loader, host);
   }
   bind(view: ShellView<T>, hooks: GameHooks<T>): void {
     this.view = view; this.hooks = hooks;
     view.setSound(this.settings.soundEnabled); view.restoreVolumes(this.settings.musicVolume, this.settings.effectsVolume);
     view.languages(this.languages, this.i18n.code);
+    this.unbindHost = this.host?.bind({ mute: () => this.muteFromHost(), language: async (code) => {
+      if (!this.languages.some((entry) => entry.code === code)) return 'unsupported';
+      if (this.disposed || this.busy || !this.hooks?.canChange()) return 'busy';
+      await this.changeLanguage(code);
+      return this.i18n.code === code ? 'applied' : 'failed';
+    } });
     const unlock = (event: Event): void => {
       if (!event.isTrusted || (event.target instanceof Element && event.target.closest('#sound'))) return;
       void this.sound.unlock().catch(() => { if (!this.disposed) view.showError(this.i18n.t('error.audio')); });
@@ -120,8 +130,19 @@ export class GameShell<T extends ShellTheme = Theme> {
   toggleSound(): void {
     void this.sound.toggle().then((enabled) => {
       if (this.disposed) return;
-      this.view?.setSound(enabled); this.settings = { ...this.settings, soundEnabled: enabled }; this.preferences.save(this.settings);
+      this.persistSound(enabled);
     }).catch(() => this.view?.showError(this.i18n.t('error.audio')));
+  }
+  private async muteFromHost(): Promise<HostCommandStatus> {
+    if (this.disposed || this.busy || !this.hooks?.canChange()) return 'busy';
+    if (this.sound.isEnabled) await this.sound.toggle();
+    if (this.disposed) return 'unavailable';
+    if (this.sound.isEnabled) return 'busy'; // A newer user gesture takes precedence over this pending request.
+    this.persistSound(false);
+    return 'applied';
+  }
+  private persistSound(enabled: boolean): void {
+    this.view?.setSound(enabled); this.settings = { ...this.settings, soundEnabled: enabled }; this.preferences.save(this.settings);
   }
   volume(channel: VolumeChannel, volume: number): void {
     this.sound.setVolume(channel, volume);
@@ -130,6 +151,7 @@ export class GameShell<T extends ShellTheme = Theme> {
   destroy(): void {
     if (this.disposed) return;
     this.disposed = true; this.events.abort();
+    this.unbindHost?.();
     void this.sound.destroy().catch(() => console.warn('Audio cleanup failed'));
     void this.loader.release(this.theme).catch(() => console.warn('Theme cleanup failed'));
   }

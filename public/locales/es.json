@@ -337,6 +337,16 @@
     "race.surface.turf": "Césped",
     "race.surface.synthetic": "Sintética",
     "menu.debug": "Debug",
+    "integration.open": "Modo integración",
+    "integration.direct": "Abrir juego directo",
+    "integration.title": "Modo integración",
+    "integration.frame": "Juego de VAULT GAMES",
+    "integration.mute": "Silenciar juego",
+    "integration.events": "Mensajes",
+    "integration.waiting": "Conectando con el juego…",
+    "integration.ready": "Juego conectado",
+    "integration.error": "La integración no respondió. Podés abrir el juego directo.",
+    "integration.ack": "Respuesta: {status}",
     "orbital.limits": "Podés fijar el retiro automático antes de despegar. El vuelo tiene un límite de 20×: si lo alcanza, cobrás automáticamente."
   }
 }

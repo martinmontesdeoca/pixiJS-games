@@ -3,7 +3,8 @@ import { ZodError } from 'zod';
 import { dispatchCommand } from './commands.js';
 import { GameError } from './game/RoundService.js';
 import type { RoundService } from './game/RoundService.js';
-import { productionCsp, RateLimiter, readJson, readSession, sendJson } from './http.js';
+import { RateLimiter, readJson, readSession, sendJson } from './http.js';
+import { contentSecurityPolicy } from '../shared/securityPolicy.js';
 import { serveStatic } from './static.js';
 import { randomBytes } from 'node:crypto';
 import { SocketHub } from './realtime/SocketHub.js';
@@ -22,7 +23,7 @@ export function createGameServer(service: RoundService, origin: string, producti
     response.setHeader('Referrer-Policy', 'no-referrer');
     response.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
     response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-    if (production) response.setHeader('Content-Security-Policy', productionCsp);
+    if (production) response.setHeader('Content-Security-Policy', contentSecurityPolicy(new URL(request.url ?? '/', origin).pathname));
     void (async () => {
       const path = new URL(request.url ?? '/', origin).pathname;
       if (!path.startsWith('/api/')) {

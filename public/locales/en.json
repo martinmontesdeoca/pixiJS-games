@@ -337,6 +337,16 @@
     "race.surface.turf": "Turf",
     "race.surface.synthetic": "Synthetic",
     "menu.debug": "Debug",
+    "integration.open": "Integration mode",
+    "integration.direct": "Open standalone game",
+    "integration.title": "Integration mode",
+    "integration.frame": "VAULT GAMES game",
+    "integration.mute": "Mute game",
+    "integration.events": "Messages",
+    "integration.waiting": "Connecting to the game…",
+    "integration.ready": "Game connected",
+    "integration.error": "The integration did not respond. You can open the standalone game.",
+    "integration.ack": "Response: {status}",
     "orbital.limits": "You can set automatic cashout before launch. The flight has a 20× limit: reaching it pays automatically."
   }
 }

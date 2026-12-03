@@ -22,7 +22,8 @@ export async function serveStatic(pathname: string, response: ServerResponse, di
   try { decoded = decodeURIComponent(pathname); }
   catch { throw new GameError('INVALID_PATH', 'Ruta inválida.', 400); }
   if (decoded.includes('\0')) throw new GameError('INVALID_PATH', 'Ruta inválida.', 400);
-  const path = resolve(root, `.${decoded === '/' ? '/index.html' : decoded}`);
+  const documentPath = ['/', '/integration/', '/embedded/'].includes(decoded) ? `${decoded}index.html` : decoded;
+  const path = resolve(root, `.${documentPath}`);
   if (!path.startsWith(`${root}${sep}`) || !MIME[extname(path)]) throw new GameError('NOT_FOUND', 'Recurso no disponible.', 404);
   try {
     const content = await readFile(path);

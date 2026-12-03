@@ -7,9 +7,12 @@ import { GameViewportLayout } from './presentation/ui/GameViewportLayout';
 import { StartupTransport } from './infrastructure/StartupTransport';
 import { SESSION_PATHS } from '../shared/realtime';
 import { prepareGame } from './bootstrap/prepareGame';
+import { GameModeNavigation } from './integration/GameModeNavigation';
 
 const route = gameRoute(location.search);
-const startup = route.kind === 'home' ? undefined : new StartupScreen(() => location.reload());
+const modeNavigation = new GameModeNavigation(route);
+const startup = route.kind === 'home' ? undefined : new StartupScreen(() => location.reload(),
+  () => modeNavigation.bridge?.ready(), () => modeNavigation.bridge?.fail());
 const credits = new AssetCredits();
 const startupTransport = route.kind === 'home' ? undefined : new StartupTransport(SESSION_PATHS[route.kind]);
 document.body.dataset['view'] = route.kind;
@@ -27,21 +30,21 @@ async function bootstrap(): Promise<() => void> {
   // No renderer, game assets, audio graph or session is constructed for the Home.
   const { GameShell } = await import('./bootstrap/GameShell');
   if (route.kind === 'racing') {
-    return prepareGame(GameShell.createRacing(), import('./bootstrap/racing'), (shell, module) => module.bootstrapRacing(shell, startup, startupTransport));
+    return prepareGame(GameShell.createRacing(modeNavigation.bridge), import('./bootstrap/racing'), (shell, module) => module.bootstrapRacing(shell, startup, startupTransport));
   }
   if (route.kind === 'orbital') {
-    return prepareGame(GameShell.createOrbital(), import('./bootstrap/orbital'), (shell, module) => module.bootstrapOrbital(shell, startup, startupTransport));
+    return prepareGame(GameShell.createOrbital(modeNavigation.bridge), import('./bootstrap/orbital'), (shell, module) => module.bootstrapOrbital(shell, startup, startupTransport));
   }
   if (route.kind === 'penalties') {
-    return prepareGame(GameShell.createPenalties(), import('./bootstrap/penalties'), (shell, module) => module.bootstrapPenalties(shell, startup, startupTransport));
+    return prepareGame(GameShell.createPenalties(modeNavigation.bridge), import('./bootstrap/penalties'), (shell, module) => module.bootstrapPenalties(shell, startup, startupTransport));
   }
-  return prepareGame(GameShell.create({ ...(route.themeId ? { themeId: route.themeId } : {}), themeStorageKey: 'slot.theme' }),
+  return prepareGame(GameShell.create({ ...(route.themeId ? { themeId: route.themeId } : {}), themeStorageKey: 'slot.theme' }, modeNavigation.bridge),
     import('./bootstrap/slot'), (shell, module) => module.bootstrapSlot(shell, startup, startupTransport));
 }
 
 let cleanup: (() => void) | undefined;
 let disposed = false;
-const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined; startupTransport?.destroy(); startup?.destroy(); credits.destroy(); };
+const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined; startupTransport?.destroy(); startup?.destroy(); credits.destroy(); modeNavigation.destroy(); };
 void bootstrap().then((stop) => {
   if (disposed) { stop(); return; }
   cleanup = stop;

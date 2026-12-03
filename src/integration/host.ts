@@ -1,0 +1,31 @@
+import { gameRoute } from '../application/gameNavigation';
+import { LocaleLoader } from '../localization/LocaleLoader';
+import { Localizer } from '../localization/Localizer';
+import { PlayerPreferences } from '../infrastructure/PlayerPreferences';
+import { localizeDom } from '../presentation/ui/localizeDom';
+import { element } from '../presentation/ui/dom';
+import { HostPage } from './HostPage';
+
+const loader = new LocaleLoader();
+let page: HostPage | undefined, disposed = false;
+async function start(): Promise<void> {
+  const preferences = new PlayerPreferences(localStorage), settings = preferences.read();
+  const catalog = await loader.catalog();
+  const language = catalog.languages.find((entry) => entry.code === settings.language)
+    ?? catalog.languages.find((entry) => entry.code === catalog.default);
+  if (!language) throw new Error('Missing host locale');
+  const i18n = new Localizer(await loader.load(language));
+  if (disposed) return;
+  localizeDom(i18n); document.title = `VAULT GAMES · ${i18n.t('integration.title')}`;
+  const requested = gameRoute(location.search), route = requested.kind === 'home' ? { kind: 'slot' as const, themeId: 'neon-vault' } : requested;
+  page = new HostPage(route, i18n, catalog.languages, async (code) => {
+    const entry = catalog.languages.find((item) => item.code === code);
+    if (!entry || disposed) return;
+    const pack = await loader.load(entry);
+    if (!disposed) { i18n.activate(pack); localizeDom(i18n); document.title = `VAULT GAMES · ${i18n.t('integration.title')}`; }
+  });
+}
+void start().catch(() => { if (!disposed) element('host-status', HTMLElement).textContent = new Localizer().t('integration.error'); });
+const stop = (): void => { disposed = true; page?.destroy(); };
+window.addEventListener('pagehide', (event) => { if (!event.persisted) stop(); });
+if (import.meta.hot) import.meta.hot.dispose(stop);
