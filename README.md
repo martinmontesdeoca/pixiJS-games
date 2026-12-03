@@ -1,6 +1,6 @@
 # VAULT GAMES
 
-La pantalla de inicio muestra cinco tarjetas: **Neon Vault**, **Solar Temple**, **Penales**, **Orbital** y **Royal Raceway**. Los dos primeros usan el mismo motor de slot con diferentes temas; fútbol, Orbital y carreras tienen su propio arranque, escena y controles. La Home no inicializa un juego ni abre sesiones o WebSocket. [Navegación, catálogo y carga](docs/home.md).
+La pantalla de inicio muestra cinco tarjetas: **Neon Vault**, **Solar Temple**, **Penales**, **Orbital** y **Royal Raceway**. Los dos primeros usan el mismo motor de slot con diferentes temas; fútbol, Orbital y carreras tienen su propio arranque, escena y controles. La Home consulta la sesión por REST para mostrar el saldo compartido, sin inicializar un juego ni abrir WebSocket. [Navegación, catálogo y carga](docs/home.md).
 
 **Royal Raceway** agrega carreras virtuales de seis caballos: selección previa a la salida, cuotas fijas con RTP exacto del 96% por opción, resultado autoritativo, recuperación e historial. Usa animaciones CC0 de Quaternius renderizadas con Blender/RTX 5080 a un atlas WebP. [Jugar en la demo](https://pixijs-games-demo.netlify.app/?game=racing). [Modelo, contrato y licencias](docs/racing.md).
 
@@ -12,11 +12,13 @@ El build público aplica minificación y ofuscación conservadora al JavaScript 
 
 La apertura solapa sesión, recursos y código, y negocia el ticket de conexión en la respuesta inicial para evitar una consulta adicional. Conserva una sincronización final antes de habilitar el juego. [Medición, compatibilidad y límites](docs/startup-performance.md).
 
-Los cinco juegos comparten una pantalla de carga animada: bloquea los controles hasta cargar recursos, recuperar la sesión autoritativa y autenticar WebSocket. Si la preparación falla o supera 30 segundos, permite reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
+Home y los cinco juegos comparten una pantalla de carga animada. Home muestra **Loading Home / Cargando inicio** hasta confirmar catálogo, idioma y saldo REST. Los juegos muestran **Loading game / Cargando juego** hasta cargar recursos, recuperar la sesión autoritativa, autenticar WebSocket y sincronizar el estado final. La primera visita usa inglés; una preferencia guardada se aplica antes de mostrar el loader. Ante fallo o una espera de 30 segundos se puede reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
 
 Demo de slot en **TypeScript y PixiJS 8**, con servidor autoritativo de demostración, bono de selección y temas gráficos intercambiables. Solo créditos ficticios: no acepta depósitos ni entrega premios canjeables. El modelo `nv96-v3` tiene **50 líneas y RTP teórico exacto del 96%**, incluyendo el bono, con cálculo racional y simulación reproducible. Frecuencia teórica: 42% de giros con pago, de los que 32 puntos porcentuales son ganancias netas y 10 devoluciones de apuesta. No tiene certificación independiente.
 
 Para revisar el proyecto: [guía técnica de lectura](docs/reviewer-guide.md), con recorrido de código, decisiones, comandos de validación y límites de esta demo. Las convenciones de comentarios están en [documentación TS/JS](docs/code-documentation.md). Esta publicación excluye tests, informes de resultados y diagnósticos locales; el build no depende de ellos.
+
+Los [casos de implementación de funcionalidades](docs/features/README.md) explican el bono de selección, la recuperación de rondas y la carga con idioma inmediato: problema, criterios de aceptación, decisiones, contratos, código y validación. El [flujo de desarrollo](docs/feature-development.md) y la plantilla de PR mantienen esa evidencia para cambios posteriores. Son estudios retrospectivos; no se presentan como especificaciones escritas antes de implementar.
 
 ## Ejecutar
 
@@ -96,11 +98,11 @@ Los SVG del proyecto son originales y editables. `node scripts/generate-assets.m
 - `POST` exige origen exacto, cabecera propia y JSON; schemas estrictos rechazan campos inesperados. No hay CORS abierto.
 - Un comando mantiene su `requestId` al reintentar. El servidor vincula esa clave al payload y a la sesión; débitos, resultado, selecciones e historial se guardan en una misma transacción.
 - El cliente hace como máximo un retry automático para fallos transitorios, con espera aleatoria acotada, y reconcilia después con el estado actual. No reintenta errores de validación ni autenticación; tras incertidumbre exige recuperar.
-- Estado privado en `.runtime/demo-state.json`, excluido de Git. Se escribe un archivo temporal y se reemplaza antes de publicar el nuevo snapshot en memoria. No borrar este archivo si se necesita recuperar una sesión.
-- El almacenamiento es para **un solo proceso**, sin garantía de durabilidad ante pérdida de energía ni coordinación entre instancias. No equivale a una base transaccional de producción. Tiene límites de sesiones, historial y operaciones; requiere migración a almacenamiento transaccional para operar a escala.
+- En modo local, el adaptador JSON guarda el estado privado en `.runtime/demo-state.json`, excluido de Git. Escribe un archivo temporal y lo reemplaza antes de publicar el nuevo snapshot en memoria. No borrar este archivo si se necesita recuperar una sesión.
+- Ese adaptador JSON es para **un solo proceso**, sin garantía de durabilidad ante pérdida de energía ni coordinación entre instancias. La demo desplegada usa Firestore transaccional; PostgreSQL es otra implementación disponible. Cada adaptador conserva sus límites y garantías, sin convertir la demo en un RGS certificado.
 - El modo de build aplica CSP por cabecera, sin `unsafe-eval` ni `unsafe-inline`. Se carga el adaptador oficial `pixi.js/unsafe-eval`: pese al nombre, reemplaza la generación dinámica de funciones de Pixi por implementaciones sin eval. El desarrollo de Vite usa su propia política para HMR. Las páginas directas prohíben embebido; solo `/embedded/` permite un contenedor del mismo origen. El puente `postMessage` valida origen, ventana emisora y contrato, sin aceptar operaciones económicas.
 - Un límite de frecuencia en memoria y un payload máximo acotan el servidor demo; no sustituyen protección de infraestructura.
-- En producción deben añadirse identidad real, autorización acordada con RGS, observabilidad, política de retención, almacenamiento transaccional y revisión de seguridad.
+- Antes de operar con dinero real deben acordarse identidad, autorización e integración RGS, observabilidad, retención, capacidad y revisión de seguridad. Tener Firestore transaccional desplegado no acredita esos requisitos por sí solo.
 
 ## Integración y presentación técnica
 
@@ -120,7 +122,7 @@ Ver [matemática y RTP](docs/math.md) para probabilidades, contribución del bon
 
 Las animaciones de entrada del bono, impulso de rodillos y apertura de cofres están implementadas con **PixiJS y TypeScript propios**, sin runtime de pago. Se incluyen en desarrollo y en el build público sin parámetros de activación. Spine se retiró por la condición de publicar esta demo sin comprar licencias; esta versión no demuestra integración Spine. Ver [animaciones y licencias](docs/animation.md).
 
-Pendiente para futuras iteraciones: integración cross-site acordada con un operador externo, CI de regresión visual y profiling en Android/iOS reales. El contenedor actual demuestra la integración en el mismo origen. La demo publicada ya usa REST y WebSocket autenticado con Firestore en Netlify; el adaptador PostgreSQL queda como alternativa que requiere su propia configuración. No se anuncia soporte WebGPU.
+Pendiente para futuras iteraciones: integración cross-site acordada con un operador externo, CI de regresión visual y registro de la prueba en el Motorola a cargo del autor. El contenedor actual demuestra la integración en el mismo origen. La demo publicada ya usa REST y WebSocket autenticado con Firestore en Netlify; el adaptador PostgreSQL queda como alternativa que requiere su propia configuración. No se anuncia soporte WebGPU.
 
 ## Dirección de arte
 

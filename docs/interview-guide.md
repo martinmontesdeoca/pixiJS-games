@@ -37,8 +37,16 @@ Preparar un ejemplo concreto de propuesta, revisión y validación. En este proy
 
 Antes de la entrevista, recorrer personalmente un flujo y modificar un detalle pequeño entendiendo su impacto. Poder explicar por qué existe un tipo/puerto, cómo falla una petición y qué demuestra realmente una prueba es más útil que memorizar los nombres de los archivos.
 
+## Explicar una funcionalidad de principio a fin
+
+Los [casos de implementación](features/README.md) documentan el bono de selección, la recuperación de rondas y la carga/idioma. Elegir uno y recorrer: problema → comportamiento esperado → decisión y alternativa → contratos y estados → código → validación y límites. Los documentos describen retrospectivamente el código implementado.
+
+Ejemplo del bono: «Cada selección es una operación idempotente en una transacción. El servidor conserva premios ocultos y acredita cada opción una sola vez. El cliente pide una selección y presenta el snapshot; el cartel final solo resume lo ya pagado. AUTO comparte ese flujo y cambia únicamente cuándo se envía la siguiente selección.»
+
+Para IA, el caso de carga incluye errores de tipos y un fixture de idioma detectados por validaciones y corregidos antes de publicar. Esa evidencia concreta permite explicar cómo se revisó el resultado generado, sin afirmar que la compilación o una revisión de IA equivalgan a una aprobación humana.
+
 ## Límites declarados
 
 - Spine quedó excluido por la decisión de no comprar licencia. Las animaciones son propias de PixiJS; no afirmar integración Spine.
 - El contenedor demuestra mensajería entre ventanas del mismo origen. No demuestra una integración cross-site con un operador externo.
-- Las pruebas del Motorola quedan a cargo del autor. Android de gama baja e iOS Safari reales siguen sin acreditarse hasta registrar dispositivos y mediciones. Ver [lista de móvil](mobile-checklist.md).
+- La prueba en el Motorola queda a cargo del autor. No se atribuyen resultados al teléfono hasta registrarlos con el modelo, navegador y build utilizados.

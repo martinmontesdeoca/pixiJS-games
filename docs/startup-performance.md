@@ -1,6 +1,6 @@
 # Startup latency
 
-The first loading screen waits for assets, an authoritative session, authenticated WebSocket and the final REST synchronization. Later reconnections keep the existing game state machines. No speculative balance or outcome makes controls available early.
+For playable games, the first loading screen waits for assets, an authoritative session, authenticated WebSocket and the final REST synchronization. Home has a REST-only wallet gate after catalogs and language load; it constructs no renderer or realtime connection. Both paths apply the saved language before revealing the loader, with English as the first-visit default. Later reconnections keep the existing game state machines. No speculative balance or outcome makes controls available early. See the [startup implementation study](features/startup-and-localization.md) for acceptance criteria, decisions and code entry points.
 
 ## Baseline and scope
 
@@ -23,6 +23,6 @@ Every game session read, including Home's wallet projection, now checks the same
 
 ## Validation
 
-Check negotiated and legacy session clients, all four session paths, missing/malformed/expired tickets, failed quota/session checks, cancellation, late assets, expired demo sessions and WebSocket reconnects. Test ready controls only after final synchronization. Validate the actual obfuscated production build across all five games, both slot themes, recovery and a narrow viewport. Real Android/iOS loading and frame-time profiling remains separate from desktop viewport checks.
+Check negotiated and legacy session clients, all four session paths, missing/malformed/expired tickets, failed quota/session checks, cancellation, late assets, expired demo sessions and WebSocket reconnects. Test ready controls only after final synchronization. Validate the actual obfuscated production build across all five games, both slot themes and recovery. The author's Motorola check has no results recorded in this document.
 
 References: [Firestore database placement and latency](https://firebase.google.com/docs/firestore/best-practices), [Netlify function configuration](https://docs.netlify.com/build/functions/configuration/).
