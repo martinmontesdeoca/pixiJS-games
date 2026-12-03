@@ -8,6 +8,8 @@ La pantalla de inicio muestra cinco tarjetas: **Neon Vault**, **Solar Temple**, 
 
 Demo publicada: [VAULT GAMES](https://pixijs-games-demo.netlify.app/). El frontend y backend usan [Netlify y WebSocket](docs/netlify.md), con [persistencia Firestore en Firebase Spark](docs/firebase.md); PostgreSQL queda como adaptador alternativo. El cliente combina comandos REST y eventos WebSocket autenticados, conservando la autoridad del servidor. La demo usa un proyecto Firebase dedicado.
 
+El build público aplica minificación y ofuscación conservadora al JavaScript del cliente, sin source maps públicos ni cambios en la CSP. El código fuente permanece legible para revisión. [Perfil, límites y validación de publicación](docs/client-publication.md).
+
 Los cinco juegos comparten una pantalla de carga animada: bloquea los controles hasta cargar recursos, recuperar la sesión autoritativa y autenticar WebSocket. Si la preparación falla o supera 30 segundos, permite reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
 
 Demo de slot en **TypeScript y PixiJS 8**, con servidor autoritativo de demostración, bono de selección y temas gráficos intercambiables. Solo créditos ficticios: no acepta depósitos ni entrega premios canjeables. El modelo `nv96-v3` tiene **50 líneas y RTP teórico exacto del 96%**, incluyendo el bono, con cálculo racional y simulación reproducible. Frecuencia teórica: 42% de giros con pago, de los que 32 puntos porcentuales son ganancias netas y 10 devoluciones de apuesta. No tiene certificación independiente.

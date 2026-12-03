@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
+import { clientObfuscation, CLIENT_MINIFIER_OPTIONS } from './scripts/client-obfuscation.ts';
 
 export default defineConfig({
-  plugins: [{
+  plugins: [clientObfuscation(), {
     name: 'exclude-restricted-animation-runtime',
     apply: 'build',
     generateBundle(_options, bundle) {
@@ -18,6 +19,9 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
+    minify: 'terser',
+    terserOptions: CLIENT_MINIFIER_OPTIONS,
+    sourcemap: false,
     rollupOptions: { output: { manualChunks: (id) => id.includes('/pixi.js/') ? 'pixi' : undefined } },
   },
 });
