@@ -2,6 +2,12 @@ body[data-view="home"] { background: radial-gradient(ellipse at 76% 8%, #1a2042 
 body[data-view="home"] .ambient { display: none; }
 body[data-view="home"] .game-shell { width: min(1380px, 100%); }
 .home-toolbar { display: flex; align-items: center; gap: 12px; color: #a8b2c8; font-size: 12px; }
+.home-wallet { display:flex; align-items:center; gap:9px; min-height:42px; padding:6px 13px 6px 8px; border:1px solid #d4af5a50; border-radius:12px; background:linear-gradient(120deg,#cfac5820,#182c32); }
+.home-wallet svg { width:28px; height:28px; flex-shrink:0; fill:#d9af4c26; stroke:#edc570; stroke-width:1.6; }
+.home-wallet-label { font-size:9px; letter-spacing:1px; color:#d4c9ae; }
+.home-wallet strong { color:#fff0cd; font-size:17px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.home-wallet[aria-busy="true"] strong { opacity:.5; }
+@media(max-width:480px) { .home-toolbar { gap:8px; }.home-wallet { gap:6px; padding:5px 9px 5px 6px; }.home-wallet-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }.home-wallet strong { font-size:15px; }.home-wallet svg { width:24px; height:24px; } }
 .home-toolbar select { background: #131b2a; border: 1px solid #ffffff20; padding: 10px 12px; border-radius: 10px; color: #eaf1fb; font: inherit; }
 .home-hero { padding: 66px 0 38px; position: relative; }
 .home-hero h1 { font-size: clamp(42px, 5.8vw, 82px); line-height: .98; letter-spacing: -3.8px; margin: 24px 0 26px; color: #f2f4ee; font-weight: 900; }

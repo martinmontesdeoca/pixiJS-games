@@ -5,6 +5,8 @@ import { PlayerPreferences } from '../infrastructure/PlayerPreferences';
 import { Localizer } from '../localization/Localizer';
 import { LocaleLoader } from '../localization/LocaleLoader';
 import { localizeDom } from '../presentation/ui/localizeDom';
+import { HomeWallet } from '../application/HomeWallet';
+import { HttpGameClient } from '../infrastructure/HttpGameClient';
 
 export async function bootstrapHome(): Promise<() => void> {
   const preferences = new PlayerPreferences({ getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) });
@@ -22,6 +24,12 @@ export async function bootstrapHome(): Promise<() => void> {
   const i18n = new Localizer(await loader.load(entry)); localizeDom(i18n);
   let disposed = false, busy = false;
   const view = new HomePage(catalog.games, i18n, locales.languages, (code) => { void changeLanguage(code); });
+  const events = new AbortController();
+  const wallet = new HomeWallet(new HttpGameClient(), (state) => view.setWallet(state));
+  const refreshWallet = (): void => { if (!document.hidden) void wallet.refresh(); };
+  refreshWallet();
+  document.addEventListener('visibilitychange', refreshWallet, { signal: events.signal });
+  window.addEventListener('pageshow', refreshWallet, { signal: events.signal });
   async function changeLanguage(code: string): Promise<void> {
     const next = locales.languages.find((language) => language.code === code); if (!next || disposed || busy) return;
     busy = true; view.setBusy(true);
@@ -31,5 +39,5 @@ export async function bootstrapHome(): Promise<() => void> {
     } catch { if (!disposed) view.showError(i18n.t('error.language')); }
     finally { if (!disposed) { view.render(); view.setBusy(false); } busy = false; }
   }
-  return () => { disposed = true; view.destroy(); };
+  return () => { disposed = true; events.abort(); wallet.destroy(); view.destroy(); };
 }

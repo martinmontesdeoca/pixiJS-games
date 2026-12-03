@@ -337,6 +337,7 @@
     "race.surface.turf": "Césped",
     "race.surface.synthetic": "Sintética",
     "menu.debug": "Debug",
+    "home.walletUnavailable": "Saldo no disponible. Volvé a esta pantalla para reintentar.",
     "integration.open": "Modo integración",
     "integration.direct": "Abrir juego directo",
     "integration.title": "Modo integración",

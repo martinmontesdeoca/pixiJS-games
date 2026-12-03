@@ -337,6 +337,7 @@
     "race.surface.turf": "Turf",
     "race.surface.synthetic": "Synthetic",
     "menu.debug": "Debug",
+    "home.walletUnavailable": "Balance unavailable. Return to this screen to retry.",
     "integration.open": "Integration mode",
     "integration.direct": "Open standalone game",
     "integration.title": "Integration mode",

@@ -3,11 +3,13 @@ import type { LocaleEntry } from '../../localization/schema';
 import type { GameCard } from '../../themes/gameCatalog';
 import { gameHref } from '../../application/gameNavigation';
 import { element, textNode } from '../ui/dom';
+import type { HomeWalletState } from '../../application/HomeWallet';
 
 /** HTML cards remain native links: keyboard, middle click and browser history work normally. */
 export class HomePage {
   private readonly events = new AbortController();
   private readonly language = element('home-language', HTMLSelectElement);
+  private wallet: HomeWalletState = { status: 'loading' };
   constructor(private readonly games: readonly GameCard[], private readonly i18n: Localizer,
     languages: readonly LocaleEntry[], onLanguage: (code: string) => void) {
     this.language.replaceChildren(...languages.map((entry) => {
@@ -18,14 +20,23 @@ export class HomePage {
     this.render();
   }
   render(): void {
+    this.renderWallet();
     this.language.value = this.i18n.code;
     document.title = this.i18n.t('home.pageTitle');
     element('home-count', HTMLElement).textContent = this.i18n.t('home.count', { count: this.games.length });
     element('game-cards', HTMLElement).replaceChildren(...this.games.map((game, index) => this.card(game, index)));
   }
   setBusy(busy: boolean): void { this.language.disabled = busy; }
+  setWallet(state: HomeWalletState): void { this.wallet = state; this.renderWallet(); }
   showError(message: string): void { const error = element('home-error', HTMLElement); error.hidden = false; error.textContent = message; }
   destroy(): void { this.events.abort(); }
+
+  private renderWallet(): void {
+    const container = element('home-wallet', HTMLElement);
+    container.setAttribute('aria-busy', String(this.wallet.status === 'loading'));
+    container.title = this.i18n.t(this.wallet.status === 'unavailable' ? 'home.walletUnavailable' : 'static.credits');
+    element('home-balance', HTMLElement).textContent = this.wallet.status === 'ready' ? this.i18n.credits(this.wallet.balanceMinor) : '—';
+  }
 
   private card(game: GameCard, index: number): HTMLLIElement {
     const item = document.createElement('li'), link = document.createElement('a');

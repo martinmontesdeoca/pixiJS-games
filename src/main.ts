@@ -27,7 +27,7 @@ element('app-content', HTMLElement).hidden = false;
 
 async function bootstrap(): Promise<() => void> {
   if (route.kind === 'home') return (await import('./bootstrap/home')).bootstrapHome();
-  // No renderer, game assets, audio graph or session is constructed for the Home.
+  // Home reads the shared wallet without constructing a renderer, game assets or an audio graph.
   const { GameShell } = await import('./bootstrap/GameShell');
   if (route.kind === 'racing') {
     return prepareGame(GameShell.createRacing(modeNavigation.bridge), import('./bootstrap/racing'), (shell, module) => module.bootstrapRacing(shell, startup, startupTransport));

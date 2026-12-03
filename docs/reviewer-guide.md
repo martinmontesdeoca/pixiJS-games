@@ -20,7 +20,7 @@ npm run build
 
 | Concern | Entry points | Evidence |
 | --- | --- | --- |
-| Composition and ownership | `src/main.ts`, `src/bootstrap/` | Home loads no game renderer/session; each game owns cleanup |
+| Composition and ownership | `src/main.ts`, `src/bootstrap/` | Home reads the shared wallet without loading a renderer, game assets or realtime connection; each game owns cleanup |
 | Application state | `SlotController`, `PenaltyController`, `AutoPlay` | Controller, automation and interrupted-round tests |
 | Protocol boundaries | `shared/protocol.ts`, `shared/penalties.ts` | Strict Zod schemas; integer minor units; no client outcome fields |
 | HTTP and live events | `JsonHttpClient`, `RealtimeClient` | Same serialized intent on retry, bounded attempts, cancellation, revision filtering and REST recovery |
