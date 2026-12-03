@@ -1,4 +1,5 @@
 import { realtimeMessageSchema, ticketResponseSchema } from '../../shared/realtime';
+import type { RealtimeTicket } from '../../shared/realtime';
 
 const TICKET_TIMEOUT_MS = 5000;
 const WATCHDOG_INTERVAL_MS = 5000;
@@ -22,6 +23,7 @@ export class RealtimeClient {
   constructor(
     private readonly onSync: () => void,
     private readonly onState: (state: ConnectionState) => void,
+    private readonly initialTicket?: () => RealtimeTicket | undefined,
   ) {}
 
   /** Starts one connection lifecycle; repeated calls do not create duplicate sockets. */
@@ -47,22 +49,9 @@ export class RealtimeClient {
     this.request = request;
     const timeout = setTimeout(() => request.abort(), TICKET_TIMEOUT_MS);
     try {
-      const response = await fetch('/api/realtime-ticket', {
-        method: 'POST',
-        credentials: 'same-origin',
-        signal: request.signal,
-        headers: { 'Content-Type': 'application/json', 'X-Game-Client': 'neon-vault-v1' },
-        body: '{}',
-      });
-      if (this.disposed) return;
-      if (!response.ok) {
-        if (response.status === 401 || response.status === 403) {
-          this.onState('offline');
-          return;
-        }
-        throw new Error('Ticket unavailable');
-      }
-      const ticket = ticketResponseSchema.parse(await response.json());
+      const reusedTicket = this.initialTicket?.();
+      const ticket = reusedTicket ?? await this.requestTicket(request.signal);
+      if (!ticket || this.disposed) return;
       const url = new URL(ticket.url);
       if (location.protocol === 'https:' && url.protocol !== 'wss:') throw new Error('Insecure socket rejected');
       if (this.disposed) return;
@@ -103,7 +92,9 @@ export class RealtimeClient {
         if (this.disposed || this.socket !== socket) return;
         this.socket = undefined;
         clearInterval(this.watchdog);
-        if (event.code === 1008) this.onState('offline');
+        // A short-lived bootstrap ticket may expire while assets/WS are loading.
+        // Its one-time fallback fetches fresh credentials; normal auth rejection stays terminal.
+        if (event.code === 1008 && !reusedTicket) this.onState('offline');
         else this.retry();
       };
       this.watchdog = setInterval(() => {
@@ -115,6 +106,17 @@ export class RealtimeClient {
       clearTimeout(timeout);
       if (this.request === request) this.request = undefined;
     }
+  }
+
+  private async requestTicket(signal: AbortSignal): Promise<RealtimeTicket | undefined> {
+    const response = await fetch('/api/realtime-ticket', {
+      method: 'POST', credentials: 'same-origin', signal,
+      headers: { 'Content-Type': 'application/json', 'X-Game-Client': 'neon-vault-v1' }, body: '{}',
+    });
+    if (this.disposed) return undefined;
+    if (response.status === 401 || response.status === 403) { this.onState('offline'); return undefined; }
+    if (!response.ok) throw new Error('Ticket unavailable');
+    return ticketResponseSchema.parse(await response.json());
   }
 
   private retry(): void {

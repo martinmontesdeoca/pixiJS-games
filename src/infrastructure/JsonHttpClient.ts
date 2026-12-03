@@ -1,4 +1,12 @@
 import { errorSchema } from '../../shared/protocol';
+import { isSessionPath, REALTIME_TICKET_HEADER, REALTIME_URL_HEADER, SESSION_BOOTSTRAP_HEADER, ticketResponseSchema } from '../../shared/realtime';
+import type { RealtimeTicket } from '../../shared/realtime';
+
+export interface JsonTransport {
+  request<T>(path: string, decode: (data: unknown) => T, body?: unknown, retry?: boolean): Promise<T>;
+  destroy(): void;
+}
+interface JsonExchange { data: unknown; headers: Headers }
 
 const REQUEST_TIMEOUT_MS = 7000;
 const MAX_ATTEMPTS = 2;
@@ -12,9 +20,11 @@ export class ApiError extends Error {
 }
 
 /** Cookie transport shared by the games; it never decides outcomes or balances. */
-export class JsonHttpClient {
+export class JsonHttpClient implements JsonTransport {
   private readonly pending = new Set<AbortController>();
   private readonly lifetime = new AbortController();
+  private bootstrapPending = true;
+  constructor(private readonly onSessionTicket?: (ticket: RealtimeTicket) => void) {}
 
   /** Aborts active requests and retry delays. Safe to call more than once. */
   destroy(): void {
@@ -36,9 +46,9 @@ export class JsonHttpClient {
     if (body !== undefined && payload === undefined) throw new Error('Payload must serialize to JSON');
     for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
       this.lifetime.signal.throwIfAborted();
-      let data: unknown;
+      let result: JsonExchange;
       try {
-        data = await this.exchange(path, payload);
+        result = await this.exchange(path, payload);
       } catch (error) {
         if (this.lifetime.signal.aborted || !retry || !this.isTransient(error) || attempt === MAX_ATTEMPTS - 1) {
           throw error;
@@ -46,12 +56,18 @@ export class JsonHttpClient {
         await this.waitBeforeRetry();
         continue;
       }
-      return decode(data);
+      const value = decode(result.data);
+      if (this.onSessionTicket && this.bootstrapPending && payload === undefined && isSessionPath(path)) {
+        const ticket = result.headers.get(REALTIME_TICKET_HEADER), url = result.headers.get(REALTIME_URL_HEADER);
+        if (ticket !== null || url !== null) this.onSessionTicket(ticketResponseSchema.parse({ ticket, url }));
+        this.bootstrapPending = false;
+      }
+      return value;
     }
     throw new Error('Response unavailable');
   }
 
-  private async exchange(path: string, payload: string | undefined): Promise<unknown> {
+  private async exchange(path: string, payload: string | undefined): Promise<JsonExchange> {
     const controller = new AbortController();
     this.pending.add(controller);
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -60,7 +76,9 @@ export class JsonHttpClient {
         method: payload === undefined ? 'GET' : 'POST',
         credentials: 'same-origin',
         signal: controller.signal,
-        headers: payload === undefined ? {} : {
+        headers: payload === undefined ? (this.onSessionTicket && this.bootstrapPending && isSessionPath(path) ? {
+          [SESSION_BOOTSTRAP_HEADER]: '1', 'X-Game-Client': 'neon-vault-v1',
+        } : {}) : {
           'Content-Type': 'application/json',
           'X-Game-Client': 'neon-vault-v1',
         },
@@ -68,7 +86,7 @@ export class JsonHttpClient {
       });
       if (!response.ok) throw await this.responseError(response);
       const data: unknown = await response.json();
-      return data;
+      return { data, headers: response.headers };
     } finally {
       clearTimeout(timer);
       this.pending.delete(controller);
