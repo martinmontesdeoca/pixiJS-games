@@ -6,12 +6,13 @@ import type { RandomSource } from './rules.js';
 import { raceFinish, racePayout, raceWinner } from './raceMath.js';
 import { GameError } from './GameError.js';
 import { rememberCommand, replayCommand, requireSession } from './sessionCommands.js';
+import { readSessionSnapshot } from './readSessionSnapshot.js';
 
 /** One closed wager; debit, final result, award and replay record commit atomically. */
 export class RaceService {
   constructor(private readonly store: GameStore, private readonly random: RandomSource, private readonly now: () => number = Date.now) {}
   snapshot(sessionId: string): Promise<RaceSnapshot> {
-    return this.store.read((db) => this.view(requireSession(db.sessions[sessionId]), sessionId), sessionId);
+    return readSessionSnapshot(this.store, sessionId, (session) => this.view(session, sessionId), this.now);
   }
   bet(sessionId: string, command: RaceBet): Promise<RaceSnapshot> {
     return this.store.transaction((db) => {

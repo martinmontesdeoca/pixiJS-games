@@ -3,7 +3,9 @@ import { ORBITAL, orbitalDuration, orbitalMultiplier } from '../../shared/orbita
 import type { OrbitalCashout, OrbitalLaunch, OrbitalSnapshot } from '../../shared/orbital.js';
 import type { GameStore, Session } from '../storage.js';
 import type { RandomSource } from './rules.js';
-import { orbitalPayout, sampleOrbitalCrash } from './orbitalMath.js';
+import { sampleOrbitalCrash } from './orbitalMath.js';
+import { finishOrbital, settleOrbital } from './orbitalSettlement.js';
+import { readSessionSnapshot } from './readSessionSnapshot.js';
 import { GameError } from './GameError.js';
 import { rememberCommand, replayCommand, requireSession } from './sessionCommands.js';
 
@@ -11,17 +13,8 @@ import { rememberCommand, replayCommand, requireSession } from './sessionCommand
 export class OrbitalService {
   constructor(private readonly store: GameStore, private readonly random: RandomSource, private readonly now: () => number = Date.now) {}
 
-  async snapshot(sessionId: string): Promise<OrbitalSnapshot> {
-    const snapshot = await this.store.read((db) => {
-      const session = requireSession(db.sessions[sessionId]);
-      return this.due(session, this.now()) ? null : this.view(session, this.now(), sessionId);
-    }, sessionId);
-    if (snapshot) return snapshot;
-    return this.store.transaction((db) => {
-      const session = requireSession(db.sessions[sessionId]);
-      this.settle(session, this.now());
-      return this.view(session, this.now(), sessionId);
-    }, sessionId);
+  snapshot(sessionId: string): Promise<OrbitalSnapshot> {
+    return readSessionSnapshot(this.store, sessionId, (session, nowMs) => this.view(session, nowMs, sessionId), this.now);
   }
 
   launch(sessionId: string, command: OrbitalLaunch): Promise<OrbitalSnapshot> {
@@ -50,7 +43,7 @@ export class OrbitalService {
       if (!active || active.public.id !== command.roundId) throw new GameError('INVALID_ROUND', 'Flight not found');
       if (active.public.status !== 'flying') return;
       if (now < active.public.startsAtMs) throw new GameError('NOT_STARTED', 'Flight not started');
-      this.finish(session, 'cashed', orbitalMultiplier(now - active.public.startsAtMs), now);
+      finishOrbital(session, 'cashed', orbitalMultiplier(now - active.public.startsAtMs), now, now);
     });
   }
 
@@ -61,10 +54,10 @@ export class OrbitalService {
       const replay = replayCommand(session, requestId, fingerprint);
       if (replay) {
         if (!('game' in replay) || replay.game !== 'orbital') throw new GameError('IDEMPOTENCY_CONFLICT', 'Different game');
-        this.settle(session, now);
+        settleOrbital(session, now);
         return this.view(session, now, sessionId);
       }
-      this.settle(session, now);
+      settleOrbital(session, now);
       apply(session, now);
       const snapshot = this.view(session, now, sessionId);
       rememberCommand(session, requestId, fingerprint, snapshot);
@@ -72,25 +65,6 @@ export class OrbitalService {
     }, sessionId);
   }
 
-  private due(session: Session, now: number): boolean {
-    return session.orbital?.public.status === 'flying' && now >= session.orbital.nextEventAtMs;
-  }
-  private settle(session: Session, now: number): void {
-    const active = session.orbital;
-    if (!active || !this.due(session, now)) return;
-    const auto = active.public.autoCashoutHundredths ?? 2000;
-    const won = auto < active.crashHundredths;
-    this.finish(session, won ? 'cashed' : 'crashed', won ? auto : active.crashHundredths, active.nextEventAtMs);
-  }
-  private finish(session: Session, status: 'cashed' | 'crashed', multiplierHundredths: number, endedAtMs: number): void {
-    const active = session.orbital;
-    if (!active || active.public.status !== 'flying') return;
-    const payoutMinor = status === 'cashed' ? orbitalPayout(active.public.betMinor, multiplierHundredths) : 0;
-    active.public = { ...active.public, status, multiplierHundredths, payoutMinor, endedAtMs };
-    session.balanceMinor += payoutMinor;
-    session.orbitalHistory = [structuredClone(active.public), ...(session.orbitalHistory ?? [])].slice(0, 20);
-    session.updatedAt = this.now();
-  }
   private view(session: Session, now: number, sessionId: string): OrbitalSnapshot {
     const round = session.orbital?.public;
     return structuredClone({ version: 1, game: 'orbital', serverNowMs: now, walletRef: createHash('sha256').update(`orbital:${sessionId}`).digest('hex'), balanceMinor: session.balanceMinor,

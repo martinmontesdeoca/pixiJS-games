@@ -4,6 +4,7 @@ import type { GameStore, Session } from '../storage.js';
 import type { RandomSource } from './rules.js';
 import { GameError } from './GameError.js';
 import { rememberCommand, replayCommand, requireSession } from './sessionCommands.js';
+import { readSessionSnapshot } from './readSessionSnapshot.js';
 
 const MODEL = { version: 'penalty96-v1', tickets: 100, goalTickets: 48, payoutMultiplier: 2, historyLimit: 20 } as const;
 
@@ -12,7 +13,7 @@ export class PenaltyService {
   constructor(private readonly store: GameStore, private readonly random: RandomSource) {}
 
   snapshot(sessionId: string): Promise<PenaltySnapshot> {
-    return this.store.read((database) => this.view(requireSession(database.sessions[sessionId]), sessionId), sessionId);
+    return readSessionSnapshot(this.store, sessionId, (session) => this.view(session, sessionId));
   }
   kick(sessionId: string, command: PenaltyKick): Promise<PenaltySnapshot> {
     return this.store.transaction((database) => {

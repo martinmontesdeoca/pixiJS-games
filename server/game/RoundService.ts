@@ -13,6 +13,7 @@ import type { OrbitalLaunch, OrbitalCashout } from '../../shared/orbital.js';
 import { PenaltyService } from './PenaltyService.js';
 import type { PenaltyKick } from '../../shared/penalties.js';
 import { rememberCommand, replayCommand, requireSession } from './sessionCommands.js';
+import { readSessionSnapshot } from './readSessionSnapshot.js';
 
 /** Authoritative demo wallet: debit, resolution, payout and replay record share a transaction. */
 export class RoundService {
@@ -51,7 +52,7 @@ export class RoundService {
   }
 
   snapshot(sessionId: string): Promise<Snapshot> {
-    return this.store.read((database) => this.toSnapshot(this.getSession(database.sessions[sessionId])), sessionId);
+    return readSessionSnapshot(this.store, sessionId, (session) => this.toSnapshot(session));
   }
 
   /** Replays the original response for a matching request ID; conflicting payloads fail. */

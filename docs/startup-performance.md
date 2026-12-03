@@ -19,6 +19,8 @@ The database remains Firestore Spark in `us-central1`. Function cold starts, use
 
 This changes startup orchestration rather than the economic transaction model. Spin, bonus selection, race outcome, cashout, atomic wallet updates and idempotency remain on their previous paths. The smaller request chain does not itself make each Firestore transaction faster.
 
+Every game session read, including Home's wallet projection, now checks the same Orbital settlement deadline. If a player leaves a flight and its automatic withdrawal becomes due while disconnected, the next session read settles it atomically before displaying the balance. Ordinary reads still use one read without a write; only an expired flight requires a transaction. Concurrent reads cannot credit the same flight twice. No additional polling or resident timer is introduced for Home.
+
 ## Validation
 
 Check negotiated and legacy session clients, all four session paths, missing/malformed/expired tickets, failed quota/session checks, cancellation, late assets, expired demo sessions and WebSocket reconnects. Test ready controls only after final synchronization. Validate the actual obfuscated production build across all five games, both slot themes, recovery and a narrow viewport. Real Android/iOS loading and frame-time profiling remains separate from desktop viewport checks.
