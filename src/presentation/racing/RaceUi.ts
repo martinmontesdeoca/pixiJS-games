@@ -163,7 +163,7 @@ export class RaceUi {
     const snapshot = 'snapshot' in this.state ? this.state.snapshot : undefined;
     const content = element('info-content', HTMLElement); content.replaceChildren();
     element('info-title', HTMLElement).textContent = this.i18n.t(kind === 'rules' ? 'info.title' : 'static.history');
-    if (kind === 'rules') for (const key of ['race.rules', 'race.server', 'race.recovery', 'rules.demo'] as const) content.append(textNode('p', this.i18n.t(key)));
+    if (kind === 'rules') for (const key of ['race.rules', 'rules.math'] as const) content.append(textNode('p', this.i18n.t(key)));
     else if (!snapshot?.history.length) content.append(textNode('p', this.i18n.t('info.empty')));
     else {
       const table = document.createElement('table'), header = document.createElement('tr');

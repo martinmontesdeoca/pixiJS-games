@@ -33,7 +33,6 @@ export class InfoDialog {
       textNode('p', this.i18n.t('rules.lines')),
       textNode('p', this.i18n.t('rules.math')),
       textNode('p', this.i18n.t('rules.auto')),
-      textNode('p', this.i18n.t('rules.demo')),
     );
     this.dialog.showModal();
   }

@@ -174,7 +174,7 @@ export class PenaltyUi {
     element('info-title', HTMLElement).textContent = this.i18n.t(kind === 'rules' ? 'penalty.title' : 'static.history');
     content.replaceChildren();
     if (kind === 'rules') {
-      for (const key of ['penalty.rules', 'penalty.server', 'penalty.recovery'] as const) content.append(textNode('p', this.i18n.t(key)));
+      for (const key of ['penalty.rules', 'rules.math'] as const) content.append(textNode('p', this.i18n.t(key)));
     } else if (!this.snapshot?.history.length) content.append(textNode('p', this.i18n.t('info.empty')));
     else {
       const table = document.createElement('table'), header = document.createElement('tr');

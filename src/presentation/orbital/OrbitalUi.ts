@@ -146,7 +146,7 @@ export class OrbitalUi {
     const content = element('info-content', HTMLElement); content.replaceChildren();
     element('info-title', HTMLElement).textContent = this.i18n.t(kind === 'rules' ? 'info.title' : 'static.history');
     if (kind === 'rules') {
-      for (const key of ['orbital.rules', 'orbital.server', 'orbital.recovery', 'rules.demo'] as const) content.append(textNode('p', this.i18n.t(key)));
+      for (const key of ['orbital.rules', 'orbital.limits', 'rules.math'] as const) content.append(textNode('p', this.i18n.t(key)));
     } else if (!snapshot?.history.length) content.append(textNode('p', this.i18n.t('info.empty')));
     else {
       const table = document.createElement('table');
