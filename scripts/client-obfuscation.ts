@@ -28,11 +28,14 @@ export function obfuscateClientChunk(code: string, name: string): string {
   return JavaScriptObfuscator.obfuscate(code, {
     target: 'browser-no-eval', compact: true, seed: 96, identifiersPrefix: prefix,
     identifierNamesGenerator: 'hexadecimal', ignoreImports: true,
+    // Vite/Rolldown replace these placeholders after renderChunk. Keep their spelling intact.
+    reservedStrings: ['__VITE_', '!~\\{', '^\\.{1,2}/.*\\.(?:js|css)$'],
     renameGlobals: false, renameProperties: false, sourceMap: false,
     controlFlowFlattening: false, deadCodeInjection: false, debugProtection: false,
     disableConsoleOutput: false, selfDefending: false, simplify: false,
     stringArray: false, splitStrings: false, numbersToExpressions: false,
-    transformObjectKeys: false, unicodeEscapeSequence: false,
+    // Hide literal spelling with parser-native escapes, without a per-access decoder.
+    transformObjectKeys: false, unicodeEscapeSequence: true,
   }).getObfuscatedCode();
 }
 

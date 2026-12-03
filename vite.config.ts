@@ -22,6 +22,9 @@ export default defineConfig({
     minify: 'terser',
     terserOptions: CLIENT_MINIFIER_OPTIONS,
     sourcemap: false,
-    rollupOptions: { output: { manualChunks: (id) => id.includes('/pixi.js/') ? 'pixi' : undefined } },
+    rollupOptions: { output: { manualChunks: (id) => {
+      const path = id.replaceAll('\\', '/');
+      return path.includes('/pixi.js/') ? 'pixi' : path.includes('/node_modules/') ? 'vendor' : undefined;
+    } } },
   },
 });
