@@ -50,14 +50,16 @@ export class RacePresentationUi {
   }
   private start(frame: RaceFrame, active: boolean, reducedMotion: boolean): void {
     const signal = frame.startSignal, panel = element('race-countdown', HTMLElement);
-    panel.hidden = !active || signal.kind === 'hidden';
-    if (panel.hidden || signal.kind === 'hidden') return;
+    if (!active || signal.kind === 'hidden') { panel.hidden = true; this.signalKey = ''; return; }
     const progress = reducedMotion ? 1 : signal.progress;
     panel.style.setProperty('--start-progress', String(progress));
     const key = signal.kind === 'countdown' ? String(signal.value) : 'go';
-    if (key === this.signalKey) return;
-    this.signalKey = key; panel.dataset['signal'] = signal.kind;
-    element('race-start-label', HTMLElement).textContent = this.i18n.t(signal.kind === 'go' ? 'race.startSignal' : 'race.readySignal');
-    element('race-start-value', HTMLElement).textContent = signal.kind === 'countdown' ? String(signal.value) : this.i18n.t('race.go');
+    if (key !== this.signalKey) {
+      this.signalKey = key; panel.dataset['signal'] = signal.kind;
+      element('race-start-label', HTMLElement).textContent = this.i18n.t(signal.kind === 'go' ? 'race.startSignal' : 'race.readySignal');
+      element('race-start-value', HTMLElement).textContent = signal.kind === 'countdown' ? String(signal.value) : this.i18n.t('race.go');
+    }
+    // Publish a complete signal in one paint; never reveal the empty or previous dial.
+    panel.hidden = false;
   }
 }

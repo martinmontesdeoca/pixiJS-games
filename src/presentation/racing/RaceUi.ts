@@ -73,7 +73,7 @@ export class RaceUi {
     const snapshot = 'snapshot' in state ? state.snapshot : undefined, round = snapshot?.round;
     const previousSnapshot = 'snapshot' in previous ? previous.snapshot : undefined;
     if (snapshot) this.credits.reconcile(snapshot.balanceMinor);
-    if (state.phase === 'racing' && previous.phase === 'requesting')
+    if (state.phase === 'racing' && previous.phase === 'requesting' && matchMedia('(max-width:650px)').matches)
       document.querySelector('.race-stage')?.scrollIntoView({ block: 'start', behavior: this.motion.matches ? 'instant' : 'smooth' });
     if (state.phase === 'racing' && previousSnapshot && snapshot && round && round.id !== previousSnapshot.round?.id && round.payoutMinor > 0)
       this.credits.hold(`racing:${round.id}`, snapshot.balanceMinor, round.payoutMinor);
@@ -107,8 +107,10 @@ export class RaceUi {
     }
     this.presentationPhase = frame.sequence.phase;
     const round = 'snapshot' in this.state ? this.state.snapshot?.round ?? null : null;
-    this.presentation.frame(frame, round, this.state.phase === 'racing', this.motion.matches);
-    this.winnerCards.frame(frame, round, this.state.phase === 'racing', deltaMs, this.motion.matches);
+    // A background snapshot refresh must not blink an ongoing countdown or result.
+    const presenting = this.state.phase === 'racing' || this.state.phase === 'recovering';
+    this.presentation.frame(frame, round, presenting, this.motion.matches);
+    this.winnerCards.frame(frame, round, presenting, deltaMs, this.motion.matches);
     const signature = `${frame.order.join(',')}:${Math.floor(frame.progress * 100)}:${frame.finished}:${frame.sequence.phase}:${frame.roundId}`;
     if (signature === this.lastFrame) return; this.lastFrame = signature;
     if (this.state.phase === 'racing') element('race-status', HTMLElement).textContent = this.i18n.t(`race.phase.${frame.sequence.phase}`);
