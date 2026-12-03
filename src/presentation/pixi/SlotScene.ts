@@ -14,6 +14,7 @@ import { landingHighlights } from '../../application/reelPresentation';
 import type { BonusAnimation } from './BonusAnimation';
 import type { ReelStartAnimation } from './ReelStartAnimation';
 import { SlotViewport } from './SlotViewport';
+import { idleReelSymbols } from './idleReels';
 
 export class SlotScene {
   private readonly app = new Application();
@@ -179,7 +180,11 @@ export class SlotScene {
   restore(round: Round | null): void {
     this.spinning = false;
     this.beams.forEach((beam) => { beam.visible = false; });
-    this.reels.forEach((reel, index) => reel.restore(round?.grid[index] ?? [(['gem', 'prism', 'crown', 'orb', 'bolt'] as const)[index] ?? 'gem', 'orb', 'bolt']));
+    this.reels.forEach((reel, index) => {
+      const symbols = round ? round.grid[index] : idleReelSymbols(index);
+      if (!symbols) throw new Error('Missing confirmed reel');
+      reel.restore(symbols);
+    });
   }
 
   celebrate(round: Round, mode: CelebrationMode): Promise<void> { return this.wins.play(round, mode, this.reducedMotion); }

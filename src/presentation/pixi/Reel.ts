@@ -5,6 +5,7 @@ import type { Theme } from '../../themes/schema';
 import { animateSymbol } from './SymbolAnimator';
 import { planReelBrake, sampleReelBrake } from './reelBrake';
 import type { ReelBrake } from './reelBrake';
+import { idleReelSymbols } from './idleReels';
 
 export const REEL_WIDTH = 176;
 export const CELL_HEIGHT = 140;
@@ -25,13 +26,14 @@ export class Reel {
   private offset = 0;
   private bounceMs = 0;
   private theme: Theme;
-  private target: readonly SymbolId[] = ['gem', 'orb', 'bolt'];
+  private target: readonly SymbolId[];
   private highlightedRows: ReadonlySet<number> | null = null;
   private speedMultiplier = 1;
   private speedPxPerMs = 0;
 
   constructor(theme: Theme, readonly index: number) {
     this.theme = theme;
+    this.target = idleReelSymbols(index);
     this.root.addChild(this.frame, this.bonusHalo, this.content, this.mask);
     this.mask.roundRect(0, 0, REEL_WIDTH, CELL_HEIGHT * 3, 12).fill(0xffffff);
     this.content.mask = this.mask;
