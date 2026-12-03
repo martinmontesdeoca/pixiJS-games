@@ -17,6 +17,7 @@ import type { OrbitalTheme } from '../themes/OrbitalThemeLoader';
 import { PenaltyThemeLoader } from '../themes/PenaltyThemeLoader';
 import type { PenaltyTheme } from '../themes/penaltyTheme';
 import type { ShellTheme, ThemeEntry, ThemeResources } from '../themes/ThemeResources';
+import { loadShellResources } from './loadShellResources';
 
 interface ShellView<T extends ShellTheme> {
   applyTheme(theme: T): void;
@@ -58,15 +59,11 @@ export class GameShell<T extends ShellTheme = Theme> {
     const localeLoader = new LocaleLoader();
     const preferences = new PlayerPreferences({ getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) });
     const settings = preferences.read();
-    const catalog = await localeLoader.catalog();
-    const entry = catalog.languages.find((item) => item.code === settings.language) ?? catalog.languages.find((item) => item.code === catalog.default);
-    if (!entry) throw new Error('Missing default locale');
-    const i18n = new Localizer(await localeLoader.load(entry));
-    localizeDom(i18n);
-    const themes = await loader.catalog();
     const preference = new ThemePreference({ getItem: (key) => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value) }, options.themeStorageKey);
-    const path = selectThemePath(themes, options.themeId ?? null, preference.read(themes.map((item) => item.manifest)));
-    const theme = await loader.load(path);
+    const { catalog, locale, themes, path, theme } = await loadShellResources({ themes: loader, locales: localeLoader, language: settings.language ?? undefined,
+      selectTheme: (entries) => selectThemePath(entries, options.themeId ?? null, preference.read(entries.map((item) => item.manifest))) });
+    const i18n = new Localizer(locale);
+    localizeDom(i18n);
     if (themes.length === 1 || options.themeId === theme.id) preference.save(path);
     const sound = new Sound(theme);
     sound.restoreEnabled(settings.soundEnabled);

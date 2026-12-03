@@ -14,9 +14,10 @@ import { orbitalDuration } from '../../shared/orbital';
 import { ThemePreference } from '../infrastructure/ThemePreference';
 import { OrbitalAudio } from '../presentation/orbital/OrbitalAudio';
 import { OrbitalRoundPresentation } from '../presentation/orbital/OrbitalRoundPresentation';
+import type { StartupTransport } from '../infrastructure/StartupTransport';
 
-export async function bootstrapOrbital(shell: GameShell<OrbitalTheme>, startup?: StartupObserver): Promise<() => void> {
-  const transport = new HttpOrbitalClient();
+export async function bootstrapOrbital(shell: GameShell<OrbitalTheme>, startup?: StartupObserver, startupTransport?: StartupTransport): Promise<() => void> {
+  const transport = new HttpOrbitalClient(startupTransport);
   const shipPreference = new ThemePreference({ getItem: (key) => localStorage.getItem(key),
     setItem: (key, value) => localStorage.setItem(key, value) }, 'orbital.ship');
   const defaultShip = shell.theme.ships.find((ship) => ship.src === shell.theme.assets.ship);
@@ -58,7 +59,7 @@ export async function bootstrapOrbital(shell: GameShell<OrbitalTheme>, startup?:
   const realtime = new RealtimeClient(() => { void controller.recover(); }, (state) => {
     connection = state; paintConnection();
     startup?.connection(state === 'connected');
-  });
+  }, () => startupTransport?.takeTicket());
   shell.bind(ui, { canChange: () => phase === 'ready' || phase === 'error', applyTheme: (theme) => ui.applyTheme(theme), localeChanged: () => { ui.refreshLocale(); paintConnection(); } });
   ui.applyTheme(shell.theme);
   scene.selectShip(selectedShip);

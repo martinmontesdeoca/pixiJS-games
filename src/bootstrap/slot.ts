@@ -12,8 +12,9 @@ import { BonusEmblem } from '../presentation/pixi/BonusEmblem';
 import { ReelImpulse } from '../presentation/pixi/ReelImpulse';
 import { ChestAnimator } from '../presentation/ui/ChestAnimator';
 import type { StartupObserver } from '../application/StartupObserver';
+import type { StartupTransport } from '../infrastructure/StartupTransport';
 
-export async function bootstrapSlot(shell: GameShell, startup?: StartupObserver): Promise<() => void> {
+export async function bootstrapSlot(shell: GameShell, startup?: StartupObserver, startupTransport?: StartupTransport): Promise<() => void> {
   const { i18n, sound } = shell;
   const scene = new SlotScene(shell.theme, () => sound.play('stop'), (deltaMs, progress) => sound.mystery(deltaMs, progress), (cue, stage) => sound.win(cue, stage), i18n);
   await scene.initialize(element('canvas-host', HTMLDivElement));
@@ -25,7 +26,7 @@ export async function bootstrapSlot(shell: GameShell, startup?: StartupObserver)
     previewButton.hidden = false;
     previewButton.addEventListener('click', previewBonus);
   }
-  const transport = new HttpGameClient();
+  const transport = new HttpGameClient(startupTransport);
   let disposed = false;
   let needsSync = false;
   const synchronize = (): void => {
@@ -39,7 +40,7 @@ export async function bootstrapSlot(shell: GameShell, startup?: StartupObserver)
     connectionState = state; paintConnection();
     startup?.connection(state === 'connected');
     if (state === 'offline') startup?.failed();
-  });
+  }, () => startupTransport?.takeTicket());
   const ui = new SlotUi(shell.theme, {
     spin: (betMinor, demoBonus) => { if (!shell.busy) void controller.spin(betMinor, demoBonus); },
     stopReels: () => controller.stopReels(),

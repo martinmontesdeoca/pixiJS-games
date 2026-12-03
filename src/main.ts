@@ -4,10 +4,14 @@ import { Localizer } from './localization/Localizer';
 import { StartupScreen } from './presentation/ui/StartupScreen';
 import { AssetCredits } from './presentation/ui/AssetCredits';
 import { MobileGameLayout } from './presentation/ui/MobileGameLayout';
+import { StartupTransport } from './infrastructure/StartupTransport';
+import { SESSION_PATHS } from '../shared/realtime';
+import { prepareGame } from './bootstrap/prepareGame';
 
 const route = gameRoute(location.search);
 const startup = route.kind === 'home' ? undefined : new StartupScreen(() => location.reload());
 const credits = new AssetCredits();
+const startupTransport = route.kind === 'home' ? undefined : new StartupTransport(SESSION_PATHS[route.kind]);
 document.body.dataset['view'] = route.kind;
 for (const [id, visible] of [['home-root', route.kind === 'home'], ['slot-root', route.kind === 'slot'],
   ['race-root', route.kind === 'racing'], ['penalty-root', route.kind === 'penalties'], ['orbital-root', route.kind === 'orbital'], ['home-toolbar', route.kind === 'home'],
@@ -23,34 +27,28 @@ async function bootstrap(): Promise<() => void> {
   // No renderer, game assets, audio graph or session is constructed for the Home.
   const { GameShell } = await import('./bootstrap/GameShell');
   if (route.kind === 'racing') {
-    const shell = await GameShell.createRacing();
-    try { return await (await import('./bootstrap/racing')).bootstrapRacing(shell, startup); }
-    catch (error) { shell.destroy(); throw error; }
+    return prepareGame(GameShell.createRacing(), import('./bootstrap/racing'), (shell, module) => module.bootstrapRacing(shell, startup, startupTransport));
   }
   if (route.kind === 'orbital') {
-    const shell = await GameShell.createOrbital();
-    try { return await (await import('./bootstrap/orbital')).bootstrapOrbital(shell, startup); }
-    catch (error) { shell.destroy(); throw error; }
+    return prepareGame(GameShell.createOrbital(), import('./bootstrap/orbital'), (shell, module) => module.bootstrapOrbital(shell, startup, startupTransport));
   }
   if (route.kind === 'penalties') {
-    const shell = await GameShell.createPenalties();
-    try { return await (await import('./bootstrap/penalties')).bootstrapPenalties(shell, startup); }
-    catch (error) { shell.destroy(); throw error; }
+    return prepareGame(GameShell.createPenalties(), import('./bootstrap/penalties'), (shell, module) => module.bootstrapPenalties(shell, startup, startupTransport));
   }
-  const shell = await GameShell.create({ ...(route.themeId ? { themeId: route.themeId } : {}), themeStorageKey: 'slot.theme' });
-  try { return await (await import('./bootstrap/slot')).bootstrapSlot(shell, startup); }
-  catch (error) { shell.destroy(); throw error; }
+  return prepareGame(GameShell.create({ ...(route.themeId ? { themeId: route.themeId } : {}), themeStorageKey: 'slot.theme' }),
+    import('./bootstrap/slot'), (shell, module) => module.bootstrapSlot(shell, startup, startupTransport));
 }
 
 let cleanup: (() => void) | undefined;
 let disposed = false;
-const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined; startup?.destroy(); credits.destroy(); };
+const dispose = (): void => { disposed = true; cleanup?.(); cleanup = undefined; startupTransport?.destroy(); startup?.destroy(); credits.destroy(); };
 void bootstrap().then((stop) => {
   if (disposed) { stop(); return; }
   cleanup = stop;
   const layout = route.kind === 'home' ? undefined : new MobileGameLayout(route.kind);
   cleanup = () => { layout?.destroy(); stop(); };
 }).catch((error: unknown) => {
+  startupTransport?.destroy();
   if (disposed) return;
   console.error('Page initialization failed', error);
   startup?.failed();

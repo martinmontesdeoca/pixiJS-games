@@ -17,8 +17,9 @@ import { BakedPenaltyVisual } from '../presentation/penalties/BakedPenaltyVisual
 import type { PenaltyVisual } from '../presentation/penalties/PenaltyVisual';
 import { penaltyAimZone } from '../../shared/penalties';
 import type { StartupObserver } from '../application/StartupObserver';
+import type { StartupTransport } from '../infrastructure/StartupTransport';
 
-export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>, startup?: StartupObserver): Promise<() => void> {
+export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>, startup?: StartupObserver, startupTransport?: StartupTransport): Promise<() => void> {
   const { sound, i18n } = shell;
   sound.setMode('penalties');
   const kitResponse = await fetch('/themes/football-kits.json');
@@ -39,7 +40,7 @@ export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>, startup
   const sync = (): void => {
     if (!disposed && needsSync && !shell.busy && !changingStyle && controller.phase === 'ready') { needsSync = false; void controller.recover(); }
   };
-  const transport = new HttpPenaltyClient();
+  const transport = new HttpPenaltyClient(startupTransport);
   const scene = new PenaltyScene(shell.theme, i18n, {
     sound: (cue, durationMs) => sound.penalty(cue, durationMs),
     count: (amount) => ui.count(amount), tick: (deltaMs) => sound.update(deltaMs),
@@ -73,7 +74,7 @@ export async function bootstrapPenalties(shell: GameShell<PenaltyTheme>, startup
   const realtime = new RealtimeClient(() => { needsSync = true; queueMicrotask(sync); }, (state) => {
     connection = state; paintConnection(); startup?.connection(state === 'connected');
     if (state === 'offline') startup?.failed();
-  });
+  }, () => startupTransport?.takeTicket());
   async function activateStyle(entry: PenaltyStyle): Promise<void> {
     const next = await artLoader.load(entry.manifest);
     if (disposed) { await artLoader.release(next); return; }

@@ -12,8 +12,9 @@ import { RaceUi } from '../presentation/racing/RaceUi';
 import { RaceAudio } from '../presentation/racing/RaceAudio';
 import { element } from '../presentation/ui/dom';
 import { ThemePreference } from '../infrastructure/ThemePreference';
-export async function bootstrapRacing(shell: GameShell<RaceTheme>, startup?: StartupObserver): Promise<() => void> {
-  const transport = new HttpRaceClient();
+import type { StartupTransport } from '../infrastructure/StartupTransport';
+export async function bootstrapRacing(shell: GameShell<RaceTheme>, startup?: StartupObserver, startupTransport?: StartupTransport): Promise<() => void> {
+  const transport = new HttpRaceClient(startupTransport);
   const intents = new RaceIntentStore({ getItem: (key) => sessionStorage.getItem(key), setItem: (key, value) => sessionStorage.setItem(key, value),
     removeItem: (key) => sessionStorage.removeItem(key) });
   let phase = 'loading', disposed = false, connection: ConnectionState = 'connecting';
@@ -44,7 +45,7 @@ export async function bootstrapRacing(shell: GameShell<RaceTheme>, startup?: Sta
     language: (code) => { void shell.changeLanguage(code); } }, shell.theme, surfaceId);
   const realtime = new RealtimeClient(() => { void controller.recover(); }, (state) => {
     connection = state; paintConnection(); startup?.connection(state === 'connected');
-  });
+  }, () => startupTransport?.takeTicket());
   shell.bind(ui, { canChange: () => phase === 'ready' || phase === 'error', applyTheme: (theme) => ui.applyTheme(theme),
     localeChanged: () => { ui.refreshLocale(); paintConnection(); } });
   ui.applyTheme(shell.theme);

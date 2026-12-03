@@ -10,6 +10,8 @@ Demo publicada: [VAULT GAMES](https://pixijs-games-demo.netlify.app/). El fronte
 
 El build público aplica minificación y ofuscación conservadora al JavaScript del cliente, sin source maps públicos ni cambios en la CSP. El código fuente permanece legible para revisión. [Perfil, límites y validación de publicación](docs/client-publication.md).
 
+La apertura solapa sesión, recursos y código, y negocia el ticket de conexión en la respuesta inicial para evitar una consulta adicional. Conserva una sincronización final antes de habilitar el juego. [Medición, compatibilidad y límites](docs/startup-performance.md).
+
 Los cinco juegos comparten una pantalla de carga animada: bloquea los controles hasta cargar recursos, recuperar la sesión autoritativa y autenticar WebSocket. Si la preparación falla o supera 30 segundos, permite reintentar o volver al inicio. La animación respeta movimiento reducido y no muestra porcentajes simulados. Las reconexiones posteriores usan los estados del juego sin repetir la pantalla inicial.
 
 Demo de slot en **TypeScript y PixiJS 8**, con servidor autoritativo de demostración, bono de selección y temas gráficos intercambiables. Solo créditos ficticios: no acepta depósitos ni entrega premios canjeables. El modelo `nv96-v3` tiene **50 líneas y RTP teórico exacto del 96%**, incluyendo el bono, con cálculo racional y simulación reproducible. Frecuencia teórica: 42% de giros con pago, de los que 32 puntos porcentuales son ganancias netas y 10 devoluciones de apuesta. No tiene certificación independiente.
