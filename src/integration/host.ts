@@ -8,14 +8,33 @@ import { HostPage } from './HostPage';
 import { readStartupLocale } from '../infrastructure/readStartupLocale';
 import { localizeStartup } from '../presentation/ui/localizeStartup';
 import { startupMessage } from '../localization/startupLocale';
+import { COIN_FLIP_DEMO_ORIGIN } from '../../shared/securityPolicy';
 
 const loader = new LocaleLoader();
 const startupLocale = readStartupLocale();
 localizeStartup(startupLocale, document);
 document.documentElement.removeAttribute('data-startup-locale-pending');
 document.title = `VAULT GAMES · ${startupMessage(startupLocale, 'integration.title')}`;
-let page: HostPage | undefined, disposed = false;
+let page: HostPage | undefined, externalFrame: HTMLIFrameElement | undefined, disposed = false;
+
+function openCoinFlip(): void {
+  document.body.dataset['integration'] = 'coin-flip';
+  document.title = 'VAULT GAMES · Coin Flip';
+  element('host-title', HTMLElement).textContent = 'Coin Flip';
+  element('host-direct', HTMLAnchorElement).href = COIN_FLIP_DEMO_ORIGIN;
+  for (const id of ['host-mute', 'host-language', 'host-status', 'host-diagnostics']) {
+    element(id, HTMLElement).hidden = true;
+  }
+  externalFrame = element('host-game', HTMLIFrameElement);
+  externalFrame.title = 'Coin Flip';
+  externalFrame.src = COIN_FLIP_DEMO_ORIGIN;
+}
+
 async function start(): Promise<void> {
+  if (new URLSearchParams(location.search).get('game') === 'coin-flip') {
+    openCoinFlip();
+    return;
+  }
   const preferences = new PlayerPreferences(localStorage), settings = preferences.read();
   const catalog = await loader.catalog();
   const language = catalog.languages.find((entry) => entry.code === settings.language)
@@ -33,6 +52,10 @@ async function start(): Promise<void> {
   });
 }
 void start().catch(() => { if (!disposed) element('host-status', HTMLElement).textContent = startupMessage(startupLocale, 'integration.error'); });
-const stop = (): void => { disposed = true; page?.destroy(); };
+const stop = (): void => {
+  disposed = true;
+  page?.destroy();
+  externalFrame?.removeAttribute('src');
+};
 window.addEventListener('pagehide', (event) => { if (!event.persisted) stop(); });
 if (import.meta.hot) import.meta.hot.dispose(stop);

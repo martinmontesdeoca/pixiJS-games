@@ -35,6 +35,8 @@ body[data-view="home"] .game-shell { width: min(1380px, 100%); }
 .game-card--racing .game-card-backdrop { object-position: center top; }
 .game-card--racing .game-card-art { aspect-ratio:642/527; }
 .game-card--racing .game-card-art::after { background:linear-gradient(0deg,#111a27,#111a2700 12%,#080c1820 80%,#080c1840); }
+.game-card--external .game-card-art { background: radial-gradient(ellipse at center, #244447 0%, #10262c 48%, #0c1624 86%); }
+.game-card--external .game-card-backdrop { object-fit: contain; opacity: 1; padding: 8% 18%; filter: drop-shadow(0 12px 16px #0008); }
 .game-card-symbols { position: absolute; inset: 19% 8% 12%; display: flex; align-items: center; justify-content: center; transform: rotate(-9deg); }
 .game-card-symbols::before { content: ''; position: absolute; inset: 4% -4%; border: 1px solid var(--card-accent); opacity: .15; border-radius: 28px; transform: rotate(8deg); }
 .game-card-symbols img { width: 38%; height: auto; filter: drop-shadow(0 12px 14px #00000070); }

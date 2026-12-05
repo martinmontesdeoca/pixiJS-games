@@ -5,6 +5,18 @@ import { gameHref } from '../../application/gameNavigation';
 import { element, textNode } from '../ui/dom';
 import type { HomeWalletState } from '../../application/HomeWallet';
 
+const coinFlipCard = {
+  id: 'coin-flip',
+  kind: 'external',
+  href: '/integration/?game=coin-flip',
+  title: 'home.coinFlip.title',
+  description: 'home.coinFlip.description',
+  category: 'home.instant',
+  detail: 'home.coinFlip.detail',
+  accent: '#e9c477',
+  artwork: '/themes/home/coin-flip.svg',
+} as const;
+
 /** HTML cards remain native links: keyboard, middle click and browser history work normally. */
 export class HomePage {
   private readonly events = new AbortController();
@@ -23,8 +35,9 @@ export class HomePage {
     this.renderWallet();
     this.language.value = this.i18n.code;
     document.title = this.i18n.t('home.pageTitle');
-    element('home-count', HTMLElement).textContent = this.i18n.t('home.count', { count: this.games.length });
-    element('game-cards', HTMLElement).replaceChildren(...this.games.map((game, index) => this.card(game, index)));
+    const cards = [...this.games, coinFlipCard];
+    element('home-count', HTMLElement).textContent = this.i18n.t('home.count', { count: cards.length });
+    element('game-cards', HTMLElement).replaceChildren(...cards.map((game, index) => this.card(game, index)));
   }
   setBusy(busy: boolean): void { this.language.disabled = busy; }
   setWallet(state: HomeWalletState): void { this.wallet = state; this.renderWallet(); }
@@ -38,9 +51,10 @@ export class HomePage {
     element('home-balance', HTMLElement).textContent = this.wallet.status === 'ready' ? this.i18n.credits(this.wallet.balanceMinor) : '—';
   }
 
-  private card(game: GameCard, index: number): HTMLLIElement {
+  private card(game: GameCard | typeof coinFlipCard, index: number): HTMLLIElement {
     const item = document.createElement('li'), link = document.createElement('a');
-    link.className = `game-card game-card--${game.kind}`; link.href = gameHref(game);
+    link.className = `game-card game-card--${game.kind}`;
+    link.href = game.kind === 'external' ? game.href : gameHref(game);
     link.style.setProperty('--card-accent', game.accent);
     link.setAttribute('aria-labelledby', `card-${game.id}-title`);
     const art = document.createElement('div'); art.className = 'game-card-art'; art.setAttribute('aria-hidden', 'true');
